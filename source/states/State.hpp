@@ -77,7 +77,8 @@ protected:
 	sf::Vector2f ImousePosView;
 	sf::Vector2i ImousePosGrid;
 
-	sf::Vector2i ImouseOldPosView;
+	sf::Vector2f ImouseOldPosView;
+	sf::Vector2i ImouseOldPosWindow;
 
 	std::stringstream IstringStream; // Stream for debug string
 	sf::Text Itext;         // Debug text

@@ -106,13 +106,32 @@ void State::resetView() {
 }
 
 void State::moveView() {
-	sf::Vector2f offset = sf::Vector2f(ImouseOldPosView - ImousePosWindow);
+	auto windowSize = sf::Vector2f(
+		static_cast<float>(IstateData->sd_Window.lock()->getSize().x),
+		static_cast<float>(IstateData->sd_Window.lock()->getSize().y)
+	);
+	auto viewSize = IView.getSize();
+
+	// Calculate zoom scale factor
+	float scaleX = viewSize.x / windowSize.x;
+	float scaleY = viewSize.y / windowSize.y;
+	auto zoomScale = sf::Vector2f(scaleX, scaleY);
+
+	// Mouse movement in window coordinates scaled to view coordinates
+	auto mouseDelta = sf::Vector2f(
+		static_cast<float>(ImouseOldPosWindow.x - ImousePosWindow.x),
+		static_cast<float>(ImouseOldPosWindow.y - ImousePosWindow.y)
+	);
+
+	// Apply zoom scale to get actual view offset
+	sf::Vector2f offset = sf::Vector2f((mouseDelta.x * zoomScale.x), (mouseDelta.y * zoomScale.y));
+
 	IView.move(offset);
 }
 
 void State::zoomView() {
 	auto viewsize = IView.getSize();
-	auto offset = float(ImouseOldPosView.x - ImousePosWindow.x);
+	auto offset = float(ImouseOldPosWindow.x - ImousePosWindow.x);
 
 	// Logarithmic zoom factor
 	// log(1 + |offset|) gives smoother, non-linear scaling
@@ -170,7 +189,9 @@ void State::reCaclulateCharacterSize() {
 }
 
 void State::updateMousePositions(sf::View* view) {
-	ImouseOldPosView = ImousePosWindow;
+	ImouseOldPosView = ImousePosView;
+	ImouseOldPosWindow = ImousePosWindow;
+
 	ImousePosScreen = sf::Mouse::getPosition();
 	ImousePosWindow = sf::Mouse::getPosition(*Iwindow.lock());
 
@@ -178,9 +199,7 @@ void State::updateMousePositions(sf::View* view) {
 		Iwindow.lock()->setView(*view);
 
 	ImousePosView = Iwindow.lock()->mapPixelToCoords(sf::Mouse::getPosition(*Iwindow.lock()));
-	ImousePosGrid = sf::Vector2i(
-		ImousePosView.x / static_cast<int>(IgridSize),
-		ImousePosView.y / static_cast<int>(IgridSize));
+	ImousePosGrid = sf::Vector2i(ImousePosView.x / IgridSize, ImousePosView.y / IgridSize);
 
 	Iwindow.lock()->setView(Iwindow.lock()->getDefaultView());
 }

@@ -4,22 +4,15 @@
 #include <SFML/Graphics.hpp>
 
 struct ModelData {
-	std::string nameGalaxy;
-
-	float galaxyRadius = 4200.f;	// radius galaxy
-	uint64_t seed = 0;			// seed for generation
-	uint32_t starCount = 7'000;
-
-	int spiralArms = 2;		// count arms in our galaxy
-	uint32_t spiralArmCount = 250;
-	float spiralArmsWigth = 10.f;	// arm size
-	float spiralArmCurvature = 18.f;
-
-	float CoreRadius = 50.f;
-	float CoreBrightness = 15.f;
-
-	uint32_t DustDensity = 100;
-	uint32_t GasDensity = 500;
+	const uint32_t starCount = 100'000;
+	const uint16_t seed = 0;
+	const uint16_t spiralArms = 30;		// count arms in our galaxy
+	const uint16_t spiralArmStarts = 10000;
+	const uint16_t spiralStarsOnArm = 10000;
+	const float CoreRadius = 800.f;
+	const float spiralArmsWigth = 10000.f;	// arm size
+	const float spiralArmCurvature = 90.f;
+	const float galaxyRadius = 250'000.f;	
 };
 
 // basic spec star by temperature O, B, A, F, G, K, M.
@@ -55,13 +48,11 @@ struct starData {
 	bool hasCompanion = false;          // Has planetary system
 };
 
-class SpiralModel:public sf::Drawable, sf::Transformable {
+class SpiralModel:public sf::Drawable, public sf::Transformable {
 private:
-	sf::VertexArray mLines;
 	sf::VertexArray mPointStar;
+	sf::VertexArray mPointStarArm;
 	sf::VertexArray mStarPlus;
-	sf::VertexArray mDust;
-	sf::VertexArray mGas;
 
 	ModelData* mData;
 
@@ -69,14 +60,13 @@ private:
 	sf::Color getArmColor(float normalizedIntensity) const;
 	sf::Color getStarColor(float randomValue) const;
 
-	void generateSpiralArms();
+	void generateArmStars();
 	void generateStars();
-	void generateDust();
-	void generateGas();
+	
+	void cleanupCoreRadius();
 public:
-
 	SpiralModel(ModelData* data);
-	~SpiralModel();
+	virtual ~SpiralModel();
 
 	void update(const float& delta_time, sf::Vector2f mouseViewPos);
 

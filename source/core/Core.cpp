@@ -131,9 +131,9 @@ void Core::coreInitStateData() { // send window state stack and fonts to state d
 	cr_Statedata.sd_gridSize = cr_gridSize;
 	auto ws = cr_Window->getSize();
 	cr_Statedata.sd_characterSize_debug = mmath::calcCharSize(ws.x, ws.y, 200U);
-	cr_Statedata.sd_characterSize_game_big = mmath::calcCharSize(ws.x, ws.y, 82U);
-	cr_Statedata.sd_characterSize_game_medium = mmath::calcCharSize(ws.x, ws.y, 100U);
-	cr_Statedata.sd_characterSize_game_small = mmath::calcCharSize(ws.x, ws.y, 120U);
+	cr_Statedata.sd_characterSize_game_big = mmath::calcCharSize(ws.x, ws.y, 89U);
+	cr_Statedata.sd_characterSize_game_medium = mmath::calcCharSize(ws.x, ws.y, 120U);
+	cr_Statedata.sd_characterSize_game_small = mmath::calcCharSize(ws.x, ws.y, 156U);
 	// boolean for gui (make for extra reset)
 	cr_Statedata.sd_reserGUI = false;
 

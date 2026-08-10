@@ -24,12 +24,11 @@ gui::CheckBox::CheckBox(sf::Vector2f _pos, float _size, sf::Font& _font, std::st
 
 gui::CheckBox::~CheckBox() {}
 
-void gui::CheckBox::update(const sf::Vector2f& mousePosWindow) {
-	if (!mData.isActive) {
-		mState = ComponentState::CS_DISABLED;
-		return;
-	}
+const bool gui::CheckBox::isActived() const { return _mActive; }
+void gui::CheckBox::changeActivity(const bool _value) { _mActive = _value; }
+void gui::CheckBox::togleActive() { _mActive = !_mActive; }
 
+void gui::CheckBox::update(const sf::Vector2f& mousePosWindow) {
 	mState = ComponentState::CS_IDLE;
 
 	sf::Color offset(20, 20, 20);
@@ -37,7 +36,6 @@ void gui::CheckBox::update(const sf::Vector2f& mousePosWindow) {
 		mState = ComponentState::CS_HOVER;
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 			mState = ComponentState::CS_ACTIVE;
-		mState = ComponentState::CS_ACTIVE;
 	}
 
 	switch (mState) {
@@ -51,7 +49,6 @@ void gui::CheckBox::update(const sf::Vector2f& mousePosWindow) {
 	case ComponentState::CS_ACTIVE:
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && _isBlocked == false) {
 			checkShape.setFillColor(fill - offset);
-
 			togleActive();
 			_isBlocked = true;
 		}

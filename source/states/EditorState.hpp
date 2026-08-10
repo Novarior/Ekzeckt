@@ -15,6 +15,7 @@
 #include "../GUI/components/selector.hpp"
 #include "../GUI/components/staticSelector.hpp"
 #include "../GUI/components/slider.hpp"
+#include "../GUI/components/checkbox.hpp"
 
 
 enum cViewGen {
@@ -54,6 +55,7 @@ private:
 	void initButtons();		// Initialize buttons
 	void initSelectors();	// Initialize selectors
 	void initTabMenu();		// Initialize tab menu
+	void initTabMenuCheckbox();		// Initialize tab menu
 
 	void initNoice();		// Initialize noise
 	void initMathMoodels();

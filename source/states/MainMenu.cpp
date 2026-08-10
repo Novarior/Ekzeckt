@@ -79,6 +79,7 @@ void MainMenu::initButtons() {
 
 void MainMenu::initGUI() {
 	Itext.setCharacterSize(IstateData->sd_characterSize_debug);
+	IView.move(-IView.getCenter());
 	initBackground();
 	initButtons();
 	initBackgroundSpiral();
@@ -201,6 +202,8 @@ void MainMenu::update(const float& delta_time) {
 		updateDebugTextState(delta_time);
 		updateDebugText();
 	}
+
+	sModel.get()->rotate(sf::degrees(-delta_time/2.f));
 }
 
 void MainMenu::updateInput(const float& delta_time) {
@@ -274,12 +277,13 @@ void MainMenu::updateSounds(const float& delta_time) {
 
 void MainMenu::render(sf::RenderWindow& target) {
 	IRenderTexture.clear();
-	IRenderTexture.setView(IView);
 
 	//for (auto& it : backgrond_shapes)
 	//	IRenderTexture.draw(it);
-
+	IRenderTexture.setView(IView);
 	IRenderTexture.draw(*sModel);
+	IRenderTexture.setView(IRenderTexture.getDefaultView());
+
 
 	if (!IGUILayout.empty())
 		for (auto& lay : IGUILayout)

@@ -13,6 +13,7 @@ void EditorState::initGUI() {
 	initButtons();
 	initSelectors();
 	initDebugText();
+	initTabMenuCheckbox();
 }
 
 void EditorState::initTabMenu() { // tab menu
@@ -23,6 +24,32 @@ void EditorState::initTabMenu() { // tab menu
 	tabShape.setOutlineThickness(5.f);
 	tabShape.setOutlineColor(sf::Color(100, 100, 100, 150));
 	showTabmenu = false;
+}
+
+void EditorState::initTabMenuCheckbox() {
+	sf::Vector2f tabSize = tabShape.getSize();
+	sf::Vector2f tabPos = tabShape.getPosition();
+	float btnSize = mmath::p2pX(2.F, tabSize.y);
+
+	////sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(54.f, tbSize.y)),
+	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_DUST"] = new gui::CheckBox(
+	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(60.f, tabSize.y)),
+	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rDust", spiralDrawData->rDust, IstateData->sd_characterSize_game_small);
+	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_GAS"] = new gui::CheckBox(
+	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(62.f, tabSize.y)),
+	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rGas", spiralDrawData->rGas, IstateData->sd_characterSize_game_small);
+	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_LINES"] = new gui::CheckBox(
+	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(64.f, tabSize.y)),
+	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rLines", spiralDrawData->rLines, IstateData->sd_characterSize_game_small);
+	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_STARS"] = new gui::CheckBox(
+	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(66.f, tabSize.y)),
+	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rStars", spiralDrawData->rStars, IstateData->sd_characterSize_game_small);
+	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_ARMSTARS"] = new gui::CheckBox(
+	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(68.f, tabSize.y)),
+	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rArmStars", spiralDrawData->rArmStars, IstateData->sd_characterSize_game_small);
+	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_PLUS"] = new gui::CheckBox(
+	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(70.f, tabSize.y)),
+	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rStarPlus", spiralDrawData->rStarPlus, IstateData->sd_characterSize_game_small);
 }
 
 void EditorState::initButtons() { // init buttons
@@ -67,7 +94,7 @@ void EditorState::initButtons() { // init buttons
 }
 
 void EditorState::initSelectors() { // init static selector in tab menu
-	auto& font = *FontManager::getFont(FontID::FONT_GAMEF_01);
+	auto& font = *FontManager::getFont(FontID::FONT_DEBUG);
 	//gui::SliderFloat sl(pos, size, font, charsize,baseVal, min, max, name);
 	sf::Vector2f tbPos = tabShape.getPosition();
 	sf::Vector2f tbSize = tabShape.getSize();
@@ -103,40 +130,21 @@ void EditorState::initSelectors() { // init static selector in tab menu
 
 	auto& sData = spiralData;
 
-	staticSelector[cViewGen::vSpiral]["SPR_GALX_RAD"] = new gui::SliderFloat(
-		tbPos, btnSize, font, IstateData->sd_characterSize_game_small, sData.galaxyRadius, 1'500.f, 150'000.f, "Galaxy Radius: ");
-
 	staticSelectorUInt[cViewGen::vSpiral]["SPR_ARMS"] = new gui::SliderUInt(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(6.f, tbSize.y)),
+		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(1.f, tbSize.y)),
 		btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArms, 1U, 30U, "Spiral Arms: ");
 
 	staticSelector[cViewGen::vSpiral]["SPR_ARMS_CURVE"] = new gui::SliderFloat(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(12.f, tbSize.y)),
+		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(7.f, tbSize.y)),
 		btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArmCurvature, 0.f, 90.f, "Spiral Arms Curve: ");
 
 	staticSelector[cViewGen::vSpiral]["SPR_CORE_RAD"] = new gui::SliderFloat(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(18.f, tbSize.y)),
+		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(13.f, tbSize.y)),
 		btnSize, font, IstateData->sd_characterSize_game_small, sData.CoreRadius, 0.f, 1000.0f, "Core Radius: ");
 
-	staticSelector[cViewGen::vSpiral]["SPR_CORE_BRNTH"] = new gui::SliderFloat(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(24.f, tbSize.y)),
-		btnSize, font, IstateData->sd_characterSize_game_small, sData.CoreBrightness, 0.f, 100.f, "Core Brightness: ");
-
-	staticSelector[cViewGen::vSpiral]["SPR_DENS_DUST"] = new gui::SliderFloat(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(30.f, tbSize.y)),
-		btnSize, font, IstateData->sd_characterSize_game_small, sData.DustDensity, 0, 1000, "Density of Dust: ");
-
-	staticSelector[cViewGen::vSpiral]["SPR_DENS_GAS"] = new gui::SliderFloat(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(36.f, tbSize.y)),
-		btnSize, font, IstateData->sd_characterSize_game_small, sData.GasDensity, 0U, 10000U, "Density of Gas: ");
-
-	staticSelectorUInt[cViewGen::vSpiral]["SPR_STAR_COUNT"] = new gui::SliderUInt(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(42.f, tbSize.y)),
-		btnSize, font, IstateData->sd_characterSize_game_small, sData.starCount, 1000U, 100000U, "Star Cound: ");
-
-	staticSelectorUInt[cViewGen::vSpiral]["SPR_ARM_LEN"] = new gui::SliderUInt(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(48.f, tbSize.y)),
-		btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArmCount, 100U, 500U, "Spiral Arm Length: ");
+	staticSelectorUInt[cViewGen::vSpiral]["SPR_ARM_WIDHT"] = new gui::SliderUInt(
+		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(19.f, tbSize.y)),
+		btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArmsWigth, 100U, 20000U, "Spiral Arm Width: ");
 }
 
 void EditorState::initNoice() {
@@ -169,6 +177,7 @@ void EditorState::initMathMoodels() {
 
 void EditorState::initSpiralMathModel() {
 	spiralModel = new SpiralModel(&spiralData);
+
 }
 
 void EditorState::initLSystemMathModel() {	// init LSystem
@@ -226,6 +235,7 @@ EditorState::~EditorState() {
 			delete it.second;
 
 	delete m_NoiceViewer;
+	delete spiralModel;
 	delete selector;
 	delete myLS;
 	delete m_noiceData;
@@ -262,13 +272,8 @@ void EditorState::updateDebugTextState(const float& delta_time) {
 			<< "\n\tRadius: " << spiralData.galaxyRadius
 			<< "\n\tCount Stars: " << spiralData.starCount
 			<< "\n\tArms: " << spiralData.spiralArms
-			<< "\n\tArms Length: " << spiralData.spiralArmCount
 			<< "\n\tArms Curvature: " << spiralData.spiralArmCurvature
-			<< "\n\tCore Radius: " << spiralData.CoreRadius
-			<< "\n\tCore Brightness: " << spiralData.CoreBrightness
-			<< "\n\tDensity Dust: " << spiralData.DustDensity
-			<< "\n\tDensity Gas: " << spiralData.GasDensity;
-
+			<< "\n\tCore Radius: " << spiralData.CoreRadius;
 		break;
 	}
 }
@@ -457,7 +462,6 @@ void EditorState::updateButtons(const float& delta_time) {
 	if (IGUILayout[cViewGen::vAll]["G_SEED"]->isPressed() && getKeytime()) {
 		uint64_t ns = mmath::splitmix64(std::rand());;
 		m_noiceData->seed = ns;
-		spiralData.seed = ns;
 	}
 	//scope butons
 
@@ -493,33 +497,6 @@ void EditorState::updateButtons(const float& delta_time) {
 		if (IGUILayout[cViewGen::vSpiral]["G_SPIRAL"]->isPressed() && getKeytime()) {
 			spiralModel->regenerateSpiral();
 		}
-		if (staticSelector[cViewGen::vSpiral]["SPR_GALX_RAD"]->isValueChanged()) {
-			spiralData.galaxyRadius = staticSelector[cViewGen::vSpiral]["SPR_GALX_RAD"]->getValue();
-		}
-		if (staticSelectorUInt[cViewGen::vSpiral]["SPR_ARMS"]->isValueChanged()) {
-			spiralData.spiralArms = staticSelectorUInt[cViewGen::vSpiral]["SPR_ARMS"]->getValue();
-		}
-		if (staticSelector[cViewGen::vSpiral]["SPR_ARMS_CURVE"]->isValueChanged()) {
-			spiralData.spiralArmCurvature = staticSelector[cViewGen::vSpiral]["SPR_ARMS_CURVE"]->getValue();
-		}
-		if (staticSelector[cViewGen::vSpiral]["SPR_CORE_RAD"]->isValueChanged()) {
-			spiralData.CoreRadius = staticSelector[cViewGen::vSpiral]["SPR_CORE_RAD"]->getValue();
-		}
-		if (staticSelector[cViewGen::vSpiral]["SPR_CORE_BRNTH"]->isValueChanged()) {
-			spiralData.CoreBrightness = staticSelector[cViewGen::vSpiral]["SPR_CORE_BRNTH"]->getValue();
-		}
-		if (staticSelector[cViewGen::vSpiral]["SPR_DENS_DUST"]->isValueChanged()) {
-			spiralData.DustDensity = staticSelector[cViewGen::vSpiral]["SPR_DENS_DUST"]->getValue();
-		}
-		if (staticSelector[cViewGen::vSpiral]["SPR_DENS_GAS"]->isValueChanged()) {
-			spiralData.GasDensity = staticSelector[cViewGen::vSpiral]["SPR_DENS_GAS"]->getValue();
-		}
-		if (staticSelectorUInt[cViewGen::vSpiral]["SPR_STAR_COUNT"]->isValueChanged()) {
-			spiralData.starCount = staticSelectorUInt[cViewGen::vSpiral]["SPR_STAR_COUNT"]->getValue();
-		}
-		if (staticSelectorUInt[cViewGen::vSpiral]["SPR_ARM_LEN"]->isValueChanged()) {
-			spiralData.spiralArmCount = staticSelectorUInt[cViewGen::vSpiral]["SPR_ARM_LEN"]->getValue();
-		}
 		break;
 	default: // default case
 		break;
@@ -553,10 +530,8 @@ void EditorState::renderTabMenu(sf::RenderTarget& target) {
 
 	for (auto& it : staticSelector[current_View_Generator])
 		target.draw(*it.second);
-
 	for (auto& it : staticSelectorUInt[current_View_Generator])
 		target.draw(*it.second);
-
 	for (auto& it : IGUILayout[cViewGen::vAll])
 		target.draw(*it.second);
 	for (auto& it : IGUILayout[current_View_Generator])

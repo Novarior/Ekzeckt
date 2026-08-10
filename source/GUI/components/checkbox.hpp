@@ -9,7 +9,7 @@
 namespace gui {
 class CheckBox: public GuiComponent {
 private:
-	bool _mActive;
+	bool _mActive = false;
 	bool _isBlocked = false;
 
 	sf::RectangleShape boxShape, checkShape;
@@ -23,11 +23,14 @@ public:
 	~CheckBox();
 
 	// Accessors
-
+	bool isValueChanged();
+	const bool isActived() const override; // get bool state activity
 
 	// Modifiers 
+	void changeActivity(const bool _value) override; // set state to "Enable : true" or "Disable : false"
 
 	// Functions
+	void togleActive() override; // togle current state to inverted Disable <--> Enable
 	void update(const sf::Vector2f& mousePosWindow) override;
 
 	void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
