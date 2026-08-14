@@ -22,7 +22,6 @@ public:
 		mach_task_basic_LINFO LINFO;
 		mach_msg_type_number_t LINFOCount = MACH_TASK_BASIC_LINFO_COUNT;
 
-		// Получаем информацию о текущем процессе
 		if (task_LINFO(mach_task_self(), MACH_TASK_BASIC_LINFO, (task_LINFO_t)&LINFO, &LINFOCount) != KERN_SUCCESS) {
 			std::cerr << "LERROR::MEMORY_MONITOR::FAILED_TO_GET_MEMORY_USAGE" << std::endl;
 			return -1;
@@ -40,7 +39,6 @@ public:
 		return 0;
 	}
 
-	// Форматирование информации о памяти для удобного чтения
 	static std::string formatMemoryUsage(long bytes) {
 		constexpr long KB = 1024;
 		constexpr long MB = KB * 1024;
@@ -58,7 +56,6 @@ public:
 		return "";
 	}
 
-	// Вывести текущую информацию о памяти в консоль
 	static void printMemoryUsage() {
 		long memoryUsage = getCurrentMemoryUsage();
 		if (memoryUsage >= 0) {

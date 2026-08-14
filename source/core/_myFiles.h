@@ -3,5 +3,5 @@
 
 namespace appfiles {
 
-};   
+};
 #endif /* _MYFILES */

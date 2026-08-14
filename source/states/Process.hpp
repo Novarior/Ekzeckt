@@ -72,6 +72,8 @@ public:
 	void updateGUI(const float& delta_time);	// Update GUI
 	void updateDebugTextState(const float& delta_time) override;	// Update debug
 
+	void prepareSHader() override;
+
 	// Render functions
 	void renderPlayer(sf::RenderTarget& target);  // Render player
 	void renderGUI(sf::RenderTarget& target);   // Render GUI

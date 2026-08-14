@@ -4,9 +4,6 @@
 #include "../header.h"
 #include "../tools/appfn_logger.hpp"
 
-
-// Создаем перечисление для текстур, чтобы можно было использовать вместо
-// строковых литералов
 enum class TextureID {
 	TEXTURE_NULL,
 	TEXTURE_DEEP_OCEAN,
@@ -18,11 +15,9 @@ enum class TextureID {
 	TEXTURE_SNOW,
 	TEXTURE_PLAYER,
 	TEXTURE_SLIME,
-	// Текстуры интерфейса
 	TEXTURE_BACKGROUND_LAY_1,
 	TEXTURE_BACKGROUND_LAY_2,
 	TEXTURE_BACKGROUND_LAY_3,
-	// Текстуры предметов
 	ITEMS_STONE,
 	ITEMS_WOOD,
 	ITEMS_IRON_SWORD,
@@ -31,18 +26,14 @@ enum class TextureID {
 	ITEMS_HEALTH_POTION,
 	ITEMS_GOLD_COIN,
 	ITEMS_POISON_SMALL_REGENERATION,
-	// Инвентарь
 	INVENTORY_CELL_TEXTURE,
-	// Монеты
 	COINS_GOLD_NUGGET,
 	COINS_COPPER_NUGGET,
 	COINS_SILVER_NUGGET,
 };
 
-// Вспомогательная структура для хранения пар TextureID -> строка
 struct TextureIDMapping {
 	static std::unordered_map<TextureID, std::string> idToStringMap;
-
 	static void initTextureIDMapping() {
 		idToStringMap = {
 			{TextureID::TEXTURE_NULL, "texture_null"},
@@ -130,7 +121,7 @@ public:
 			m_textures.emplace(textureName, std::move(texture));
 			return true;
 		} else {
-			appfn::Logger::logStatic("failed to load: " + textureName, "TextureManager::loadTexture()", logType::LERROR); // Логируем ошибку
+			appfn::Logger::logStatic("failed to load: " + textureName, "TextureManager::loadTexture()", logType::LERROR);
 			return false;
 		}
 	}
@@ -149,12 +140,11 @@ public:
 			m_textures.emplace(textureName, std::move(texture));
 			return true;
 		} else {
-			appfn::Logger::logStatic("failed to load: " + textureName, "TextureManager::loadTexture()", logType::LERROR); // Логируем ошибку
+			appfn::Logger::logStatic("failed to load: " + textureName, "TextureManager::loadTexture()", logType::LERROR);
 			return false;
 		}
 	}
 
-	// Метод для получения текстуры по перечислению
 	static inline sf::Texture& getTexture(TextureID textureID) {
 		std::string textureName = TextureIDMapping::toString(textureID);
 

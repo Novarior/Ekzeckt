@@ -43,6 +43,7 @@ public:
 	unsigned int sd_characterSize_game_big;
 	unsigned int sd_characterSize_game_medium;
 	unsigned int sd_characterSize_game_small;
+	float* sd_elaspedTime;
 	float sd_gridSize;
 	bool sd_reserGUI;
 
@@ -127,7 +128,9 @@ public:
 	virtual void updateKeytime(const float& delta_time);						// Update key time (virtual function)
 	virtual void updateInput(const float& delta_time) = 0;	// Update input (pure virtual function)
 
-	virtual void update(const float& delta_time) = 0;			// Update the state (pure virtual function)
-	virtual void render(sf::RenderWindow& target) = 0;							// Render the state (pure virtual function)
+
+	virtual void prepareSHader() = 0;					// prearing shader for a draw my shit (set uniforms and etc)
+	virtual void update(const float& delta_time) = 0;	// Update the state (pure virtual function)
+	virtual void render(sf::RenderWindow& target) = 0;	// Render the state (pure virtual function)
 };
 #endif /* STATE */

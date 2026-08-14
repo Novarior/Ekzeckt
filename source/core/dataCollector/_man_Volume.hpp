@@ -7,15 +7,15 @@
 namespace gfx {
 enum class SoundCategory {
 	vol_MASTER,
-	vol_SFX,     // Звуковые эффекты
-	vol_MUSIC,    // Музыка
-	vol_AMBIENT,   // Фоновые звуки
-	vol_ENTITY,   // Звуки, связанные с другими сущностями в игре
-	vol_UI,     // Звуки пользовательского интерфейса
-	vol_DIALOGUE,  // Диалоги или голосовые звуки
-	vol_FOLEY,    // Звуки движения персонажей или предметов
-	vol_WEAPON,   // Звуки оружия
-	vol_ENVIRONMENT, // Звуки окружающей среды
+	vol_SFX,
+	vol_MUSIC,
+	vol_AMBIENT,
+	vol_ENTITY,
+	vol_UI,
+	vol_DIALOGUE,
+	vol_FOLEY,
+	vol_WEAPON,
+	vol_ENVIRONMENT,
 	vol_COUNT
 };
 

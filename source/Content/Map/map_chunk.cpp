@@ -5,7 +5,7 @@ Chunk::Chunk(sf::Vector2i cPosition) {
 	mBlocks.resize(CHUNK_VECTOR_SIZE);
 	chunkState = ChunkMemoryState::CHS_NULL;
 	chunkPosition = cPosition;
-	
+
 }
 
 Chunk::~Chunk() {

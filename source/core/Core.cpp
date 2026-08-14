@@ -1,12 +1,15 @@
 #include "Core.h"
 
-// инициализация реестра предметов
-
+// Static Clock & FPS
 unsigned int appfn::FPS::mFrame = 0;
 unsigned int appfn::FPS::mFps = 0;
 sf::Clock appfn::FPS::mClock = sf::Clock();
+// Static Textures
 std::unordered_map<std::string, sf::Texture> TextureManager::m_textures;
 std::unordered_map<TextureID, std::string> TextureIDMapping::idToStringMap;
+// Static Shaders 
+std::unordered_map<std::string, sf::Shader> ShaderManager::m_shader;
+std::unordered_map<ShaderID, std::string> ShaderIDMapping::idToStringMap;
 
 // check if app directory exists
 void Core::coreInitDirectories() {
@@ -23,6 +26,9 @@ void Core::coreInitVariabless() {
 	cr_gfxSettings = std::make_shared<gfx::myGFXStruct>();
 	cr_VolumeCollector = std::make_shared<gfx::VolumeCollector>();
 	cr_KeySuppors = std::make_shared<std::map<std::string, uint16_t>>();
+	cr_deltaTime = 0.f;
+	cr_elapsedTime = 0.f;
+
 
 	if (!cr_LoadData()) {
 		appfn::Logger::logStatic("Failed to load data!", "Core::coreInitVariables()");
@@ -117,6 +123,12 @@ void Core::coreInitTextures() {
 	//TextureManager::loadTexture(TextureID::COINS_SILVER_NUGGET, ItemTextures::coins::item_img_silver_nuggen);
 }
 
+void Core::coreInitShaders() {
+	ShaderManager::initialize();
+	ShaderManager::loadshader(ShaderID::SHADER_BLACKHOLE, appfn::path::shaders::shader_blackhole);
+	ShaderManager::loadshader(ShaderID::SHADER_SUN_SURFACE, appfn::path::shaders::shader_sun_surface);
+}
+
 void Core::coreInitStateData() { // send window state stack and fonts to state data
 	cr_Statedata.sd_Window = cr_Window;
 	cr_Statedata.sd_States = &cr_State;
@@ -127,6 +139,7 @@ void Core::coreInitStateData() { // send window state stack and fonts to state d
 	cr_Statedata.sd_gfxSettings = cr_gfxSettings;
 	// volume collector
 	cr_Statedata.sd_VolumeCollector = cr_VolumeCollector;
+	cr_Statedata.sd_elaspedTime = &cr_elapsedTime;
 	// character sizes and grid size
 	cr_Statedata.sd_gridSize = cr_gridSize;
 	auto ws = cr_Window->getSize();
@@ -220,6 +233,7 @@ Core::Core() {
 	coreInitLocations();
 	coreInitKeyboard();
 	coreInitTextures();
+	coreInitShaders();
 	coreInitWindow();
 	coreInitLua();
 	coreInitKeyBind();
@@ -269,6 +283,7 @@ void Core::run() {
 		updateDeltaTime();
 		update();
 		updateSound();
+		updateShader();
 		render();
 	}
 }
@@ -308,12 +323,6 @@ void Core::updateEventsWindow() {
 	}
 }
 
-void Core::render() {
-	cr_Window->clear();
-	if (!cr_State.empty()) cr_State.top()->render(*cr_Window.get());
-	cr_Window->display();
-}
-
 void Core::updateSound() {
 	if (!cr_State.empty()) cr_State.top()->updateSounds(cr_deltaTime);
 }
@@ -321,5 +330,16 @@ void Core::updateSound() {
 void Core::updateDeltaTime() {
 	cr_deltaTime = 0;
 	cr_deltaTime = cr_deltaClock.restart().asSeconds();
+	cr_elapsedTime += cr_deltaTime;
 	appfn::FPS::update();
+}
+
+void Core::updateShader() {
+	if (!cr_State.empty()) cr_State.top()->prepareSHader();
+}
+
+void Core::render() {
+	cr_Window->clear();
+	if (!cr_State.empty()) cr_State.top()->render(*cr_Window.get());
+	cr_Window->display();
 }

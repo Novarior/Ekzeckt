@@ -31,11 +31,6 @@ const char localisation_UA[] = "localisation/UKR.json";
 const char localisation_EN[] = "localisation/ENG.json";
 };
 
-namespace shders { // shaders
-const char M_SHADER_01_F[] = "shaders/bloom.frag";
-const char M_SHADER_02_V[] = "shaders/bloom.vert";
-};
-
 namespace sprites { // sprites
 const char texture_NULL[] = "textures/gui/nulltexture.png";
 const char texture_SLIME[] = "sprites/Slime_01.png";
@@ -47,7 +42,7 @@ const char texture_CellInventory_path[] = "textures/textures/CellOutLine.png";
 const char texture_background_mainmenu_lay_1[] = "textures/gui/Lay_1.png";
 const char texture_background_mainmenu_lay_2[] = "textures/gui/Lay_2.png";
 const char texture_background_mainmenu_lay_3[] = "textures/gui/Lay_3.png";
-}
+};
 
 namespace textures { // textures
 const char texture_DEEP_OCEAN[] = "textures/tiles/deep_ocean.png";
@@ -59,18 +54,23 @@ const char texture_STONE[] = "textures/tiles/stone.png";
 const char texture_SNOW[] = "textures/tiles/snow.png";
 const char texture_NULL[] = "textures/NULL_TEXTURE.png";
 const char folder_Trees[] = "textures/Trees/";
-}
+};
+
+namespace shaders { // textures
+const char shader_sun_surface[] = "shaders/sSunSurface.frag";
+const char shader_blackhole[] = "shaders/sBlackHole.frag";
+};
 
 namespace sounds { // sounds
 const char music_menu[] = "sounds/music/music_01.wav";
 const char selbtn_menu[] = "sounds/sfx/selbtn_01.wav";
 const char press_newg[] = "sounds/sfx/press_ng_01.wav";
 const char press_btn[] = "sounds/sfx/press_btn_01.wav";
-}
+};
 
 namespace scripts {
 const char lua_test[] = "scripts/test.lua";
-}
+};
 };
 }; // namespace myConst
 

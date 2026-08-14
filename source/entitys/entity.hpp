@@ -83,9 +83,9 @@ public:
 
 	// Default constructor for the Entity class
 	Entity(entityEnum::entityBehaviorClass enumBehavior = entityEnum::entityBehaviorClass::ebc_VOID,
-		  entityEnum::entityMovementState enumMovementState = entityEnum::entityMovementState::ems_VOID,
-		  entityEnum::entityState enumState = entityEnum::entityState::es_VOID,
-		  entityEnum::entityDirection enumDirection = entityEnum::entityDirection::ed_VOID);
+		   entityEnum::entityMovementState enumMovementState = entityEnum::entityMovementState::ems_VOID,
+		   entityEnum::entityState enumState = entityEnum::entityState::es_VOID,
+		   entityEnum::entityDirection enumDirection = entityEnum::entityDirection::ed_VOID);
 
 	// Virtual destructor for the Entity class
 	virtual ~Entity();
@@ -162,11 +162,11 @@ public:
 
 	/// @brief Sets the collision state of the entity.
 	/// @param isCollision A boolean value indicating the collision state.
-	inline virtual void e_setCollision(const bool isCollision) { this->isCollision = isCollision; } 
+	inline virtual void e_setCollision(const bool isCollision) { this->isCollision = isCollision; }
 
 	/// @brief Loads a texture from a file and applies it to the entity's sprite.
 	/// @param file_path The path to the texture file.
-	inline virtual void e_updateTexture(const sf::Texture& _texture) { this->m_texture=_texture; }
+	inline virtual void e_updateTexture(const sf::Texture& _texture) { this->m_texture = _texture; }
 
 	/// @brief Sets the entity's sprite texture using a pointer to an sf::Texture.
 	/// @param texture A pointer to the sf::Texture to apply.

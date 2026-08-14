@@ -13,7 +13,6 @@
 #include "item_wood.hpp"
 
 namespace Items {
-// Пустое пространство имен - служит только для группировки предметов
 }
 
 #endif /* ALL_ITEMS */

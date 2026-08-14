@@ -359,6 +359,9 @@
     <ClInclude Include="source\core\math\models fractal\SpiralModel.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="source\core\dataCollector\_man_Shader.hpp">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />
@@ -373,6 +376,9 @@
     <None Include="resouces\shaders\fragment.glsl" />
     <None Include="resouces\shaders\shdr_glitch.glsl" />
     <None Include="resouces\styles\styles.json" />
+    <None Include="resouces\shaders\sBlackHole.frag" />
+    <None Include="resouces\shaders\sSunSurface.frag" />
+    <None Include="build\x64\Debug\resouces\shaders\sBlackHole.frag" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="ico.png">

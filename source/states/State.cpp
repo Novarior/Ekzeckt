@@ -57,6 +57,7 @@ void State::updateDebugTextBase(const float& delta_time) {
 		<< appfn::MemoryUsageMonitor::formatMemoryUsage(appfn::MemoryUsageMonitor::getCurrentMemoryUsage())
 		<< "\nCurrent State:\t" << IStateName
 		<< "\nDelta Time:\t" << delta_time
+		<< "\nTime total:\t" << *IstateData->sd_elaspedTime
 		<< "\nFPS delta:\t" << deltaF
 		<< "\nFPS Clock:\t" << appfn::FPS::getFPS()
 		<< "\nFPS limit:\t" << IstateData->sd_gfxSettings.lock()->frameRateLimit

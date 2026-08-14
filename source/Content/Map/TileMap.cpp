@@ -351,12 +351,10 @@ void TileMap::updateTileCollision(Entity& entity, const float& delta_time) {
 				sf::Vector2f collisionDepth = getCollisionDepth(nextPositionBounds, wallBounds);
 
 				if (std::abs(collisionDepth.x) < std::abs(collisionDepth.y)) {
-					// Горизонтальное столкновение
 					entity.getMovement()->stopVelocityX();
 					entity.e_setPosition(nextPositionBounds.position.x + collisionDepth.x,
 										 playerBounds.position.y);
 				} else {
-					// Вертикальное столкновение
 					entity.getMovement()->stopVelocityY();
 					entity.e_setPosition(playerBounds.position.x,
 										 nextPositionBounds.position.y + collisionDepth.y);

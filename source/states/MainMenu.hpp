@@ -48,8 +48,10 @@ public:
 	void updateInput(const float& delta_time); // Update input
 	void updateSounds(const float& delta_time); // Update sounds
 	void updateButtons();            // Update buttons
-
 	void updateGUI(const float& delta_time);  // Update GUI
+
+	void prepareSHader() override;
+
 	void render(sf::RenderWindow& target);   // Render
 
 	//virtual size_t getMemoryUsage() const { return sizeof(*this); }

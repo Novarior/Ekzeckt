@@ -84,6 +84,7 @@
     <ClInclude Include="source\Content\Map\TileMap.hpp" />
     <ClInclude Include="source\core\cmakever.h" />
     <ClInclude Include="source\core\Core.h" />
+    <ClInclude Include="source\core\dataCollector\_man_Shader.hpp" />
     <ClInclude Include="source\core\dataCollector\_keybind_enum.h" />
     <ClInclude Include="source\core\dataCollector\_man_graphics.hpp" />
     <ClInclude Include="source\core\dataCollector\_man_Texture.hpp" />
@@ -138,6 +139,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />
+    <None Include="build\x64\Debug\resouces\shaders\sBlackHole.frag" />
     <None Include="license" />
     <None Include="metadata\cmakever.h.in" />
     <None Include="metadata\Info.plist" />
@@ -147,7 +149,9 @@
     <None Include="resouces\localisation\ENG.json" />
     <None Include="resouces\localisation\UKR.json" />
     <None Include="resouces\shaders\fragment.glsl" />
+    <None Include="resouces\shaders\sBlackHole.frag" />
     <None Include="resouces\shaders\shdr_glitch.glsl" />
+    <None Include="resouces\shaders\sSunSurface.frag" />
     <None Include="resouces\styles\styles.json" />
   </ItemGroup>
   <ItemGroup>

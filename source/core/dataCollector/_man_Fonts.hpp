@@ -4,9 +4,9 @@
 #include <unordered_map>
 #include <memory>
 
-enum class FontID{
-FONT_GAMEF_01,
-FONT_DEBUG
+enum class FontID {
+	FONT_GAMEF_01,
+	FONT_DEBUG
 };
 
 class FontManager {

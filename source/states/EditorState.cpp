@@ -507,6 +507,8 @@ void EditorState::updateButtons(const float& delta_time) {
 
 void EditorState::updateSounds(const float& delta_time) {}
 
+
+
 void EditorState::update(const float& delta_time) {
 	// update keytime for next function used it for keypress delay
 	updateKeytime(delta_time);
@@ -523,6 +525,25 @@ void EditorState::update(const float& delta_time) {
 		updateDebugTextState(delta_time);
 		updateDebugText();
 	}
+}
+
+void EditorState::prepareSHader() {
+	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_BLACKHOLE);
+	float cr_rad = spiralData.CoreRadius;
+	sf::Glsl::Vec2 resolution = sf::Vector2f(IRenderTexture.getSize());
+	sf::Glsl::Vec2 shapeSize = sf::Vector2f(cr_rad * 2.f, cr_rad * 2.f);
+	sf::Glsl::Vec2 shapePos(-cr_rad, -cr_rad);
+	float& time = *IstateData->sd_elaspedTime;
+	auto viview = IView.getSize();
+
+	// Pass object center and radius to shader
+	sh_blhole.setUniform("iObjectPos", shapePos);
+	sh_blhole.setUniform("iObjectRadius", cr_rad);
+	sh_blhole.setUniform("iViewSize", IView.getSize());
+	sh_blhole.setUniform("iViewCenter", IView.getCenter());
+	sh_blhole.setUniform("iTime", time);
+	sh_blhole.setUniform("iResolution", resolution);
+
 }
 
 void EditorState::renderTabMenu(sf::RenderTarget& target) {
@@ -543,6 +564,7 @@ void EditorState::renderTabMenu(sf::RenderTarget& target) {
 
 void EditorState::render(sf::RenderWindow& target) {
 	// layer 0 - math models (noice, trees, etc)
+	auto& shdr = ShaderManager::getshader(ShaderID::SHADER_BLACKHOLE);
 
 	IRenderTexture.clear();
 	IRenderTexture.setView(IView);
@@ -558,7 +580,7 @@ void EditorState::render(sf::RenderWindow& target) {
 			myLS->render(IRenderTexture);
 		break;
 	case cViewGen::vSpiral:
-		IRenderTexture.draw(*spiralModel);
+		IRenderTexture.draw(*spiralModel, &shdr);
 		break;
 	default:
 		break;

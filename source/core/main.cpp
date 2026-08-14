@@ -5,7 +5,7 @@
 int main(int argc, char** argv) {
 	auto path = argv[0];
 
-//	tst::tfn::test();
+	//	tst::tfn::test();
 	appfn::PathTool::initialise(path);
 	appfn::PathTool::initPathHomeDirectory();
 	appfn::PathTool::initPathResourcesDir();

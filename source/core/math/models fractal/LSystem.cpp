@@ -4,7 +4,7 @@
 bool LSystem::compareByGreen(const sf::RectangleShape& a, const sf::RectangleShape& b) {
 	sf::Color colorA = a.getFillColor();
 	sf::Color colorB = b.getFillColor();
-	return colorA.g < colorB.g; // Меньший зелёный оттенок будет впереди
+	return colorA.g < colorB.g;
 }
 
 size_t LSystem::getAxiomSize() { return sentence.length(); }
@@ -14,14 +14,10 @@ LSystem::LSystem() {
 }
 
 LSystem::~LSystem() {
-	// очистка стека
 	while (!stack.empty())
 		stack.pop();
-	// очистка вектора
 	line.clear();
-	// очистка правил
 	rules.clear();
-	// очистка строки
 	sentence.clear();
 }
 
@@ -85,24 +81,17 @@ void LSystem::applyRules() {
 	int randcolor = dis_color(gen);
 
 	for (char current : sentence) {
-		// Перебираем каждый символ текущего предложения
-		// (строки команды L-системы)
-		// Генерируем случайное число для вероятностных операций
+
 		int chance = dis(gen);
-		switch (current) // Обрабатываем символ в зависимости от его значения
-		{
+		switch (current) {
 		case 'd':
 		{
 			if (chance < data.chanceSkip)
 				break;
-			// Задаём размеры и параметры формы, представляющей элемент ствола
 			bufferShape.setSize(sf::Vector2f(data.width, data.length));
-			// Устанавливаем точку вращения в центр
 			bufferShape.setOrigin(sf::Vector2f(data.width / 2, data.length));
-			bufferShape.setPosition(data.nextPos + data.offsetPos); // Смещаем позицию с учётом оффсета
-			// Устанавливаем угол вращения
+			bufferShape.setPosition(data.nextPos + data.offsetPos);
 			bufferShape.setRotation(sf::degrees(data.currentAngle));
-			// Устанавливаем цвет (цвет дерева)
 			bufferShape.setFillColor(sf::Color(80, 35, 25, data.alpha));
 
 			////DEBUG
@@ -112,93 +101,82 @@ void LSystem::applyRules() {
 
 			debug_dots.append(p);
 
-			// Рассчитываем следующую позицию для элементов ствола
 			data.nextPos = data.pos + rotate(sf::Vector2f(0, -data.length), data.currentAngle + dis_angle(gen) * 0.3);
-			data.pos = data.nextPos; // Обновляем текущую позицию
+			data.pos = data.nextPos;
 
-			line.push_back(bufferShape); // Добавляем форму в линию (список элементов дерева)
+			line.push_back(bufferShape);
 			break;
 		}
 		case 'q':
-		{ // Дерево — элемент ствола (с смещением)
+		{
 			if (chance < data.chanceSkip)
-				break; // Пропускаем текущий элемент с заданной вероятностью
+				break;
 
-			// Задаём размеры и параметры формы, представляющей элемент ствола
 			bufferShape.setSize(sf::Vector2f(data.width, data.length));
-			// Устанавливаем точку вращения в центр
 			bufferShape.setOrigin(sf::Vector2f(data.width / 2, data.length));
-			bufferShape.setPosition(data.nextPos + data.offsetPos);             // Смещаем позицию с учётом оффсета
-			bufferShape.setRotation(sf::degrees(data.currentAngle + dis_angle(gen) * 0.15)); // Устанавливаем угол вращения
-			bufferShape.setFillColor(sf::Color(80, 35, 25, data.alpha));        // Устанавливаем цвет (цвет дерева)
+			bufferShape.setPosition(data.nextPos + data.offsetPos);
+			bufferShape.setRotation(sf::degrees(data.currentAngle + dis_angle(gen) * 0.15));
+			bufferShape.setFillColor(sf::Color(80, 35, 25, data.alpha));
 
 			////DEBUG
 			p.position = sf::Vector2f(data.nextPos + data.offsetPos);
 			p.color = sf::Color::White;
 			debug_dots.append(p);
 
-			// Рассчитываем следующую позицию для элементов ствола
-			data.nextPos = data.pos + rotate(sf::Vector2f(0, -data.length), data.currentAngle + dis_angle(gen) * 0.3);
-			data.pos = data.nextPos;   // Обновляем текущую позицию
-			line.push_back(bufferShape); // Добавляем форму в линию (список элементов дерева)
+			data.pos = data.nextPos;
+			line.push_back(bufferShape);
 			break;
 		}
 		case 's':
-		{ // Дерево — элемент листвы
-			// Рассчитываем следующую позицию для элемента листвы
+		{
+			bufferShape.setSize(sf::Vector2f(data.length + dis_angle(gen) % 3 + 1, data.width * 2.25));
+			bufferShape.setOrigin(sf::Vector2f(data.width / 2, data.length));
+			bufferShape.setPosition(data.pos + data.offsetPos);
+			bufferShape.setRotation(sf::degrees(data.currentAngle + dis_angle(gen)));
 
-			// Настраиваем параметры формы для листвы
-			bufferShape.setSize(sf::Vector2f(data.length + dis_angle(gen) % 3 + 1, data.width * 2.25)); // Генерируем случайный размер листа
-			bufferShape.setOrigin(sf::Vector2f(data.width / 2, data.length));                    // Устанавливаем точку вращения
-			bufferShape.setPosition(data.pos + data.offsetPos);                        // Смещаем позицию с учётом
-			bufferShape.setRotation(sf::degrees(data.currentAngle + dis_angle(gen)));             // Устанавливаем угол вращения
-
-			// Генерируем случайный оттенок зелёного цвета для листвы
 			randcolor = dis_color(gen);
 			bufferShape.setFillColor(sf::Color(0, randcolor, 0));
-			line.push_back(bufferShape); // Добавляем форму в линию
+			line.push_back(bufferShape);
 			data.nextPos = data.pos + rotate(sf::Vector2f(0, -data.width), data.currentAngle + dis_angle(gen) * 0.5);
-			data.pos = data.nextPos; // Обновляем текущую позицию
+			data.pos = data.nextPos;
 			break;
 		}
 		case '|':
 		{
-			// Настраиваем параметры формы для листвы
-			bufferShape.setSize(sf::Vector2f(data.length + dis_angle(gen) % 3 + 1, data.width * 2.25)); // Генерируем случайный размер листа
-			bufferShape.setOrigin(sf::Vector2f(data.width / 2, data.length));                    // Устанавливаем точку вращения
-			bufferShape.setPosition(data.pos + data.offsetPos);                        // Смещаем позицию с учётом
+			bufferShape.setSize(sf::Vector2f(data.length + dis_angle(gen) % 3 + 1, data.width * 2.25));
+			bufferShape.setOrigin(sf::Vector2f(data.width / 2, data.length));
+			bufferShape.setPosition(data.pos + data.offsetPos);
 
 			bufferShape.setRotation(
 				sf::degrees(data.currentAngle +
-				dis_angle(gen))); // Устанавливаем угол вращения
+				dis_angle(gen)));
 
-			// Генерируем случайный оттенок зелёного цвета для листвы
 			randcolor = dis_color(gen);
 			bufferShape.setFillColor(sf::Color(0, randcolor, 0));
 
-			line.push_back(bufferShape); // Добавляем форму в линию
+			line.push_back(bufferShape);
 			data.nextPos = data.pos + rotate(sf::Vector2f(0, -data.width), data.currentAngle + dis_angle(gen) * 0.5);
-			data.pos = data.nextPos; // Обновляем текущую позицию}
+			data.pos = data.nextPos;
 			break;
 		}
-		case '+': // Вращение направо
+		case '+':
 			data.currentAngle += 25.f + dis_angle(gen);
 			break;
-		case '-': // Вращение налево
+		case '-':
 			data.currentAngle -= 25.f + dis_angle(gen);
 			break;
-		case '[': // Сохраняем текущее состояние в стек
+		case '[':
 			if (data.length > 2.f)
-				data.length *= 0.85f; // Уменьшаем длину элементов
+				data.length *= 0.85f;
 			if (data.width > 1.f)
 				data.width *= 0.75f;
-			data.alpha *= uint8_t(float(data.alpha) * 0.9f); // Уменьшаем прозрачность
+			data.alpha *= uint8_t(float(data.alpha) * 0.9f);
 			// data.half_length = - data.width / 2;
-			stack.push(data); // Сохраняем состояние
+			stack.push(data);
 			break;
-		case ']':              // Восстанавливаем состояние из стека
-			data = stack.top(); // Восстанавливаем данные
-			stack.pop();       // Удаляем верхний элемент стека
+		case ']':
+			data = stack.top();
+			stack.pop();
 			break;
 		default:
 			break;

@@ -10,8 +10,8 @@ void appfn::PathTool::initialise(const char* path) {
 void appfn::PathTool::initPathHomeDirectory() {
 	std::filesystem::path p;
 #ifdef __APPLE__
-	//struct passwd* pw = getpwuid(getuid());
-	//return pw ? pw->pw_dir : nullptr;
+	struct passwd* pw = getpwuid(getuid());
+	return pw ? pw->pw_dir : nullptr;
 #elif _WIN32
 	PWSTR path = NULL;
 	HRESULT hr = SHGetKnownFolderPath(FOLDERID_LocalDocuments, 0, NULL, &path);

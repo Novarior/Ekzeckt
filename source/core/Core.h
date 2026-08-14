@@ -8,6 +8,7 @@
 #include "dataCollector/_man_Volume.hpp"
 #include "dataCollector/_man_graphics.hpp"
 #include "dataCollector/_man_Texture.hpp"
+#include "dataCollector/_man_Shader.hpp"
 #include "dataCollector/_man_Fonts.hpp"
 
 #include "../localisation/helperText.hpp"
@@ -45,6 +46,7 @@ private:
 
 	// Clock and time
 	float cr_deltaTime;
+	float cr_elapsedTime;
 	sf::Clock cr_deltaClock;
 
 	// Data (keyboard, Graph)
@@ -80,6 +82,7 @@ private:
 	void coreInitLocations();
 	void coreInitKeyboard();
 	void coreInitTextures();
+	void coreInitShaders();
 	void coreInitWindow();
 	void coreInitLua();
 	void coreInitKeyBind();
@@ -100,6 +103,7 @@ public:
 	void updateEventsWindow();
 	void updateDeltaTime();
 	void updateSound();
+	void updateShader();
 	void update();
 	void render();
 };

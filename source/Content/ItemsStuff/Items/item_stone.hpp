@@ -9,7 +9,7 @@ public:
 	virtual ~Stone() {}
 
 	void useItem() override {
-	
+
 	}
 
 	void update(const float& delta_time, sf::Vector2i mouse_pos) {}

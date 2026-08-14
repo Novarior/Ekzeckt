@@ -12,7 +12,7 @@ struct ModelData {
 	const float CoreRadius = 800.f;
 	const float spiralArmsWigth = 10000.f;	// arm size
 	const float spiralArmCurvature = 90.f;
-	const float galaxyRadius = 250'000.f;	
+	const float galaxyRadius = 250'000.f;
 };
 
 // basic spec star by temperature O, B, A, F, G, K, M.
@@ -53,6 +53,7 @@ private:
 	sf::VertexArray mPointStar;
 	sf::VertexArray mPointStarArm;
 	sf::VertexArray mStarPlus;
+	sf::CircleShape sBlackHole;
 
 	ModelData* mData;
 
@@ -62,7 +63,8 @@ private:
 
 	void generateArmStars();
 	void generateStars();
-	
+	void initShapes();
+
 	void cleanupCoreRadius();
 public:
 	SpiralModel(ModelData* data);

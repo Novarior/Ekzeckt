@@ -484,6 +484,9 @@ void SettingsState::update(const float& delta_time) {
 	}
 }
 
+void SettingsState::prepareSHader() {
+}
+
 void SettingsState::renderGui(sf::RenderTarget& target) {
 	for (auto& lay : IGUILayout)
 		for (auto& it : lay)

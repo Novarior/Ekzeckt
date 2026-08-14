@@ -8,8 +8,7 @@ public:
 	Wood(): Item(3, "Wood", true, true, false, 1, 99, 0, 0, {0, 0, 1}, TextureManager::getTexture(TextureID::ITEMS_WOOD)) {}
 	virtual ~Wood() {}
 
-	void useItem() override {
-	}
+	void useItem() override {}
 
 	void update(const float& delta_time, sf::Vector2i mouse_pos) {}
 };

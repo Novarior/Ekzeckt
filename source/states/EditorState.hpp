@@ -7,6 +7,7 @@
 
 #include "../core/math/models fractal/LSystem.hpp"
 #include "../core/math/models fractal/SpiralModel.hpp"
+#include "../core/dataCollector/_man_Shader.hpp"
 
 #include "../Content/Map/TileMap.hpp"
 
@@ -78,9 +79,11 @@ public:
 	void resetGUI() override;
 
 	void update(const float& delta_time);			// Update state
-	void updateInput(const float& delta_time);	// Update input
-	void updateButtons(const float& delta_time);					// Update buttons
-	void updateSounds(const float& delta_time);						// Update sounds
+	void updateInput(const float& delta_time);		// Update input
+	void updateButtons(const float& delta_time);	// Update buttons
+	void updateSounds(const float& delta_time);		// Update sounds
+
+	void prepareSHader() override;
 
 	// Render functions
 	void renderTabMenu(sf::RenderTarget& target);	// Render tab menu

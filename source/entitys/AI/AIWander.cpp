@@ -3,18 +3,15 @@
 
 AIWander::AIWander(Entity* self, float radius)
 	: AIOption(self, self), _radius(radius) {
-	// Инициализация центра блуждания с корректным использованием случайных значений
 	_center = _ai_self->e_getPosition() - sf::Vector2f((std::rand() % 20) - 10, (std::rand() % 20) - 10);
 
-	// Вычисление начального направления
 	sf::Vector2f toCenter = _center - _ai_self->e_getPosition();
 	float angleToCenter = std::atan2(toCenter.y, toCenter.x);
 
-	// Добавление случайного отклонения в пределах +/- 45 градусов
 	float angle = angleToCenter + ((std::rand() % 90) - 45) * M_PI / 180.0f;
 
 	_direction = sf::Vector2f(std::cos(angle), std::sin(angle));
-	_distance = static_cast<float>(std::rand() % static_cast<int>(_radius)); // Случайная дистанция в пределах радиуса
+	_distance = static_cast<float>(std::rand() % static_cast<int>(_radius));
 }
 
 AIWander::~AIWander() {}
@@ -22,16 +19,14 @@ AIWander::~AIWander() {}
 void AIWander::update(const float& delta_time) {
 	this->updateCooldown(delta_time);
 
-	// Если сущность достигла цели или прошёл таймер, выбираем новое направление
 	if (isCooldownOver() || _distance <= 0.f) {
 		sf::Vector2f toCenter = _center - _ai_self->e_getPosition();
 		float angleToCenter = std::atan2(toCenter.y, toCenter.x);
 
-		// Добавление случайного отклонения в пределах +/- 45 градусов
 		float angle = angleToCenter + ((std::rand() % 90) - 45) * M_PI / 180.0f;
 
 		_direction = sf::Vector2f(std::cos(angle), std::sin(angle));
-		_distance = static_cast<float>(std::rand() % static_cast<int>(_radius)); // Случайная дистанция
+		_distance = static_cast<float>(std::rand() % static_cast<int>(_radius));
 	}
 
 #if (_DEBUG)
@@ -51,20 +46,17 @@ void AIWander::update(const float& delta_time) {
 
 	_v4.position = _center;
 	_v4.color = sf::Color::Green;
-	// Линия от сущности к центру
+
 	_line.append(_v1);
 	_line.append(_v2);
 
-	// Линия от сущности к направлению
 	_line.append(_v3);
 	_line.append(_v4);
 #endif
 
-	// Обновляем позицию объекта на основе направления и времени
 	sf::Vector2f moveStep = _direction * delta_time;
 	_ai_self->e_move(moveStep.x, moveStep.y, delta_time);
 
-	// Уменьшаем оставшееся расстояние
 	_distance -= std::sqrt(moveStep.x * moveStep.x + moveStep.y * moveStep.y);
 
 	// if target faraway radius, return in area
@@ -73,7 +65,7 @@ void AIWander::update(const float& delta_time) {
 		float angleToCenter = std::atan2(toCenter.y, toCenter.x);
 		_direction = sf::Vector2f(std::cos(angleToCenter), std::sin(angleToCenter));
 		_ai_self->e_move(toCenter.x * delta_time, toCenter.y * delta_time, delta_time);
-	} // Обновляем позицию объекта на основе направления и времени
+	}
 
 	_ai_self->e_move(moveStep.x, moveStep.y, delta_time);
 

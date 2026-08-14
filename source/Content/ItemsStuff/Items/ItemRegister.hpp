@@ -31,7 +31,7 @@ public:
 	static std::shared_ptr<Item>& getItem(int id) {
 		auto& it = items.find(id);
 		if (it != items.end())
-			return it->second; // Возвращаем
+			return it->second;
 		else
 			return items[0]; // Return a default item if not found
 	}

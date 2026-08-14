@@ -25,12 +25,13 @@ void SpiralModel::regenerateSpiral() {
 
 	generateArmStars();
 	generateStars();
+	initShapes();
 
 	cleanupCoreRadius();
 }
 /*	// TODO LIST:
 	1. make uniq color maker for points
-	2. create prototype of solar 
+	2. create prototype of solar
 */
 sf::Color SpiralModel::getArmColor(float normalizedIntensity) const {
 	// Градієнт кольорів для рукавів: червоний -> помаранчевий -> жовтий -> білий
@@ -232,6 +233,12 @@ void SpiralModel::generateStars() {
 	}
 }
 
+void SpiralModel::initShapes() {
+	sBlackHole.setRadius(mData->CoreRadius);
+	sBlackHole.setPosition({-mData->CoreRadius,-mData->CoreRadius});
+	sBlackHole.setFillColor(sf::Color::White);
+}
+
 void SpiralModel::cleanupCoreRadius() {
 	for (size_t i = 0; i < mPointStarArm.getVertexCount(); ++i) {
 		auto& vertex = mPointStarArm[i];
@@ -260,8 +267,10 @@ void SpiralModel::draw(sf::RenderTarget& target, sf::RenderStates states) const 
 	states.texture = NULL;
 
 	// Рисуємо в порядку: пил та газ -> рукава -> зірки
-	target.draw(mPointStarArm, states);
-	target.draw(mPointStar, states);
-	target.draw(mStarPlus, states);
+	target.draw(mPointStarArm);
+	target.draw(mPointStar);
+	target.draw(mStarPlus);
+	target.draw(sBlackHole, states);
+	//	target.draw(sBlackHole);
 
 }

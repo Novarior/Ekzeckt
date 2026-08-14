@@ -34,31 +34,23 @@ protected:
 	}
 
 public:
-	/// @brief Конструктор для Coins
-	/// @param gold - золотые монеты
-	/// @param silver - серебряные монеты
-	/// @param copper - медные монеты
 	Coins(const int gold = 0, const int silver = 0, const int copper = 0)
 		: m_gold(gold), m_silver(silver), m_copper(copper) {}
 
 	virtual ~Coins() {}
 
-	// Сеттеры
 	void set_GoldCoinCount(const int value) { m_gold = value; }
 	void set_SilverCoinCount(const int value) { m_silver = value; }
 	void set_CopperCoinCount(const int value) { m_copper = value; }
 
-	// Добавление монет
 	void add_GoldCoinCount(const int value) { m_gold += value; }
 	void add_SilverCoinCount(const int value) { m_silver += value; }
 	void add_CopperCoinCount(const int value) { m_copper += value; }
 
-	// Геттеры
 	inline int get_GoldCointCount() const { return m_gold; }
 	inline int get_SilverCointCount() const { return m_silver; }
 	inline int get_CopperCointCount() const { return m_copper; }
 
-	// Обновление монет
 	void updateCoins() {
 		normalizeCoins(m_silver, m_copper, 100);
 		normalizeCoins(m_gold, m_silver, 100);
@@ -67,7 +59,7 @@ public:
 
 inline Coins operator+(const Coins& left, const Coins& right) {
 	Coins result(left.m_gold + right.m_gold, left.m_silver + right.m_silver, left.m_copper + right.m_copper);
-	result.updateCoins(); // Нормализация монет
+	result.updateCoins();
 	return result;
 }
 
@@ -76,14 +68,14 @@ inline Coins& operator+=(Coins& left, const Coins& right) {
 	left.m_gold += right.m_gold;
 	left.m_silver += right.m_silver;
 	left.m_copper += right.m_copper;
-	left.updateCoins(); // Нормализация монет
+	left.updateCoins();
 	return left;
 }
 
 // Minus operator for Coins
 inline Coins operator-(const Coins& left, const Coins& right) {
 	Coins result(left.m_gold - right.m_gold, left.m_silver - right.m_silver, left.m_copper - right.m_copper);
-	result.updateCoins(); // Нормализация монет
+	result.updateCoins();
 	return result;
 }
 
@@ -92,7 +84,7 @@ inline Coins& operator-=(Coins& left, const Coins& right) {
 	left.m_gold -= right.m_gold;
 	left.m_silver -= right.m_silver;
 	left.m_copper -= right.m_copper;
-	left.updateCoins(); // Нормализация монет
+	left.updateCoins();
 	return left;
 }
 
@@ -137,7 +129,7 @@ inline std::ostream& operator<<(std::ostream& os, const Coins& coin) {
 // Input stream operator for Coins
 inline std::istream& operator>>(std::istream& is, Coins& coin) {
 	is >> coin.m_gold >> coin.m_silver >> coin.m_copper;
-	coin.updateCoins(); // Нормализация монет после ввода
+	coin.updateCoins();
 	return is;
 }
 

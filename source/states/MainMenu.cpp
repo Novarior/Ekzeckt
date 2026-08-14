@@ -203,7 +203,7 @@ void MainMenu::update(const float& delta_time) {
 		updateDebugText();
 	}
 
-	sModel.get()->rotate(sf::degrees(-delta_time/2.f));
+	sModel.get()->rotate(sf::degrees(-delta_time / 2.f));
 }
 
 void MainMenu::updateInput(const float& delta_time) {
@@ -251,6 +251,25 @@ void MainMenu::updateGUI(const float& delta_time) {
 	// backgrond_shapes[1].rotate(sf::degrees(-delta_time));
 }
 
+
+void MainMenu::prepareSHader() {
+	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_BLACKHOLE);
+	float cr_rad = sData.CoreRadius;
+	sf::Glsl::Vec2 resolution = sf::Vector2f(IRenderTexture.getSize());
+	sf::Glsl::Vec2 shapeSize = sf::Vector2f(cr_rad * 2.f, cr_rad * 2.f);
+	sf::Glsl::Vec2 shapePos(-cr_rad, -cr_rad);
+	float& time = *IstateData->sd_elaspedTime;
+
+	// Pass object center and radius to shader
+	sh_blhole.setUniform("iObjectPos", shapePos);
+	sh_blhole.setUniform("iObjectRadius", cr_rad);
+	sh_blhole.setUniform("iViewSize", IView.getSize());
+	sh_blhole.setUniform("iViewCenter", IView.getCenter());
+	sh_blhole.setUniform("iTime", time);
+	sh_blhole.setUniform("iResolution", resolution);
+	
+}
+
 void MainMenu::updateSounds(const float& delta_time) {
 	// update for music menu
 	for (const auto& [key, category] :
@@ -277,11 +296,11 @@ void MainMenu::updateSounds(const float& delta_time) {
 
 void MainMenu::render(sf::RenderWindow& target) {
 	IRenderTexture.clear();
-
+	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_BLACKHOLE);
 	//for (auto& it : backgrond_shapes)
 	//	IRenderTexture.draw(it);
 	IRenderTexture.setView(IView);
-	IRenderTexture.draw(*sModel);
+	IRenderTexture.draw(*sModel, &sh_blhole);
 	IRenderTexture.setView(IRenderTexture.getDefaultView());
 
 
