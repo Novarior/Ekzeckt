@@ -21,7 +21,7 @@ void AIComponent::update(const float& delta_time) {
 
 void AIComponent::create_follow(int stopDistance) { _follow = std::make_unique<AIFollow>(_self, _target, stopDistance); }
 void AIComponent::create_attack() { _attack = std::make_unique<AIAttack>(_self, _target); }
-void AIComponent::create_wander() { _wander = std::make_unique<AIWander>(_self, 20); }
+void AIComponent::create_wander() { _wander = std::make_unique<AIWander>(_self, 20.f); }
 
 void AIComponent::render(sf::RenderTarget& target) {
 	if (_wander != nullptr)

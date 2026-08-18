@@ -138,7 +138,7 @@
     <ClCompile Include="source\core\tools\appfn_pathtool.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="source\core\math\models fractal\SpiralModel.cpp">
+    <ClCompile Include="source\Content\GalaxyModel\SpiralModel.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
@@ -356,10 +356,13 @@
     <ClInclude Include="source\core\dataCollector\_man_Fonts.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="source\core\math\models fractal\SpiralModel.hpp">
+    <ClInclude Include="source\Content\GalaxyModel\SpiralModel.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="source\core\dataCollector\_man_Shader.hpp">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Content\GalaxyModel\StarData.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>

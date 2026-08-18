@@ -96,6 +96,8 @@ protected:
 	void moveView();
 	void zoomView();
 
+	const bool mouseWasMoved() const { return ImouseOldPosView != ImousePosView; }
+
 	virtual bool loadSoundtoBuffer(gfx::SoundCategory _soundcategory, std::filesystem::path, std::string _typename);
 
 	// void playSound(gfx::SoundCategory _soundcategory, std::string _typename); // Play sound from category[_typename]

@@ -35,21 +35,14 @@ void EditorState::initTabMenuCheckbox() {
 	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_DUST"] = new gui::CheckBox(
 	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(60.f, tabSize.y)),
 	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rDust", spiralDrawData->rDust, IstateData->sd_characterSize_game_small);
-	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_GAS"] = new gui::CheckBox(
-	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(62.f, tabSize.y)),
-	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rGas", spiralDrawData->rGas, IstateData->sd_characterSize_game_small);
-	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_LINES"] = new gui::CheckBox(
-	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(64.f, tabSize.y)),
-	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rLines", spiralDrawData->rLines, IstateData->sd_characterSize_game_small);
-	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_STARS"] = new gui::CheckBox(
-	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(66.f, tabSize.y)),
-	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rStars", spiralDrawData->rStars, IstateData->sd_characterSize_game_small);
-	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_ARMSTARS"] = new gui::CheckBox(
-	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(68.f, tabSize.y)),
-	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rArmStars", spiralDrawData->rArmStars, IstateData->sd_characterSize_game_small);
-	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_PLUS"] = new gui::CheckBox(
-	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(70.f, tabSize.y)),
-	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rStarPlus", spiralDrawData->rStarPlus, IstateData->sd_characterSize_game_small);
+
+}
+
+void EditorState::initDebugVertex() {
+	toStar = sf::VertexArray(sf::PrimitiveType::Lines, 2);
+	toStar[0].color = sf::Color::Green;
+	toStar[1].color = sf::Color::Green;
+
 }
 
 void EditorState::initButtons() { // init buttons
@@ -145,6 +138,10 @@ void EditorState::initSelectors() { // init static selector in tab menu
 	staticSelectorUInt[cViewGen::vSpiral]["SPR_ARM_WIDHT"] = new gui::SliderUInt(
 		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(19.f, tbSize.y)),
 		btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArmsWigth, 100U, 20000U, "Spiral Arm Width: ");
+
+	staticSelectorUInt[cViewGen::vSpiral]["SPR_STR_COUNT"] = new gui::SliderUInt(
+		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(25.f, tbSize.y)),
+		btnSize, font, IstateData->sd_characterSize_game_small, sData.starCount, 10000, 100000U, "Spiral Arm Width: ");
 }
 
 void EditorState::initNoice() {
@@ -210,6 +207,7 @@ EditorState::EditorState(StateData* statedata): State(statedata) {
 	initNoice();
 	initMathMoodels();
 	initGUI();
+	initDebugVertex();
 
 	appfn::Logger::logStatic("End initilization EditorState", "EditorState::EditorState()");
 }
@@ -273,7 +271,9 @@ void EditorState::updateDebugTextState(const float& delta_time) {
 			<< "\n\tCount Stars: " << spiralData.starCount
 			<< "\n\tArms: " << spiralData.spiralArms
 			<< "\n\tArms Curvature: " << spiralData.spiralArmCurvature
-			<< "\n\tCore Radius: " << spiralData.CoreRadius;
+			<< "\n\tCore Radius: " << spiralData.CoreRadius
+			<< "\n\tPosition Count: " << spiralModel->getStars().size();
+		updateModelInfo(IstringStream);
 		break;
 	}
 }
@@ -409,9 +409,8 @@ void EditorState::updateInput(const float& delta_time) {
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) IView.move({10.f, 0.f});
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) IView.move({0.f, 10.f});
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) IView.move({0.f, -10.f});
-
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::G) && getKeytime())
-			spiralModel->regenerateSpiral();
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::G) && getKeytime()) spiralModel->regenerateSpiral();
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::F)) getModelInfo();
 
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Middle) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift))
 			zoomView();
@@ -492,10 +491,14 @@ void EditorState::updateButtons(const float& delta_time) {
 			myLS->generate();
 			saveTreeAsImage(*IstateData->sd_Window.lock());
 		}
+
 		break;
 	case cViewGen::vSpiral:
 		if (IGUILayout[cViewGen::vSpiral]["G_SPIRAL"]->isPressed() && getKeytime()) {
 			spiralModel->regenerateSpiral();
+		}
+		if (staticSelectorUInt[cViewGen::vSpiral]["SPR_STR_COUNT"]->isValueChanged()) {
+			spiralData.starCount = staticSelectorUInt[cViewGen::vSpiral]["SPR_STR_COUNT"]->getValue();
 		}
 		break;
 	default: // default case
@@ -506,6 +509,56 @@ void EditorState::updateButtons(const float& delta_time) {
 }
 
 void EditorState::updateSounds(const float& delta_time) {}
+
+void EditorState::updateDebugVertex() {
+	if (starDataBuffer) {
+
+		toStar[0].position = ImousePosView;
+		toStar[1].position = starDataBuffer->position;
+	}
+}
+
+void EditorState::getModelInfo() {
+	auto& stars = spiralModel->getStars();
+	auto& vmp = ImousePosView;
+
+	float distance = 0.f;
+	auto& closest = std::ranges::min_element(stars, {}, [&](const StarData& el1) {
+		auto fastsqrt = [](const sf::Vector2f& p1, const sf::Vector2f& p2) {
+			auto len = p2 - p1;
+			return len.length();
+		};
+		auto& aPos = el1.position;
+		return fastsqrt(aPos, vmp);
+	});
+
+	if (closest != stars.end())
+		starDataBuffer = &(*closest);
+}
+
+void EditorState::updateModelInfo(std::stringstream& ss) {
+	if (starDataBuffer) {
+		const char* spec[7] = {"M", "K", "G", "F", "A", "B", "O"};
+		const char* type[4] = {"Main Sequence", "Giant", "Dwarf", "Supergiant"};
+
+		ss << "\nStar Data:\n\tPosition: " << starDataBuffer->position.x << " x " << starDataBuffer->position.y
+			<< "\n\tTemperature: " << starDataBuffer->temperature << "K\n\tMass: " << starDataBuffer->mass
+			<< "\n\tStellar classification: ";
+
+		if (starDataBuffer->spectralClass < 7 ? ss << spec[starDataBuffer->spectralClass] : ss << "Unknown");
+		ss << "\n\tType: ";
+		if (starDataBuffer->starType < 4 ? ss << type[starDataBuffer->starType] : ss << "Unknown");
+		ss << "\n\tRadius: " << starDataBuffer->radius << "\n\tCoeff G: " << starDataBuffer->gravCoefficient
+			<< "\n\tSystem is: ";
+		if (starDataBuffer->isBinary ? ss << "Binary" : ss << "Unbinary");
+		ss << "\n\tPlanets: ";
+		if (starDataBuffer->hasCompanion ? ss << "Exist" : ss << "Not exist");
+		updateDebugVertex();
+		ss << "\n\t\tp1:" << toStar[1].position.x << " x " << toStar[1].position.y;
+	} else {
+		ss << "\nBuffer not applyed, null";
+	}
+}
 
 
 
@@ -519,6 +572,7 @@ void EditorState::update(const float& delta_time) {
 	// if tab menu is open then update buttons
 	if (showTabmenu)
 		updateButtons(delta_time);
+
 
 	if (Idebud) {
 		updateDebugTextBase(delta_time);
@@ -580,6 +634,7 @@ void EditorState::render(sf::RenderWindow& target) {
 			myLS->render(IRenderTexture);
 		break;
 	case cViewGen::vSpiral:
+		IRenderTexture.draw(toStar);
 		IRenderTexture.draw(*spiralModel, &shdr);
 		break;
 	default:

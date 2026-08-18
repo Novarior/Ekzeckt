@@ -60,9 +60,10 @@
     <ClCompile Include="source\states\settings.cpp" />
     <ClCompile Include="source\states\State.cpp" />
     <ClCompile Include="source\core\dataCollector\_man_Fonts.cpp" />
-    <ClCompile Include="source\core\math\models fractal\SpiralModel.cpp" />
+    <ClCompile Include="source\Content\GalaxyModel\SpiralModel.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="source\Content\GalaxyModel\StarData.hpp" />
     <ClInclude Include="source\Content\ItemsStuff\Coins.hpp" />
     <ClInclude Include="source\Content\ItemsStuff\Inventory.hpp" />
     <ClInclude Include="source\Content\ItemsStuff\Item.hpp" />
@@ -135,7 +136,7 @@
     <ClInclude Include="source\states\settings.hpp" />
     <ClInclude Include="source\states\State.hpp" />
     <ClInclude Include="source\core\dataCollector\_man_Fonts.hpp" />
-    <ClInclude Include="source\core\math\models fractal\SpiralModel.hpp" />
+    <ClInclude Include="source\Content\GalaxyModel\SpiralModel.hpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />
@@ -289,7 +290,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>SFML_STATIC;_DEBUG;_CONSOLE;%(PreprocessorDefinitions);_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_WARNINGS_GLOBAL</PreprocessorDefinitions>
       <ConformanceMode>false</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>C:\CppLib\SFML-3.1.0\include;C:\CppLib\nlohmann\include</AdditionalIncludeDirectories>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>header.h</PrecompiledHeaderFile>

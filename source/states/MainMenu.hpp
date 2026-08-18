@@ -8,7 +8,8 @@
 #include "settings.hpp"
 
 #include "../core/cmakever.h"
-#include "../core/math/models fractal/SpiralModel.hpp"
+
+#include "../Content/GalaxyModel/SpiralModel.hpp"
 
 #include "../localisation/helperText.hpp"
 

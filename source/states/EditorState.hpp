@@ -6,10 +6,10 @@
 #include "editModes/NoiceViewer.hpp"
 
 #include "../core/math/models fractal/LSystem.hpp"
-#include "../core/math/models fractal/SpiralModel.hpp"
 #include "../core/dataCollector/_man_Shader.hpp"
 
 #include "../Content/Map/TileMap.hpp"
+#include "../Content/GalaxyModel/SpiralModel.hpp"
 
 #include "../GUI/GUI_Component.hpp"
 #include "../GUI/components/button.hpp"
@@ -37,8 +37,13 @@ private:
 
 	// trees
 	LSystem* myLS; // L-system for generating trees
+
+	// spiral model
 	SpiralModel* spiralModel;
+	StarData* starDataBuffer = nullptr;
 	ModelData spiralData;
+
+	sf::VertexArray toStar;
 
 	// GUI elements (buttons, selectors, etc)
 	bool showTabmenu;               // Flag to show or hide the tab menu
@@ -57,6 +62,7 @@ private:
 	void initSelectors();	// Initialize selectors
 	void initTabMenu();		// Initialize tab menu
 	void initTabMenuCheckbox();		// Initialize tab menu
+	void initDebugVertex();
 
 	void initNoice();		// Initialize noise
 	void initMathMoodels();
@@ -70,6 +76,9 @@ private:
 	sf::IntRect findNonTransparentRect(const sf::Image& image); // Find non-transparent rectangle in an image
 	virtual size_t getMemoryUsage() const { return sizeof(*this); }
 
+	void getModelInfo();
+	void updateModelInfo(std::stringstream& ss);
+
 public:
 	EditorState(StateData* statedata); // Constructor
 	virtual ~EditorState();      // Destructor
@@ -82,6 +91,9 @@ public:
 	void updateInput(const float& delta_time);		// Update input
 	void updateButtons(const float& delta_time);	// Update buttons
 	void updateSounds(const float& delta_time);		// Update sounds
+
+	void updateDebugVertex();
+
 
 	void prepareSHader() override;
 
