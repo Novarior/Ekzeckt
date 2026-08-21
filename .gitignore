@@ -1,15 +1,13 @@
 # macOS system files
 **/.DS_Store
 bin/.DS_Store
-**/DDFMM
-DDFMM/*
 
 # Build and CMake directories with Compiled binary files
 vs_temp/
-out/
-bin/
+[Oo]ut/
+[Bb]in/
 x64/
-build/
+[Bb]uild/
 CMakeFiles/
 CMakeCache.txt
 Makefile

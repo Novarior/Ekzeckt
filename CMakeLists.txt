@@ -1,9 +1,9 @@
 # Установка минимальной версии CMake
 cmake_minimum_required(VERSION 3.10.0)
-project(Ekzeckt VERSION 0.0.11)
+project(Ekzeckt VERSION 0.0.12)
 
 # Установка минимальной версии C++ стандарта
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Установка типа сборки
@@ -17,11 +17,11 @@ endif()
 file(GLOB_RECURSE SOURCE_PROJECT_FILES source/*.cpp source/*.mm)
 
 # Поиск библиотеки SFML
-find_package(SFML 3.0.0 REQUIRED COMPONENTS Graphics Audio Network System)
+find_package(SFML 3.1.0 REQUIRED COMPONENTS Graphics Audio Network System)
 message("SFML was found = ${SFML_FOUND}")
 
 # Поиск библиотеки nlohmann_json
-find_package(nlohmann_json 3.11.3 REQUIRED)
+find_package(nlohmann_json 3.12.0 REQUIRED)
 if(NOT nlohmann_json_FOUND)
     message(FATAL_ERROR "nlohmann_json was not found")
 else()
@@ -63,7 +63,7 @@ if(APPLE)
     # Конфигурация plist файла для бандла
     set(DATA_BUNDLE_BUNDLE_NAME "Ekzeckt")
     set(DATA_BUNDLE_GUI_IDENTIFIER "com.ekzeckt")
-    set(DATA_BUNDLE_COPYRIGHT "© 2023 GitHub: Novarior")
+    set(DATA_BUNDLE_COPYRIGHT "© 2026 GitHub: Novarior")
     set(DATA_BUNDLE_INFO_STRING "Ekzeckt")
     set(DATA_BUNDLE_BUNDLE_VERSION "${CMAKE_PROJECT_VERSION}")
     string(CONCAT DATA_BUNDLE_SHORT_VERSION_STRING "v" ${CMAKE_PROJECT_VERSION_MINOR} "." ${CMAKE_PROJECT_VERSION_PATCH})
