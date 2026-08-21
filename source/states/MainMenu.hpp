@@ -27,33 +27,33 @@ private:
 	ModelData sData;
 
 	// Initialization methods
-	void initButtons();  // Initialize buttons
+	void initButtons(); // Initialize buttons
 	void initBackground(); // Initialize background
-	void initGUI();    // Initialize GUI
+	void initGUI(); // Initialize GUI
 
 	void initBackgroundSpiral();
-	void initSounds();   // Initialize sounds
+	void initSounds(); // Initialize sounds
 
 	// Elements for start
 
 public:
 	MainMenu(StateData* sDate); // Constructor
-	virtual ~MainMenu();    // Destructor
+	virtual ~MainMenu(); // Destructor
 
 	void updateDebugTextState(const float& delta_time) override;
 
-	void resetGUI() override;    // Reset GUI
+	void resetGUI() override; // Reset GUI
 
 	// Update methods
-	void update(const float& delta_time);    // Update state
+	void update(const float& delta_time); // Update state
 	void updateInput(const float& delta_time); // Update input
 	void updateSounds(const float& delta_time); // Update sounds
-	void updateButtons();            // Update buttons
-	void updateGUI(const float& delta_time);  // Update GUI
+	void updateButtons();   // Update buttons
+	void updateGUI(const float& delta_time); // Update GUI
 
 	void prepareSHader() override;
 
-	void render(sf::RenderWindow& target);   // Render
+	void render(sf::RenderWindow& target); // Render
 
 	//virtual size_t getMemoryUsage() const { return sizeof(*this); }
 };

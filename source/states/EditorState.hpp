@@ -31,8 +31,8 @@ class EditorState: public State {
 private:
 	std::array<std::string, 4> strCurrentViewGen;
 	// Variables
-	NoiceViewer* m_NoiceViewer;     // Noise viewer
-	NoiceData* m_noiceData;    // Noise data
+	NoiceViewer* m_NoiceViewer;  // Noise viewer
+	NoiceData* m_noiceData; // Noise data
 	std::unique_ptr<TileMap> m_tileMap; // tile map
 
 	// trees
@@ -46,8 +46,8 @@ private:
 	sf::VertexArray toStar;
 
 	// GUI elements (buttons, selectors, etc)
-	bool showTabmenu;               // Flag to show or hide the tab menu
-	sf::RectangleShape tabShape;         // Shape of the tab
+	bool showTabmenu;    // Flag to show or hide the tab menu
+	sf::RectangleShape tabShape;   // Shape of the tab
 	// Map of static selectors
 
 	std::vector<std::map<std::string, gui::SliderFloat*>> staticSelector;
@@ -72,7 +72,7 @@ private:
 	void initDebugText();	// Initialize debug text
 
 	// Update functions
-	void saveTreeAsImage(sf::RenderWindow& window);       // Save tree as image
+	void saveTreeAsImage(sf::RenderWindow& window);  // Save tree as image
 	sf::IntRect findNonTransparentRect(const sf::Image& image); // Find non-transparent rectangle in an image
 	virtual size_t getMemoryUsage() const { return sizeof(*this); }
 
@@ -81,7 +81,7 @@ private:
 
 public:
 	EditorState(StateData* statedata); // Constructor
-	virtual ~EditorState();      // Destructor
+	virtual ~EditorState();  // Destructor
 
 	void updateDebugTextState(const float& delta_time) override;
 

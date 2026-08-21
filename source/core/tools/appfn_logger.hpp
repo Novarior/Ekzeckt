@@ -25,13 +25,13 @@ private:
 	inline static Logger* s_Instance = nullptr;
 	inline static std::mutex s_Mutex;
 
-	std::ofstream m_OutFile;  // ofs - create ofstream object for file manipulation
+	std::ofstream m_OutFile; // ofs - create ofstream object for file manipulation
 	std::stringstream m_Buffer; // buffer for log entries
-	std::string timestamp;   // timestamp for log file name
+	std::string timestamp; // timestamp for log file name
 
 	std::filesystem::path m_File_Path_Name; // path
-	int m_BufferCount = 0;         // counter for entries in buffer
-	static const int BUFFER_LIMIT = 1000;   // flush buffer after N entries
+	int m_BufferCount = 0;   // counter for entries in buffer
+	static const int BUFFER_LIMIT = 1000; // flush buffer after N entries
 
 	static const std::string& logTypeToString(logType level) {
 		static const std::array<std::string, 3> logTypes = {"LINFO", "LWARNING", "LERROR"};

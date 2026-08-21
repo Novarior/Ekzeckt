@@ -42,9 +42,9 @@ protected:
 	// basic slot for item for entity
 	std::shared_ptr<Item> e_item;
 
-	bool isCollision;    // A flag indicating whether the entity is currently in a
+	bool isCollision; // A flag indicating whether the entity is currently in a
 	// state of collision with another entity or not.
-	float gridSizeF;    // The size of a single grid cell in the game world. Used for
+	float gridSizeF; // The size of a single grid cell in the game world. Used for
 	// positioning and movement calculations.
 	unsigned int ID_entity; // A unique identifier for each entity instance.
 	// Useful for entity management and referencing.
@@ -83,9 +83,9 @@ public:
 
 	// Default constructor for the Entity class
 	Entity(entityEnum::entityBehaviorClass enumBehavior = entityEnum::entityBehaviorClass::ebc_VOID,
-		   entityEnum::entityMovementState enumMovementState = entityEnum::entityMovementState::ems_VOID,
-		   entityEnum::entityState enumState = entityEnum::entityState::es_VOID,
-		   entityEnum::entityDirection enumDirection = entityEnum::entityDirection::ed_VOID);
+		 entityEnum::entityMovementState enumMovementState = entityEnum::entityMovementState::ems_VOID,
+		 entityEnum::entityState enumState = entityEnum::entityState::es_VOID,
+		 entityEnum::entityDirection enumDirection = entityEnum::entityDirection::ed_VOID);
 
 	// Virtual destructor for the Entity class
 	virtual ~Entity();

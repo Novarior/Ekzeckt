@@ -92,6 +92,7 @@ void MainMenu::resetGUI() {
 		for (auto& lay : IGUILayout)
 			for (auto& it : lay)
 				delete it.second;
+	IGUILayout.clear();
 
 	backgrond_shapes.clear();
 	sModel.reset();
@@ -232,8 +233,8 @@ void MainMenu::updateButtons() {
 		Istates->push(new Process(IstateData, false));
 
 	// if (buttons["CONT_BTN"]->isPressed() && getKeytime()) {
-	//  Istates->push(new Process(IstateData, true));
-	//  resetView();
+	// Istates->push(new Process(IstateData, true));
+	// resetView();
 	// }
 	if (IGUILayout[0]["SETTINGS_BTN"]->isPressed() && getKeytime())
 		Istates->push(new SettingsState(IstateData));
@@ -267,7 +268,7 @@ void MainMenu::prepareSHader() {
 	sh_blhole.setUniform("iViewCenter", IView.getCenter());
 	sh_blhole.setUniform("iTime", time);
 	sh_blhole.setUniform("iResolution", resolution);
-	
+
 }
 
 void MainMenu::updateSounds(const float& delta_time) {

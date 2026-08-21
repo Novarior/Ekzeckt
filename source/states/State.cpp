@@ -8,7 +8,7 @@
 State::State(StateData* state_data)
 	: IstateData(state_data),
 	Itext(*FontManager::getFont(FontID::FONT_DEBUG), "",
-		  IstateData->sd_characterSize_debug),
+		 IstateData->sd_characterSize_debug),
 	IRenderSprite(TextureManager::getTexture(TextureID::TEXTURE_NULL)), IStateName("Base") {
 	// write log message what im here doing something
 	appfn::Logger::logStatic("Start initilization state", "State::State()");

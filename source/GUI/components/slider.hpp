@@ -37,8 +37,8 @@ private:
 	}
 public:
 	Slider(sf::Vector2f position, sf::Vector2f size,
-		   sf::Font& font, const unsigned character_size = 20U,
-		   T base_value = 0, T min_val = 0, T max_val = 0, const std::string& name = "FIX ME")
+		 sf::Font& font, const unsigned character_size = 20U,
+		 T base_value = 0, T min_val = 0, T max_val = 0, const std::string& name = "FIX ME")
 		: _font(font), _value(base_value), _newValue(base_value), _min(min_val), _max(max_val),
 		_nameSlider(font, name, character_size), _textValue(font, std::to_string(base_value), character_size) {
 
@@ -85,7 +85,7 @@ public:
 	// destructor
 	~Slider() {}
 
-	const T getValue()  {
+	const T getValue() {
 		return _value;
 		valueWasChanged = false;
 	}

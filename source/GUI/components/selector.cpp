@@ -4,8 +4,8 @@
 namespace gui {
 
 Selector::Selector(sf::Vector2f pos, sf::Vector2f size, sf::Font& font,
-				   unsigned int character_size, std::string list[],
-				   unsigned nrOfElements, unsigned default_active_element)
+				 unsigned int character_size, std::string list[],
+				 unsigned nrOfElements, unsigned default_active_element)
 	: keytime(0.f), keytimeMax(0.3f), text(font, "", character_size) {
 	// init box
 	box.setPosition({pos.x + (mmath::p2pX(10.f, size.x)), pos.y});

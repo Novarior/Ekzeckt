@@ -16,7 +16,7 @@
 //#include "../core//tools/MemoryUsageMonitor.hpp"
 
 /// @brief Class for the settings state
-/// @note  Inherited from the State class
+/// @note Inherited from the State class
 /// @retval None
 class SettingsState: public State {
 private:
@@ -30,23 +30,23 @@ private:
 		PAGE_COUNT
 	};
 	// Variables
-	sf::Texture backgroundTexture;                  // Texture for the background
-	sf::RectangleShape background;                  // Shape for the background
+	sf::Texture backgroundTexture;     // Texture for the background
+	sf::RectangleShape background;     // Shape for the background
 	
-	std::string pageName;                       // Name of the current page
+	std::string pageName;      // Name of the current page
 
 	// resources for page layout
-	std::vector<sf::Text> _pageText;  // List of page texts
+	std::vector<sf::Text> _pageText; // List of page texts
 	sf::RectangleShape _pageBackground; // List of page backgrounds
 
 	// Resources for GraphicsSettings
-	std::vector<sf::VideoMode> _video_modes;              // List of video modes
-	std::map<std::string, std::vector<int>> _gfxResource;        // Map case for Resolutions, FPS, Antialiasing, VSync,
+	std::vector<sf::VideoMode> _video_modes;    // List of video modes
+	std::map<std::string, std::vector<int>> _gfxResource;  // Map case for Resolutions, FPS, Antialiasing, VSync,
 																		// Fullscreen
 	std::vector<std::pair<sf::Text, sf::RectangleShape>> _graphic_list; // List of graphics texts
 
 	// Resources for Keybinds
-	std::vector<sf::Text> _keybindText;         // List of keybind texts
+	std::vector<sf::Text> _keybindText;   // List of keybind texts
 	std::vector<sf::RectangleShape> _keybindBackground; // List of keybind backgrounds
 
 	// Resources for AudioSettings
@@ -60,7 +60,7 @@ private:
 
 	// Initializer functions
 	void initVariables(); // Initialize variables
-	void initGui();    // Initialize GUI
+	void initGui(); // Initialize GUI
 	void initPageLayout(); // Initialize page layout
 
 	// init categories settings
@@ -81,23 +81,23 @@ public:
 
 	void updateDebugTextState(const float& delta_time) override;
 
-	void resetGUI() override;    // Reset GUI
+	void resetGUI() override; // Reset GUI
 	// Functions
-	void update(const float& delta_time);   // Update the state
+	void update(const float& delta_time); // Update the state
 	void updateInput(const float& delta_time); // Update input
 
-	void updateGui(const float& delta_time);  // Update GUI
-	void updateAudioPage(const float& delta_time);  // Update audio page
+	void updateGui(const float& delta_time); // Update GUI
+	void updateAudioPage(const float& delta_time); // Update audio page
 	void updateSounds(const float& delta_time); // Update sounds
 	void updateGraphicsPage(const float& delta_time); // Update graphics page
 	void updateControlsPage(const float& delta_time); // Update controls page
-	void updateEctPage(const float& delta_time);   // Update ect page
+	void updateEctPage(const float& delta_time); // Update ect page
 
 	void prepareSHader() override;
 
 	void renderPageLayout(sf::RenderTarget& target); // Render page layout
-	void renderGui(sf::RenderTarget& target);    // Render the GUI
-	void render(sf::RenderWindow& target);      // Render the state
+	void renderGui(sf::RenderTarget& target); // Render the GUI
+	void render(sf::RenderWindow& target);  // Render the state
 
 	virtual size_t getMemoryUsage() const { return sizeof(*this); }
 };

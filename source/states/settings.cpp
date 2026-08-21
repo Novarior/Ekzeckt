@@ -48,43 +48,43 @@ void SettingsState::initButtons() { // Navigaton buttons in settings
 
 	sf::Vector2f button_size = {mmath::p2pX(10.f, wsf.x), mmath::p2pX(5.f, wsf.y)};
 	// exit gui button
-	IGUILayout[0]["BACK_BTN"] = new gui::Button(
+	IGUILayout[0]["BACK_BTN"] =new gui::Button(
 		sf::Vector2f{wsf.x - 120.f, 0.f}, sf::Vector2f{120.f, 50.f},
 		helperText::Button::BUTTON_BACK);
 	// apply gui button
 	// set "apply" button position litle bit left from "back" button
-	IGUILayout[0]["APPLY_BTN"] = new gui::Button(
+	IGUILayout[0]["APPLY_BTN"] =new gui::Button(
 		sf::Vector2f(wsf.x - 240, 0.f), sf::Vector2f(120.f, 50.f),
 		helperText::Button::BUTTON_APPLY);
 
 	//============================================================================
-	//==========================  PAGE BUTTONS  ==============================
+	//========================== PAGE BUTTONS ==============================
 	//============================================================================
 
 	// init page buttons
 	// five buttons for five pages in one row
 	// have to be in the same order as settingPage enum
 
-	IGUILayout[0]["PGB_AUDIO"] = new gui::Button(
+	IGUILayout[0]["PGB_AUDIO"] =new gui::Button(
 		sf::Vector2f(background_layer_pos.x, background_layer_pos.y - button_size.y),
 		button_size, helperText::SettingsTexts::TEXT_AUDIO);
 
-	IGUILayout[0]["PGB_GRAPHICS"] = new gui::Button(
+	IGUILayout[0]["PGB_GRAPHICS"] =new gui::Button(
 		sf::Vector2f(background_layer_pos.x + button_size.x, background_layer_pos.y - button_size.y),
 		button_size, helperText::SettingsTexts::TEXT_GRAPHICS);
 
-	IGUILayout[0]["PGB_CONTROLS"] = new gui::Button(
+	IGUILayout[0]["PGB_CONTROLS"] =new gui::Button(
 		sf::Vector2f(background_layer_pos.x + button_size.x * 2, background_layer_pos.y - button_size.y),
 		button_size, helperText::SettingsTexts::TEXT_CONTROLS);
 
-	IGUILayout[0]["PGB_GAMEPLAY"] = new gui::Button(
+	IGUILayout[0]["PGB_GAMEPLAY"] =new gui::Button(
 		sf::Vector2f(background_layer_pos.x + button_size.x * 3, background_layer_pos.y - button_size.y),
 		button_size, helperText::SettingsTexts::TEXT_GAMEPLAY);
 }
 
 void SettingsState::initGraphicsPage() {
 
-	//=======================================  GRAPHICS
+	//======================================= GRAPHICS
 	//===============================================
 	auto& font = *FontManager::getFont(FontID::FONT_GAMEF_01);
 
@@ -119,7 +119,7 @@ void SettingsState::initGraphicsPage() {
 		_graphic_list.push_back(std::make_pair(text, shape));
 	}
 
-	//=====================================  RESOLUTION
+	//===================================== RESOLUTION
 	//===============================================
 	// init dropdown list with video modes
 	std::vector<std::string> modes_str;
@@ -138,7 +138,7 @@ void SettingsState::initGraphicsPage() {
 		button_size, font, IstateData->sd_characterSize_game_medium,
 		modes_str.data(), modes_str.size(), index);
 
-	////===================================  FULLSCREEN
+	////=================================== FULLSCREEN
 	////=================================================
 	// init fullscreen list
 	std::vector<std::string> fullscreen_list;
@@ -159,7 +159,7 @@ void SettingsState::initGraphicsPage() {
 		button_size, font, IstateData->sd_characterSize_game_medium,
 		fullscreen_list.data(), fullscreen_list.size(), fs);
 
-	////=======================================  VSYNC
+	////======================================= VSYNC
 	////==================================================
 	// init vsync list
 	std::vector<std::string> vsync_list;
@@ -180,7 +180,7 @@ void SettingsState::initGraphicsPage() {
 		button_size, font, IstateData->sd_characterSize_game_medium,
 		vsync_list.data(), vsync_list.size(), vs);
 
-	////===================================  ANTIALIASING
+	////=================================== ANTIALIASING
 	////==============================================
 	// init antialiasing list
 	std::vector<std::string> antialiasing_list = {helperText::SettingsTexts::TEXT_OFF, "x2", "x4", "x8", "x16"};
@@ -198,12 +198,12 @@ void SettingsState::initGraphicsPage() {
 		button_size, font, IstateData->sd_characterSize_game_medium,
 		antialiasing_list.data(), antialiasing_list.size(), AAS);
 
-	//=========================================  FPS
+	//========================================= FPS
 	//==================================================
 	std::vector<std::string> fps_limits;
 	std::transform(_gfxResource["GFX_FPS"].begin(), _gfxResource["GFX_FPS"].end(),
-				   std::back_inserter(fps_limits),
-				   [](const auto& x) { return std::to_string(x); });
+				 std::back_inserter(fps_limits),
+				 [](const auto& x) { return std::to_string(x); });
 
 	std::string currentFPS = std::to_string(IstateData->sd_gfxSettings.lock()->frameRateLimit);
 	auto fpsit = std::find(fps_limits.begin(), fps_limits.end(), currentFPS);
@@ -286,7 +286,7 @@ void SettingsState::initEctPage() {}
 void SettingsState::initGameplayPage() {}
 
 void SettingsState::resetGUI() {
-	//	reset to new resolution, and other settings
+	//	reset tonew resolution, and other settings
 	//	with next saving
 	//	TEST: check for correcd accsess to sd_gfxSettings
 	auto& gfx = *IstateData->sd_gfxSettings.lock();
@@ -407,7 +407,7 @@ void SettingsState::updateAudioPage(const float& delta_time) {
 }
 
 void SettingsState::updateSounds(const float& delta_time) {
-	//  Isound.setVolume( IVolumeCollector->getCategoryVolume(gfx::SoundCategory::vol_MASTER) * IVolumeCollector->getCategoryVolume(gfx::SoundCategory::vol_MUSIC) / 100);
+	// Isound.setVolume( IVolumeCollector->getCategoryVolume(gfx::SoundCategory::vol_MASTER) * IVolumeCollector->getCategoryVolume(gfx::SoundCategory::vol_MUSIC) / 100);
 }
 
 // Update graphics page

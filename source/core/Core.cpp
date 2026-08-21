@@ -82,7 +82,7 @@ void Core::coreInitWindow() {
 #endif
 	if (cr_gfxSettings->fullscreen && cr_Window->isOpen()) { // init as fullscrean mode with fullwidth reso
 		cr_Window->create(sf::VideoMode({cr_gfxSettings->_winResolutions.x, cr_gfxSettings->_winResolutions.y}),
-						  cr_gfxSettings->title, sf::State::Fullscreen, cr_gfxSettings->contextSettings);
+						 cr_gfxSettings->title, sf::State::Fullscreen, cr_gfxSettings->contextSettings);
 	}
 	cr_gfxSettings->updateResolution(cr_Window->getSize());
 	cr_Window->setFramerateLimit(cr_gfxSettings->frameRateLimit);
@@ -112,11 +112,11 @@ void Core::coreInitTextures() {
 	//TextureManager::loadTexture(TextureID::INVENTORY_CELL_TEXTURE, ItemTextures::inv_cell_back);
 	//TextureManager::loadTexture(TextureID::ITEMS_POISON_SMALL_REGENERATION, ItemTextures::poison::item_img_poison_small_regeneration);
 	//TextureManager::loadTexture(TextureID::ITEMS_STONE, ItemTextures::items::item_stone);
-	//TextureManager::loadTexture(TextureID::ITEMS_WOOD, ItemTextures::items::item_stone2);         // Временно используем текстуру камня
-	//TextureManager::loadTexture(TextureID::ITEMS_IRON_SWORD, ItemTextures::items::item_claster_crystal);     // Временно используем текстуру кристалла
-	//TextureManager::loadTexture(TextureID::ITEMS_BREAD, ItemTextures::items::item_bread);         // Временно используем пустую текстуру
-	//TextureManager::loadTexture(TextureID::ITEMS_LEATHER_ARMOR, ItemTextures::item_NULL);         // Временно используем пустую текстуру
-	//TextureManager::loadTexture(TextureID::ITEMS_HEALTH_POTION, ItemTextures::poison::item_img_poison_small_regeneration); // Временно используем текстуру яда
+	//TextureManager::loadTexture(TextureID::ITEMS_WOOD, ItemTextures::items::item_stone2);   
+	//TextureManager::loadTexture(TextureID::ITEMS_IRON_SWORD, ItemTextures::items::item_claster_crystal);  
+	//TextureManager::loadTexture(TextureID::ITEMS_BREAD, ItemTextures::items::item_bread);
+	//TextureManager::loadTexture(TextureID::ITEMS_LEATHER_ARMOR, ItemTextures::item_NULL);  
+	//TextureManager::loadTexture(TextureID::ITEMS_HEALTH_POTION, ItemTextures::poison::item_img_poison_small_regeneration); 
 	//TextureManager::loadTexture(TextureID::ITEMS_GOLD_COIN, ItemTextures::coins::item_img_gold_nugget);
 	//TextureManager::loadTexture(TextureID::COINS_GOLD_NUGGET, ItemTextures::coins::item_img_gold_nugget);
 	//TextureManager::loadTexture(TextureID::COINS_COPPER_NUGGET, ItemTextures::coins::item_img_copper_nuggen);

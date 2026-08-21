@@ -38,12 +38,12 @@ private:
 	std::unique_ptr<gui::MiniMap> minimap;					// GUI Minimap
 
 	// Initialization functions 
-	void initView();     // Initialize view
-	void initTileMap();   // Initialize tile map
+	void initView();  // Initialize view
+	void initTileMap(); // Initialize tile map
 	void initTileMapData(); // Initialize tile map data
-	void registerItems();  // Register items
-	void initPlayer();    // Initialize player
-	void initEntitys();   // Initialize entities
+	void registerItems(); // Register items
+	void initPlayer(); // Initialize player
+	void initEntitys(); // Initialize entities
 
 	// GUI INITS
 	void intGUI();								// Initialize GUI
@@ -57,13 +57,13 @@ private:
 
 public:
 	Process(StateData* state_data, const bool defaultLoad); // Constructor
-	virtual ~Process();                   // Destructor
+	virtual ~Process();     // Destructor
 
 	void resetGUI() override;
 
 	// Update functions
-	void update(const float& delta_time);       // Update state
-	void updateInput(const float& delta_time);    // Update input
+	void update(const float& delta_time);  // Update state
+	void updateInput(const float& delta_time); // Update input
 	void updatePlayerInputs(const float& delta_time); // Update player inputs
 	void updateEntitys(const float& delta_time);						// Update entities
 	void updateTileMap(const float& delta_time);						// Update tile map
@@ -75,8 +75,8 @@ public:
 	void prepareSHader() override;
 
 	// Render functions
-	void renderPlayer(sf::RenderTarget& target);  // Render player
-	void renderGUI(sf::RenderTarget& target);   // Render GUI
+	void renderPlayer(sf::RenderTarget& target); // Render player
+	void renderGUI(sf::RenderTarget& target); // Render GUI
 	void renderTileMap(sf::RenderTarget& target); // Render tile map
 	void renderEntities(sf::RenderTarget& target); // Render entities
 	// Main render function

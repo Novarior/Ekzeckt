@@ -91,7 +91,7 @@ sf::Color SpiralModel::getStarColorByMass(float mass) const {
 	else if (mass < 1.4f) return sf::Color(250, 246, 255);
 	else if (mass < 2.1f) return sf::Color(217, 225, 255);
 	else if (mass < 16.f) return sf::Color(171, 193, 255);
-	else  return sf::Color(156, 182, 255);
+	else return sf::Color(156, 182, 255);
 }
 unsigned SpiralModel::getStarSpecByMass(float mass) const {
 	if (mass < 0.5f) return 0;
@@ -117,13 +117,13 @@ uint8_t SpiralModel::starLuminosity(float radius, unsigned temperature) const {
 	float lum = 4 * M_PI * std::pow(radius, 2) * sigma * std::pow(temperature, 4);
 	// Apply logarithmic scaling to compress huge range into manageable values
 	// log10 helps because luminosity spans many orders of magnitude
-	float logLum = std::log(std::max(lum, 1e-10f));  // Avoid log(0)
+	float logLum = std::log(std::max(lum, 1e-10f)); // Avoid log(0)
 
 	// Map to 0-255 range
 	// Sun's luminosity ≈ 3.828e26 W, so log10(Sun_lum) ≈ 26.58
 	// Typical star range: 10^23 to 10^31 W (log: 23-31)
 	// Normalize to 0.0-1.0 range
-	float normalized = (logLum - 10.f) / 15.f;  // Adjust based on expected range
+	float normalized = (logLum - 10.f) / 15.f; // Adjust based on expected range
 	normalized = std::clamp(normalized, 0.3f, 1.f);
 
 	return static_cast<uint8_t>(normalized * 255.f);
@@ -164,7 +164,7 @@ void SpiralModel::generateArmStars() { // generate arms from start and "plus sta
 	const float plusSize = 3.f;
 	const float armAttraction = 0.01f;
 	float armAngelOffset = 360.f / mData->spiralArms;
-	float massstar = 0.f; massstar = SalpeterIMF(generator, 0.08, 150);
+	float massstar = 0.f; 
 	uint8_t lum = 0;
 
 	for (uint16_t arm = 0; arm < mData->spiralArms; ++arm) {
@@ -173,7 +173,7 @@ void SpiralModel::generateArmStars() { // generate arms from start and "plus sta
 		float angle = 0.f;
 		for (uint32_t i = 0; i < mData->spiralStarsOnArm; ++i) {
 			// get mass star for next movement
-			massstar = SalpeterIMF(generator, 0.08, 200);
+			massstar = SalpeterIMF(generator, 0.08f, 200.f);
 			buffdata.mass = massstar;
 			buffdata.temperature = getStarTemperatureByMass(massstar);
 			buffdata.radius = getRadiusFromMass(massstar);
@@ -187,7 +187,7 @@ void SpiralModel::generateArmStars() { // generate arms from start and "plus sta
 			sf::Vector2f starPos(point.x * std::cos(armOffset) - point.y * std::sin(armOffset),
 								 point.x * std::sin(armOffset) + point.y * std::cos(armOffset));
 
-			//Spread on arm
+			// Spread on arm
 			float offsetDist = spreadOnArm(generator);
 			starPos.x += offsetDist * std::cos(armOffset + radius);
 			starPos.y += offsetDist * std::sin(armOffset + radius);

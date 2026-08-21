@@ -55,7 +55,7 @@ private:
 
 	void sortByMass(sortMode _m);
 
-	// initial mass function, IMF
+	// Salpeter initial mass function, IMF
 	// return a how much sollar mass we get 
 	float SalpeterIMF(std::mt19937& gen, float minMass, float maxMass);
 

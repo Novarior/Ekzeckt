@@ -82,7 +82,7 @@ protected:
 	sf::Vector2i ImouseOldPosWindow;
 
 	std::stringstream IstringStream; // Stream for debug string
-	sf::Text Itext;         // Debug text
+	sf::Text Itext;   // Debug text
 
 	// Sounds and him elements for game (volume, sound, buffer, ect )
 	std::map<std::string, sf::Sound> IsoundsMap; // shared map with sounds and name itself
@@ -120,8 +120,8 @@ public:
 	void updateDebugText();
 
 	// Functions
-	void endState() { Iquit = true; }    // End the state
-	void pauseState() { Ipaused = true; }  // Pause the state
+	void endState() { Iquit = true; } // End the state
+	void pauseState() { Ipaused = true; } // Pause the state
 	void unpauseState() { Ipaused = false; } // Unpause the state
 	void wasUpdateWindow() { IstateData->sd_reserGUI = true; }
 

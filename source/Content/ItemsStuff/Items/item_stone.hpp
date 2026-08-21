@@ -14,5 +14,5 @@ public:
 
 	void update(const float& delta_time, sf::Vector2i mouse_pos) {}
 };
-};   // namespace Items
+}; // namespace Items
 #endif /* ITEM_STONE */

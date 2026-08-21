@@ -23,18 +23,18 @@
 
 
 // class LuaVM{
-//   public:
-//   lua_State* L;
+// public:
+// lua_State* L;
 
-//   LuaVM() {
-//     L = luaL_newstate();
-//     luaL_openlibs(L);
-//   };
-//   ~LuaVM(){ if (L) { lua_close(L); }}
+// LuaVM() {
+//  L = luaL_newstate();
+//  luaL_openlibs(L);
+// };
+// ~LuaVM(){ if (L) { lua_close(L); }}
 
-//   operator lua_State*() const { return L; }
+// operator lua_State*() const { return L; }
 
-//   lua_State* operator->() const { return L;}
+// lua_State* operator->() const { return L;}
 // };
 ///
 /// @brief The "Core" class is responsible for managing the main game loop, handling events, updating game state, and rendering. It also manages resources such as textures, sounds, and fonts, and handles the loading and saving of game data. The Core class serves as the central hub for the game's functionality, coordinating various subsystems and ensuring smooth gameplay.

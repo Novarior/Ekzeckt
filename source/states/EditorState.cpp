@@ -32,7 +32,7 @@ void EditorState::initTabMenuCheckbox() {
 	float btnSize = mmath::p2pX(2.F, tabSize.y);
 
 	////sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(54.f, tbSize.y)),
-	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_DUST"] = new gui::CheckBox(
+	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_DUST"] =new gui::CheckBox(
 	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(60.f, tabSize.y)),
 	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rDust", spiralDrawData->rDust, IstateData->sd_characterSize_game_small);
 

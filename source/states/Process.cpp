@@ -10,16 +10,16 @@ std::map<int, std::shared_ptr<Item>> ItemRegistry::items = {};
 const bool Process::loadGameData() {
 	// load noice config
 	// if (ParserJson::loadNoiceData( noicedata))
-	//  printf("LERROR::PROCESS::LOAD::NOICEDATA::COULD_NOT_LOAD\n  %s\n",
-	//     AppFiles::config_noicedata);
+	// printf("LERROR::PROCESS::LOAD::NOICEDATA::COULD_NOT_LOAD\n %s\n",
+	//  AppFiles::config_noicedata);
 	// else {
-	//  noicedata.mapSizeX = 1000;
-	//  noicedata.mapSizeY = 1000;
-	//  noicedata.RenderWindowX =
-	//    IstateData->sd_gfxSettings.lock()->resolution.size.x;
-	//  noicedata.RenderWindowY =
-	//    IstateData->sd_gfxSettings.lock()->resolution.size.y;
-	//  noicedata.gridSize = IstateData->sd_gridSize;
+	// noicedata.mapSizeX = 1000;
+	// noicedata.mapSizeY = 1000;
+	// noicedata.RenderWindowX =
+	// IstateData->sd_gfxSettings.lock()->resolution.size.x;
+	// noicedata.RenderWindowY =
+	// IstateData->sd_gfxSettings.lock()->resolution.size.y;
+	// noicedata.gridSize = IstateData->sd_gridSize;
 	// }
 	return true;
 }
@@ -27,23 +27,23 @@ const bool Process::loadGameData() {
 const bool Process::saveGameData() {
 	// save player to JSON file
 	// if (ParserJson::savePlayer( player.get()))
-	//  Logger::logStatic("Parser::savePlayer()::LERROR::",
-	//           "Process::saveGameData()", logType::LERROR);
+	// Logger::logStatic("Parser::savePlayer()::LERROR::",
+	//   "Process::saveGameData()", logType::LERROR);
 	// // save inventory to JSON file
 	// // if (ParserJson::saveInventory(t_inventory))
-	// //  Logger::logStatic("Parser::saveInventory()::LERROR::",
-	// //           "Process::saveGameData()", logType::LERROR);
+	// // Logger::logStatic("Parser::saveInventory()::LERROR::",
+	// //   "Process::saveGameData()", logType::LERROR);
 	// // save entitys pos and other data
 	// if (ParserJson::saveEntitys( entitys))
-	//  Logger::logStatic("Parser::saveEntitys()::LERROR::",
-	//           "Process::saveGameData()", logType::LERROR);
+	// Logger::logStatic("Parser::saveEntitys()::LERROR::",
+	//   "Process::saveGameData()", logType::LERROR);
 
 	return true;
 }
 
 
 void Process::initTileMapData() { // Defauld Init Data
-	noicedata = new NoiceData();
+	noicedata =new NoiceData();
 
 	noicedata->mapSizeX = 620;
 	noicedata->mapSizeY = 430;
@@ -62,8 +62,8 @@ void Process::initTileMapData() { // Defauld Init Data
 
 
 void Process::initTileMap() {
-	myGN = new ProcessGenerationNoice(noicedata);
-	mapTiles = new TileMap(noicedata, myGN);
+	myGN =new ProcessGenerationNoice(noicedata);
+	mapTiles =new TileMap(noicedata, myGN);
 }
 
 void Process::intGUI() { // init GUI
@@ -92,7 +92,7 @@ void Process::initPauseMenu(sf::Vector2f res) {
 void Process::initGUIInventory(sf::Vector2f res) {	// create GUI for inventory
 	auto& font = *FontManager::getFont(FontID::FONT_GAMEF_01);
 
-	inventoryGUI = new gui::InventoryGUI(res, font, player->e_getInventory());
+	inventoryGUI =new gui::InventoryGUI(res, font, player->e_getInventory());
 	//player->e_getInventory(), // get player inventory for watch for him
 	//sf::Vector2f(res),
 	//IstateData->sd_GameFont_basic, 64.0f,
@@ -144,7 +144,7 @@ void Process::initPlayer() {
 	// get array with posible spawn positions
 	std::vector<sf::Vector2f> spawnPosArray = mapTiles->getSpawnPosArray();
 	// set player position to random position getting from spawnPosArray
-	player = new Player(spawnPosArray[rand() % spawnPosArray.size()]);
+	player =new Player(spawnPosArray[rand() % spawnPosArray.size()]);
 
 	Item stoneItem = Items::Stone(); // 64 - это gridSizeI
 

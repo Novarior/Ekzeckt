@@ -26,8 +26,8 @@ private:
 
 public:
 	BrickBlock(sf::Vector2i size, sf::Vector2i position, sf::Color color,
-			   bool collosion, sf::Texture& texture, unsigned short type,
-			   bool isAnim = false, bool isSetTree = false);
+			 bool collosion, sf::Texture& texture, unsigned short type,
+			 bool isAnim = false, bool isSetTree = false);
 	virtual ~BrickBlock();
 
 	const sf::FloatRect getGlobalBounds();

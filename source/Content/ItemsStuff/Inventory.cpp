@@ -1,4 +1,3 @@
-
 #include "Inventory.hpp"
 
 Inventory::Inventory() {
@@ -7,8 +6,6 @@ Inventory::Inventory() {
 }
 
 Inventory::~Inventory() {}
-
-
 
 const std::string Inventory::getInfo() const {
 	std::string ss;
@@ -22,7 +19,6 @@ const std::string Inventory::getInfo() const {
 			ss.append("vIndex: ").append(std::to_string(it)).append(" isEmpty\n");
 		else
 			ss.append("vIndex: ").append(std::to_string(it)).append(" Cell Exist with item\n");
-
 
 	return ss;
 }

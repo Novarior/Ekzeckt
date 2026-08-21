@@ -175,7 +175,7 @@ void TileMap::generateMap() {
 		for (int y = 0; y < _map_dataNoice->mapSizeY; y++) {
 			buff_height = mmath::normalize(mGen_noice->getNoice(x, y));
 
-			if (buff_height < 45) {                         // Ocean
+			if (buff_height < 45) {       // Ocean
 				double depth_intensity = 100 + buff_height * 1.2; // Интенсивность синего
 				buff = sf::Color(0, std::max(0.0, 5 + buff_height * 0.4), std::min(255.0, depth_intensity), 255);
 
