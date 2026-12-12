@@ -57,7 +57,8 @@ const char folder_Trees[] = "textures/Trees/";
 };
 
 namespace shaders { // textures
-const char shader_sun_surface[] = "shaders/sSunSurface.frag";
+const char shader_sun_surface_01[] = "shaders/sSunSurface_01.frag";
+const char shader_sun_surface_02[] = "shaders/sSunSurface_02.frag";
 const char shader_blackhole[] = "shaders/sBlackHole.frag";
 };
 

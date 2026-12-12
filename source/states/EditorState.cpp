@@ -177,6 +177,10 @@ void EditorState::initSpiralMathModel() {
 
 }
 
+void EditorState::initSolarViewer() {
+	solarviewer.initView(IstateData->sd_Window.lock()->getSize());
+}
+
 void EditorState::initLSystemMathModel() {	// init LSystem
 	myLS = new LSystem();
 	myLS->setRule('d', "qd");
@@ -206,9 +210,10 @@ EditorState::EditorState(StateData* statedata): State(statedata) {
 
 	initNoice();
 	initMathMoodels();
+	initSolarViewer();
 	initGUI();
 	initDebugVertex();
-
+	prepareShader();
 	appfn::Logger::logStatic("End initilization EditorState", "EditorState::EditorState()");
 }
 
@@ -405,12 +410,12 @@ void EditorState::updateInput(const float& delta_time) {
 	case cViewGen::vLSystem:
 		break;
 	case cViewGen::vSpiral:
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) && getKeytime()) solarviewer.togleVIsable();
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) IView.move({-10.f, 0.f});
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) IView.move({10.f, 0.f});
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) IView.move({0.f, 10.f});
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) IView.move({0.f, -10.f});
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::G) && getKeytime()) spiralModel->regenerateSpiral();
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::F)) getModelInfo();
 
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Middle) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift))
 			zoomView();
@@ -418,10 +423,11 @@ void EditorState::updateInput(const float& delta_time) {
 			resetView();
 		else if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Middle))
 			moveView();
-
-
-
-
+		
+		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && getKeytime()) {
+			solarviewer.setupSolarData(getModelInfo());
+			solarviewer.initView(IstateData->sd_Window.lock()->getSize());
+		}
 		break;
 	}
 }
@@ -518,7 +524,7 @@ void EditorState::updateDebugVertex() {
 	}
 }
 
-void EditorState::getModelInfo() {
+StarData* EditorState::getModelInfo() {
 	auto& stars = spiralModel->getStars();
 	auto& vmp = ImousePosView;
 
@@ -534,33 +540,19 @@ void EditorState::getModelInfo() {
 
 	if (closest != stars.end())
 		starDataBuffer = &(*closest);
+
+	return starDataBuffer;
 }
 
 void EditorState::updateModelInfo(std::stringstream& ss) {
 	if (starDataBuffer) {
-		const char* spec[7] = {"M", "K", "G", "F", "A", "B", "O"};
-		const char* type[4] = {"Main Sequence", "Giant", "Dwarf", "Supergiant"};
-
-		ss << "\nStar Data:\n\tPosition: " << starDataBuffer->position.x << " x " << starDataBuffer->position.y
-			<< "\n\tTemperature: " << starDataBuffer->temperature << "K\n\tMass: " << starDataBuffer->mass
-			<< "\n\tStellar classification: ";
-
-		if (starDataBuffer->spectralClass < 7 ? ss << spec[starDataBuffer->spectralClass] : ss << "Unknown");
-		ss << "\n\tType: ";
-		if (starDataBuffer->starType < 4 ? ss << type[starDataBuffer->starType] : ss << "Unknown");
-		ss << "\n\tRadius: " << starDataBuffer->radius << "\n\tCoeff G: " << starDataBuffer->gravCoefficient
-			<< "\n\tSystem is: ";
-		if (starDataBuffer->isBinary ? ss << "Binary" : ss << "Unbinary");
-		ss << "\n\tPlanets: ";
-		if (starDataBuffer->hasCompanion ? ss << "Exist" : ss << "Not exist");
+		ss << starDataBuffer->getStarInformation();
 		updateDebugVertex();
 		ss << "\n\t\tp1:" << toStar[1].position.x << " x " << toStar[1].position.y;
 	} else {
 		ss << "\nBuffer not applyed, null";
 	}
 }
-
-
 
 void EditorState::update(const float& delta_time) {
 	// update keytime for next function used it for keypress delay
@@ -581,23 +573,50 @@ void EditorState::update(const float& delta_time) {
 	}
 }
 
-void EditorState::prepareSHader() {
+void EditorState::prepareShader() {
 	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_BLACKHOLE);
+	auto& solarview = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
+
 	float cr_rad = spiralData.CoreRadius;
 	sf::Glsl::Vec2 resolution = sf::Vector2f(IRenderTexture.getSize());
 	sf::Glsl::Vec2 shapeSize = sf::Vector2f(cr_rad * 2.f, cr_rad * 2.f);
 	sf::Glsl::Vec2 shapePos(-cr_rad, -cr_rad);
 	float& time = *IstateData->sd_elaspedTime;
 	auto viview = IView.getSize();
+	auto viviewcenter = IView.getCenter();
 
 	// Pass object center and radius to shader
+	sh_blhole.setUniform("iResolution", resolution);
 	sh_blhole.setUniform("iObjectPos", shapePos);
 	sh_blhole.setUniform("iObjectRadius", cr_rad);
-	sh_blhole.setUniform("iViewSize", IView.getSize());
-	sh_blhole.setUniform("iViewCenter", IView.getCenter());
+	sh_blhole.setUniform("iViewSize", viview);
+	sh_blhole.setUniform("iViewCenter", viviewcenter);
 	sh_blhole.setUniform("iTime", time);
-	sh_blhole.setUniform("iResolution", resolution);
 
+	solarview.setUniform("iResolution", resolution);
+	if (solarviewer.isDataExist()) {
+		sf::Glsl::Vec3 shapeColor({0.f,1.f,1.f});
+		solarview.setUniform("iResolution", resolution);
+		solarview.setUniform("iShaderColor", shapeColor);
+		solarview.setUniform("iObjectPos", shapePos);
+		solarview.setUniform("iObjectRadius", cr_rad);
+		solarview.setUniform("iViewSize", viview);
+		solarview.setUniform("iViewCenter", viviewcenter);
+		solarview.setUniform("iTime", time);
+	}
+
+}
+
+void EditorState::updateShader() {
+	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_BLACKHOLE);
+	auto& solarview = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
+	auto viview = IView.getSize();
+	auto viviewcenter = IView.getCenter();
+	float& time = *IstateData->sd_elaspedTime;
+
+	sh_blhole.setUniform("iViewSize", viview);
+	sh_blhole.setUniform("iViewCenter", viviewcenter);
+	sh_blhole.setUniform("iTime", time);
 }
 
 void EditorState::renderTabMenu(sf::RenderTarget& target) {
@@ -634,23 +653,23 @@ void EditorState::render(sf::RenderWindow& target) {
 			myLS->render(IRenderTexture);
 		break;
 	case cViewGen::vSpiral:
-		IRenderTexture.draw(toStar);
-		IRenderTexture.draw(*spiralModel, &shdr);
-		break;
-	default:
+		if (solarviewer.isVisable()) {
+			IRenderTexture.setView(IRenderTexture.getDefaultView());
+			IRenderTexture.draw(solarviewer);
+		} else {
+			IRenderTexture.draw(toStar);
+			IRenderTexture.draw(*spiralModel, &shdr);
+			IRenderTexture.setView(IRenderTexture.getDefaultView());
+		}
 		break;
 	}
-
-	IRenderTexture.setView(IRenderTexture.getDefaultView());
 	// layer 1 - tab menu render
 	if (showTabmenu)
 		renderTabMenu(IRenderTexture);
-
 	// layer 2 - debug text render
 	// render debug text
 	if (Idebud)
 		IRenderTexture.draw(Itext);
-
 
 	IRenderTexture.display();
 	target.draw(IRenderSprite);

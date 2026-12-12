@@ -19,7 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="source\Content\Map\SolarMapView.cpp" />
+    <ClCompile Include="source\Content\GalaxyModel\SolarMapView.cpp" />
     <ClCompile Include="source\Content\ItemsStuff\Inventory.cpp" />
     <ClCompile Include="source\Content\ItemsStuff\ItemEntity\entity_item.cpp" />
     <ClCompile Include="source\Content\Map\map_block.cpp" />
@@ -30,7 +30,6 @@
     <ClCompile Include="source\core\math\models fractal\LSystem.cpp" />
     <ClCompile Include="source\core\math\models noice\Noice_Perlin.cpp" />
     <ClCompile Include="source\core\math\models noice\Noice_PGN.cpp" />
-    <ClCompile Include="source\core\math\mymath.cpp" />
     <ClCompile Include="source\core\pch.cpp" />
     <ClCompile Include="source\core\math\models noice\Noice_Simplex.cpp" />
     <ClCompile Include="source\core\tools\appfn_pathtool.cpp" />
@@ -63,9 +62,12 @@
     <ClCompile Include="source\states\State.cpp" />
     <ClCompile Include="source\core\dataCollector\_man_Fonts.cpp" />
     <ClCompile Include="source\Content\GalaxyModel\SpiralModel.cpp" />
+    <ClCompile Include="source\Content\GalaxyModel\SpaceWorld.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="source\Content\Map\SolarMapView.hpp" />
+    <ClInclude Include="source\Content\GalaxyModel\StarMath.hpp" />
+    <ClInclude Include="source\Content\GalaxyModel\StarsPixelate.h" />
+    <ClInclude Include="source\Content\GalaxyModel\SolarMapView.hpp" />
     <ClInclude Include="source\Content\GalaxyModel\StarData.hpp" />
     <ClInclude Include="source\Content\ItemsStuff\Coins.hpp" />
     <ClInclude Include="source\Content\ItemsStuff\Inventory.hpp" />
@@ -98,7 +100,6 @@
     <ClInclude Include="source\core\math\models noice\Noice_Perlin.hpp" />
     <ClInclude Include="source\core\math\models noice\Noice_PGN.hpp" />
     <ClInclude Include="source\core\math\models noice\Noise_data.h" />
-    <ClInclude Include="source\core\math\mymath.hpp" />
     <ClInclude Include="source\core\pch.h" />
     <ClInclude Include="source\core\tools\appfn_pathtool.hpp" />
     <ClInclude Include="source\core\tools\appfn_logger.hpp" />
@@ -126,7 +127,6 @@
     <ClInclude Include="source\GUI\components\slider.hpp" />
     <ClInclude Include="source\GUI\components\staticSelector.hpp" />
     <ClInclude Include="source\GUI\custom_shapes\DashedCircleShape.hpp" />
-    <ClInclude Include="source\GUI\custom_shapes\Header.h" />
     <ClInclude Include="source\GUI\GUI_Component.hpp" />
     <ClInclude Include="source\GUI\ComponentData.hpp" />
     <ClInclude Include="source\GUI\ComponentColors.hpp" />
@@ -142,6 +142,7 @@
     <ClInclude Include="source\states\State.hpp" />
     <ClInclude Include="source\core\dataCollector\_man_Fonts.hpp" />
     <ClInclude Include="source\Content\GalaxyModel\SpiralModel.hpp" />
+    <ClInclude Include="source\Content\GalaxyModel\SpaceWorld.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />
@@ -150,14 +151,17 @@
     <None Include="metadata\cmakever.h.in" />
     <None Include="metadata\Info.plist" />
     <None Include="metadata\Info.plist.in" />
-    <None Include="Project1.slnx" />
+    <None Include="Ekzeckt.slnx" />
     <None Include="README.md" />
     <None Include="resouces\localisation\ENG.json" />
     <None Include="resouces\localisation\UKR.json" />
     <None Include="resouces\shaders\fragment.glsl" />
     <None Include="resouces\shaders\sBlackHole.frag" />
     <None Include="resouces\shaders\shdr_glitch.glsl" />
+    <None Include="resouces\shaders\sLightShader.frag" />
     <None Include="resouces\shaders\sSunSurface.frag" />
+    <None Include="resouces\shaders\sSunSurface_01.frag" />
+    <None Include="resouces\shaders\sSunSurface_02.frag" />
     <None Include="resouces\styles\styles.json" />
   </ItemGroup>
   <ItemGroup>
@@ -202,7 +206,7 @@
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{19ab6527-1093-49b2-b98b-7fce2073b718}</ProjectGuid>
-    <RootNamespace>Project1</RootNamespace>
+    <RootNamespace>Ekzeckt</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectName>Ekzeckt</ProjectName>
   </PropertyGroup>

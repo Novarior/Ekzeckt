@@ -9,6 +9,7 @@
 #include "../core/dataCollector/_man_Shader.hpp"
 
 #include "../Content/Map/TileMap.hpp"
+#include "../Content/Map/SolarMapView.hpp"
 #include "../Content/GalaxyModel/SpiralModel.hpp"
 
 #include "../GUI/GUI_Component.hpp"
@@ -34,7 +35,6 @@ private:
 	NoiceViewer* m_NoiceViewer;  // Noise viewer
 	NoiceData* m_noiceData; // Noise data
 	std::unique_ptr<TileMap> m_tileMap; // tile map
-
 	// trees
 	LSystem* myLS; // L-system for generating trees
 
@@ -44,6 +44,7 @@ private:
 	ModelData spiralData;
 
 	sf::VertexArray toStar;
+	SolarMapView solarviewer;
 
 	// GUI elements (buttons, selectors, etc)
 	bool showTabmenu;    // Flag to show or hide the tab menu
@@ -67,6 +68,7 @@ private:
 	void initNoice();		// Initialize noise
 	void initMathMoodels();
 	void initSpiralMathModel();
+	void initSolarViewer();
 	void initLSystemMathModel();
 
 	void initDebugText();	// Initialize debug text
@@ -76,7 +78,7 @@ private:
 	sf::IntRect findNonTransparentRect(const sf::Image& image); // Find non-transparent rectangle in an image
 	virtual size_t getMemoryUsage() const { return sizeof(*this); }
 
-	void getModelInfo();
+	StarData* getModelInfo();
 	void updateModelInfo(std::stringstream& ss);
 
 public:
@@ -95,7 +97,8 @@ public:
 	void updateDebugVertex();
 
 
-	void prepareSHader() override;
+	void prepareShader() override;
+	void updateShader() override;
 
 	// Render functions
 	void renderTabMenu(sf::RenderTarget& target);	// Render tab menu

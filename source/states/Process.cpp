@@ -205,7 +205,7 @@ Process::Process(StateData* state_data, const bool defaultLoad)
 	initEntitys();
 
 	intGUI();
-
+	prepareShader();
 	appfn::Logger::logStatic("End initilization process", "Process::Process()");
 }
 
@@ -379,7 +379,9 @@ void Process::updateDebugTextState(const float& delta_time) {
 
 void Process::updateSounds(const float& delta_time) {}
 
-void Process::prepareSHader() {}
+void Process::prepareShader() {}
+
+void Process::updateShader() {}
 
 ////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////

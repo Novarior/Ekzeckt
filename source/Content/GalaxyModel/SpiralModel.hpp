@@ -2,15 +2,13 @@
 
 #ifndef MODEL_SPIRAL_HPP
 #define MODEL_SPIRAL_HPP
-#define _USE_MATH_DEFINES
-#include "StarData.hpp"
 
 #include <SFML/System.hpp>
 #include <SFML/Graphics.hpp>
-#include <iostream>
-#include <random>
-#include <algorithm>
-#include <math.h>
+#include <SFML/GpuPreference.hpp>
+
+#include "StarData.hpp"
+
 
 enum sortMode {
 	LessToGeat,
@@ -30,25 +28,17 @@ struct ModelData {
 
 class SpiralModel:public sf::Drawable, public sf::Transformable {
 private:
-	sf::VertexArray mPointStar;
 	sf::VertexArray mPointStarArm;
-	sf::VertexArray mStarPlus;
 	sf::CircleShape sBlackHole;
-	ModelData* mData;
-
 	std::vector<StarData> vStarsData;
 
-	sf::Vector2f calculateSpiralPoint(float angle, float radius) const;
+	ModelData* mData;
+
 	sf::Color getStarColor(float randomValue) const;
-
-	sf::Color getStarColorByMass(float mass) const;
-	unsigned getStarSpecByMass(float mass) const;
-	unsigned getStarTemperatureByMass(float mass) const;
-	float getRadiusFromMass(float mass) const;
-	uint8_t starLuminosity(float radius, unsigned temperature) const;
-
+	sf::Vector2f calculateSpiralPoint(float angle, float radius) const;
+	
 	void generateArmStars();
-	void generateStars();
+
 	void initShapes();
 
 	void cleanupCoreRadius();

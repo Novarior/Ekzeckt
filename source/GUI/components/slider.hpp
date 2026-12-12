@@ -122,7 +122,7 @@ public:
 			ratio = std::round(ratio * 100.0f) / 100.0f;
 
 
-			_value = T(_min) + ratio * (T(_max) - T(_min));
+			_value = static_cast<T>(_min) + ratio * (static_cast<T>(_max) - static_cast<T>(_min));
 			_value = std::round(_value * 1000.0f) / 1000.0f;
 
 			if (_value != _newValue) {

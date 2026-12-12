@@ -157,6 +157,7 @@ MainMenu::MainMenu(StateData* statedata)
 
 	initButtons();
 	initSounds();
+	prepareShader();
 }
 
 MainMenu::~MainMenu() {
@@ -253,8 +254,8 @@ void MainMenu::updateGUI(const float& delta_time) {
 }
 
 
-void MainMenu::prepareSHader() {
-	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_BLACKHOLE);
+void MainMenu::prepareShader() {
+	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
 	float cr_rad = sData.CoreRadius;
 	sf::Glsl::Vec2 resolution = sf::Vector2f(IRenderTexture.getSize());
 	sf::Glsl::Vec2 shapeSize = sf::Vector2f(cr_rad * 2.f, cr_rad * 2.f);
@@ -262,13 +263,40 @@ void MainMenu::prepareSHader() {
 	float& time = *IstateData->sd_elaspedTime;
 
 	// Pass object center and radius to shader
+	sf::Glsl::Vec3 shapeColor({0.03f,0.04f,0.05f});
+	sh_blhole.setUniform("iResolution", resolution);
+	sh_blhole.setUniform("iShaderColor", shapeColor);
 	sh_blhole.setUniform("iObjectPos", shapePos);
 	sh_blhole.setUniform("iObjectRadius", cr_rad);
 	sh_blhole.setUniform("iViewSize", IView.getSize());
 	sh_blhole.setUniform("iViewCenter", IView.getCenter());
 	sh_blhole.setUniform("iTime", time);
-	sh_blhole.setUniform("iResolution", resolution);
+}
 
+void MainMenu::updateShader() {
+	//auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
+	//float& time = *IstateData->sd_elaspedTime;
+	//sf::Glsl::Vec3 shapeColor({0.03f,0.04f,0.05f});
+
+	//sh_blhole.setUniform("iTime", time);
+	//sh_blhole.setUniform("iShaderColor", shapeColor);
+
+	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
+	float cr_rad = sData.CoreRadius;
+	sf::Glsl::Vec2 resolution = sf::Vector2f(IRenderTexture.getSize());
+	sf::Glsl::Vec2 shapeSize = sf::Vector2f(cr_rad * 2.f, cr_rad * 2.f);
+	sf::Glsl::Vec2 shapePos(-cr_rad, -cr_rad);
+	float& time = *IstateData->sd_elaspedTime;
+
+	// Pass object center and radius to shader
+	sf::Glsl::Vec3 shapeColor({0.03f,0.04f,0.05f});
+	sh_blhole.setUniform("iResolution", resolution);
+	sh_blhole.setUniform("iShaderColor", shapeColor);
+	sh_blhole.setUniform("iObjectPos", shapePos);
+	sh_blhole.setUniform("iObjectRadius", cr_rad);
+	sh_blhole.setUniform("iViewSize", IView.getSize());
+	sh_blhole.setUniform("iViewCenter", IView.getCenter());
+	sh_blhole.setUniform("iTime", time);
 }
 
 void MainMenu::updateSounds(const float& delta_time) {
@@ -297,7 +325,7 @@ void MainMenu::updateSounds(const float& delta_time) {
 
 void MainMenu::render(sf::RenderWindow& target) {
 	IRenderTexture.clear();
-	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_BLACKHOLE);
+	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
 	//for (auto& it : backgrond_shapes)
 	//	IRenderTexture.draw(it);
 	IRenderTexture.setView(IView);

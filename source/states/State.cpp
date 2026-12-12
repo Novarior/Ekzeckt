@@ -38,6 +38,7 @@ State::State(StateData* state_data)
 	initBuffer();
 	initRenderDefines();
 	resetView();
+	
 }
 
 State::~State() { appfn::Logger::logStatic("destroy state", "State::~State()"); }
@@ -200,7 +201,7 @@ void State::updateMousePositions(sf::View* view) {
 		Iwindow.lock()->setView(*view);
 
 	ImousePosView = Iwindow.lock()->mapPixelToCoords(sf::Mouse::getPosition(*Iwindow.lock()));
-	ImousePosGrid = sf::Vector2i(ImousePosView.x / IgridSize, ImousePosView.y / IgridSize);
+	ImousePosGrid = sf::Vector2i(static_cast<int>(ImousePosView.x / IgridSize), static_cast<int>(ImousePosView.y / IgridSize));
 
 	Iwindow.lock()->setView(Iwindow.lock()->getDefaultView());
 }

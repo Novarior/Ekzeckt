@@ -8,7 +8,8 @@
 enum class ShaderID {
 	SHADER_NULL,
 	SHADER_BLACKHOLE,
-	SHADER_SUN_SURFACE
+	SHADER_SUN_SURFACE,
+	SHADER_SUN_SURFACE_2
 };
 
 struct ShaderIDMapping {
@@ -18,7 +19,8 @@ struct ShaderIDMapping {
 		idToStringMap = {
 			{ShaderID::SHADER_NULL, "shader_null"},
 			{ShaderID::SHADER_BLACKHOLE, "shader_blackhole"},
-			{ShaderID::SHADER_SUN_SURFACE, "shader_sun_surface"}};
+			{ShaderID::SHADER_SUN_SURFACE, "shader_sun_surface_01"},
+			{ShaderID::SHADER_SUN_SURFACE_2, "shader_sun_surface_02"}};
 	}
 
 	static std::string toString(ShaderID id) {

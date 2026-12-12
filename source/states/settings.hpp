@@ -93,7 +93,8 @@ public:
 	void updateControlsPage(const float& delta_time); // Update controls page
 	void updateEctPage(const float& delta_time); // Update ect page
 
-	void prepareSHader() override;
+	void prepareShader() override;
+	void updateShader() override;
 
 	void renderPageLayout(sf::RenderTarget& target); // Render page layout
 	void renderGui(sf::RenderTarget& target); // Render the GUI

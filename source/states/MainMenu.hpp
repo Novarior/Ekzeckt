@@ -51,7 +51,8 @@ public:
 	void updateButtons();   // Update buttons
 	void updateGUI(const float& delta_time); // Update GUI
 
-	void prepareSHader() override;
+	void prepareShader() override;
+	void updateShader() override;
 
 	void render(sf::RenderWindow& target); // Render
 

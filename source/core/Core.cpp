@@ -126,7 +126,8 @@ void Core::coreInitTextures() {
 void Core::coreInitShaders() {
 	ShaderManager::initialize();
 	ShaderManager::loadshader(ShaderID::SHADER_BLACKHOLE, appfn::path::shaders::shader_blackhole);
-	ShaderManager::loadshader(ShaderID::SHADER_SUN_SURFACE, appfn::path::shaders::shader_sun_surface);
+	ShaderManager::loadshader(ShaderID::SHADER_SUN_SURFACE, appfn::path::shaders::shader_sun_surface_01);
+	ShaderManager::loadshader(ShaderID::SHADER_SUN_SURFACE_2, appfn::path::shaders::shader_sun_surface_02);
 }
 
 void Core::coreInitStateData() { // send window state stack and fonts to state data
@@ -335,7 +336,7 @@ void Core::updateDeltaTime() {
 }
 
 void Core::updateShader() {
-	if (!cr_State.empty()) cr_State.top()->prepareSHader();
+	if (!cr_State.empty()) cr_State.top()->updateShader();
 }
 
 void Core::render() {

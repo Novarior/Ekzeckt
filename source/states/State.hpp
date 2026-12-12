@@ -24,6 +24,7 @@ class StateData {
 public:
 	StateData() {
 		sd_States = nullptr;
+		sd_elaspedTime = nullptr;
 		sd_reserGUI = false;
 		sd_gridSize = 0;
 		sd_characterSize_debug = 0;
@@ -131,7 +132,8 @@ public:
 	virtual void updateInput(const float& delta_time) = 0;	// Update input (pure virtual function)
 
 
-	virtual void prepareSHader() = 0;					// prearing shader for a draw my shit (set uniforms and etc)
+	virtual void prepareShader() = 0;					// prearing shader for a draw my shit (set uniforms and etc)
+	virtual void updateShader() = 0;					// prearing shader for a draw my shit (set uniforms and etc)
 	virtual void update(const float& delta_time) = 0;	// Update the state (pure virtual function)
 	virtual void render(sf::RenderWindow& target) = 0;	// Render the state (pure virtual function)
 };

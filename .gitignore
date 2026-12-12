@@ -12,6 +12,10 @@ CMakeFiles/
 CMakeCache.txt
 Makefile
 cmake_install.cmake
+# self stuff
+CHANGELOG.md
+current-progress.md
+example-commit-instruction.md
 
 # VSCode settings
 .vscode/

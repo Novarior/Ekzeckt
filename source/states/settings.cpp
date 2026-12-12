@@ -342,7 +342,7 @@ SettingsState::SettingsState(StateData* state_data)
 	initVariables();
 	initPageLayout();
 	initGui();
-
+	prepareShader();
 	appfn::Logger::logStatic("End initilization settings state", "SettingsState::SettingsState()", logType::LINFO);
 }
 
@@ -484,7 +484,10 @@ void SettingsState::update(const float& delta_time) {
 	}
 }
 
-void SettingsState::prepareSHader() {
+void SettingsState::prepareShader() {
+}
+
+void SettingsState::updateShader() {
 }
 
 void SettingsState::renderGui(sf::RenderTarget& target) {

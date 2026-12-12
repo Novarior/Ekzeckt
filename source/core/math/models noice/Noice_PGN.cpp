@@ -19,26 +19,6 @@ double ProcessGenerationNoice::Interpolate(double a, double b, double x) {
 	}
 }
 
-// large 64bit function
-//double ProcessGenerationNoice::Noise(double i, double x, double y) {
-//	// Use integer lattice coordinates for hashing
-//	int32_t xi = static_cast<int32_t>(std::floor(x));
-//	int32_t yi = static_cast<int32_t>(std::floor(y));
-//
-//	// Compose a 64-bit seed/hash safely
-//	uint64_t n = static_cast<uint64_t>(static_cast<int64_t>(xi) + static_cast<int64_t>(yi) * 31LL);
-//	n = (n * 0x5DEECE66DULL) & 0xFFFFFFFFFFFFFFFFULL;
-//
-//	int32_t a = m_data ? (m_data->offsetSeed + m_data->seed * xi) : 0;
-//	int32_t b = m_data ? (m_data->offsetSeed + m_data->seed * yi) : 0;
-//	int32_t c = m_data ? (m_data->offsetSeed + m_data->seed * (xi + yi)) : 0;
-//
-//	uint64_t t = (n * (n * n * static_cast<uint64_t>(std::abs(a)) + static_cast<uint64_t>(std::abs(b))) + static_cast<uint64_t>(std::abs(c))) & 0x7FFFFFFFFFFFFFFFULL;
-//	// scale to [-1,1]: divide by large constant (2^62 ~ 4.6e18) then map to [-1,1]
-//	double v = static_cast<double>(t) / static_cast<double>(0x7FFFFFFFFFFFFFFFULL); // in [0,1]
-//	return v * 2.0 - 1.0; // map to [-1,1]
-//}
-
 double ProcessGenerationNoice::Noise(double /*i*/, double x, double y) {
 	// Use integer lattice coordinates
 	int32_t xi = static_cast<int32_t>(std::floor(x));

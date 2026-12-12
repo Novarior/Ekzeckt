@@ -33,9 +33,6 @@
     <ClCompile Include="source\core\math\models noice\Noice_Perlin.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="source\core\math\mymath.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
     <ClCompile Include="source\states\State.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
@@ -141,10 +138,13 @@
     <ClCompile Include="source\Content\GalaxyModel\SpiralModel.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="source\Content\Map\SolarMapView.cpp">
+    <ClCompile Include="source\Content\GalaxyModel\SolarMapView.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="source\GUI\custom_shapes\DashedCircleShape.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="source\Content\GalaxyModel\SpaceWorld.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
@@ -195,9 +195,6 @@
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="source\core\math\models noice\Noice_Perlin.hpp">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="source\core\math\mymath.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="source\states\State.hpp">
@@ -371,20 +368,26 @@
     <ClInclude Include="source\Content\GalaxyModel\StarData.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="source\Content\Map\SolarMapView.hpp">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="source\GUI\custom_shapes\Header.h">
+    <ClInclude Include="source\Content\GalaxyModel\SolarMapView.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="source\GUI\custom_shapes\DashedCircleShape.hpp">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Content\GalaxyModel\StarsPixelate.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Content\GalaxyModel\StarMath.hpp">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\Content\GalaxyModel\SpaceWorld.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />
     <None Include="license" />
-    <None Include="Project1.slnx" />
+    <None Include="Ekzeckt.slnx" />
     <None Include="README.md" />
     <None Include="metadata\cmakever.h.in" />
     <None Include="metadata\Info.plist" />
@@ -397,6 +400,9 @@
     <None Include="resouces\shaders\sBlackHole.frag" />
     <None Include="resouces\shaders\sSunSurface.frag" />
     <None Include="build\x64\Debug\resouces\shaders\sBlackHole.frag" />
+    <None Include="resouces\shaders\sSunSurface_02.frag" />
+    <None Include="resouces\shaders\sLightShader.frag" />
+    <None Include="resouces\shaders\sSunSurface_01.frag" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="ico.png">
