@@ -1,5 +1,5 @@
 #include "staticSelector.hpp"
-#include "../../core/math/mymath.hpp"
+#include "../../core/math/mathLib.hpp"
 
 namespace gui {
 	// private functions

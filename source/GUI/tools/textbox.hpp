@@ -57,17 +57,17 @@
 
 //         void inputLogic(unsigned int charTyped)
 //         {
-//             // Если нажат Backspace и строка не пустая - удаляем последний символ
+//             // Якщо натиснуто Backspace і рядок не порожній, видаляємо останній символ
 //             if (charTyped == 8 && this->text.getString().getSize() > 0)
 //             {
 //                 deleteLastChar();
 //             }
-//             // Если не превышен лимит и введенный символ - печатаемый
+//             // Якщо ліміт не перевищено й введено друкований символ
 //             else if (charTyped != 8 && charTyped != 13 && (this->limit == 0 || this->text.getString().getSize() < this->limit))
 //             {
 //                 if (this->multiline && charTyped == 13)
 //                     this->text.setString(this->text.getString() + "\n");
-//                 else if (charTyped < 128) // Иначе добавляем введенный символ
+//                 else if (charTyped < 128) // Інакше додаємо введений символ
 //                     this->text.setString(this->text.getString() + static_cast<char>(charTyped));
 //             }
 //         }
@@ -85,7 +85,7 @@
 
 //         void updateCursorPosition()
 //         {
-//             // Позиционируем курсор в конец текста
+//             // Переміщуємо курсор у кінець тексту
 //             if (this->text.getString().isEmpty())
 //                 this->cursor.setPosition({this->shape.getPosition().x + 5.f, this->shape.getPosition().y + 5.f});
 //             else

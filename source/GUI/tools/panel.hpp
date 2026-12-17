@@ -26,7 +26,7 @@
 //         bool closing;
 //         float fadeAlpha;
 
-//         // Анимация появления/исчезновения
+//         // Анімація появи й зникнення
 //         bool animating;
 //         sf::Clock animationClock;
 //         float animationDuration;

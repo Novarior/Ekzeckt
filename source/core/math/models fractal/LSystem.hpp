@@ -1,6 +1,6 @@
 #ifndef CPP_MATH_LSYSTEM_HPP
 #define CPP_MATH_LSYSTEM_HPP
-#include "../mymath.hpp"
+#include "../mathLib.hpp"
 #include "../../header.h"
 
 struct GData {

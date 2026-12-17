@@ -65,7 +65,7 @@
 //                 }
 //             }
 
-//             // Обновляем размер панели инструментов
+//             // Оновлюємо розмір панелі інструментів
 //             if (this->orientation == TOOLBAR_HORIZONTAL)
 //             {
 //                 float width = this->padding * 2.f + this->buttons.size() * this->buttonSize + (this->buttons.size() - 1) * this->spacing;

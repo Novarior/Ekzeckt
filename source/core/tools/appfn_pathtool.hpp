@@ -14,8 +14,6 @@
 #include <shlobj.h>
 #endif
 
-const wchar_t fdoc[] = L"\\Documents\\";
-const wchar_t fResoures[] = L"\\resouces\\";
 
 namespace appfn {
 class PathTool {
@@ -25,18 +23,15 @@ private:
 public:
 	PathTool() {}
 	~PathTool() {}
+	// init path for exe folder and FOLDERID_SavedGames
+	static void initialise();
+	static std::filesystem::path initPathHomeDirectory();
+	static std::filesystem::path initPathApplicationDirectory();
 
-	static void initialise(const char* path);
-	static void initPathHomeDirectory();
-	static void initPathResourcesDir();
-	static bool createAppDirectories();
+	static bool createAppSaveDirectories();
+
 	static std::filesystem::path getPathDocumentsDirectory();
 	static std::filesystem::path getPathResourcesDir();
-	static std::filesystem::path getPathConfigDirectory();
-	static bool checkAppDirectoryesExists();
-	static void testRes();
-	static std::string getCurrentTime();
-	static void test();
 };
 };
 #endif /* CORE_PATH_TEST_H */

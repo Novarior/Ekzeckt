@@ -22,7 +22,7 @@ protected:
 	int m_silver;
 	int m_copper;
 
-	// Нормализация монет
+	// Нормалізація монет
 	void normalizeCoins(int& higher, int& lower, int conversionRate) {
 		if (lower >= conversionRate) {
 			higher += lower / conversionRate;

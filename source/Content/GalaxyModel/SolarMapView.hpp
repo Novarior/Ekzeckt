@@ -3,7 +3,7 @@
 #include <SFML/Graphics.hpp>
 
 #include "../GalaxyModel/StarData.hpp"
-#include "../../core/math/mymath.hpp"
+#include "../../core/math/mathLib.hpp"
 #include "../../GUI/custom_shapes/DashedCircleShape.hpp"
 
 class SolarMapView: public sf::Drawable, public sf::Transformable {

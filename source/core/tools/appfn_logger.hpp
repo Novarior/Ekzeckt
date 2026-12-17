@@ -11,7 +11,7 @@
 #include "appfn_consts.h"
 #include "appfn_pathtool.hpp"
 
-// Типы логов
+// Типи записів журналу
 enum logType {
 	LINFO = 0,
 	LWARNING = 1,
@@ -21,6 +21,15 @@ enum logType {
 namespace appfn {
 class Logger {
 private:
+	std::string getCurrentTime() {
+		auto now = std::chrono::system_clock::now();
+		std::time_t in_time_t = std::chrono::system_clock::to_time_t(now);
+
+		std::stringstream ss;
+		ss << std::put_time(std::localtime(&in_time_t), "%Y:%m:%d %X");
+		return ss.str();
+	}
+
 	// Singleton instance
 	inline static Logger* s_Instance = nullptr;
 	inline static std::mutex s_Mutex;
@@ -64,7 +73,7 @@ private:
 
 	// Private constructor for singleton
 	Logger() {
-		timestamp = appfn::PathTool::getCurrentTime();
+		timestamp = getCurrentTime();
 		auto wstr = std::wstring(timestamp.begin(), timestamp.end());
 		const wchar_t* widecstr = wstr.c_str();
 		std::filesystem::path p = "logs_" + timestamp + ".log";
@@ -92,7 +101,8 @@ private:
 	// method for logging messages
 	void log(const std::string& message, const std::string& source, logType level = logType::LINFO) {
 		std::lock_guard<std::mutex> lock(s_Mutex);
-		std::string logEntry = "[" + appfn::PathTool::getCurrentTime() + "] " + logTypeToString(level) + "\t_src: " + source + " _msg: " + message + "\n";
+		// TODO create function for returnong curent time
+		std::string logEntry = "[time()] " + logTypeToString(level) + "\t_src: " + source + " _msg: " + message + "\n";
 
 		// write log entry to buffer
 		m_Buffer << logEntry;

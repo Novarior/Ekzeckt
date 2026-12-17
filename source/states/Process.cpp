@@ -146,7 +146,7 @@ void Process::initPlayer() {
 	// set player position to random position getting from spawnPosArray
 	player =new Player(spawnPosArray[rand() % spawnPosArray.size()]);
 
-	Item stoneItem = Items::Stone(); // 64 - это gridSizeI
+	Item stoneItem = Items::Stone(); // 64 — це gridSizeI
 
 	// add item like stone to player inventory
 	player->e_getInventory()->addItem(stoneItem);
@@ -182,7 +182,7 @@ void Process::registerItems() { // register items to registry
 	ItemRegistry::registerItem(6, Items::LeatherArmor());
 	ItemRegistry::registerItem(7, Items::HealthPotion());
 	ItemRegistry::registerItem(8, Items::GoldCoin());
-	ItemRegistry::registerItem(99, Items::TestItem()); // Регистрация тестового предмета
+	ItemRegistry::registerItem(99, Items::TestItem()); // Реєстрація тестового предмета
 
 	appfn::Logger::logStatic("Items has been registered", "Process::registerItems()");
 	appfn::Logger::logStatic("Items count: " + std::to_string(ItemRegistry::getAllItems().size()), "Process::registerItems()");
@@ -296,7 +296,7 @@ void Process::updateGUI(const float& delta_time) {
 	if (minimap != nullptr)
 		minimap->update(player->e_getPosition(), entitys[0]->e_getPosition());
 
-	// Обновляем полоски здоровья и маны
+	// Оновлюємо смуги здоров’я та мани
 	playerBar["HP_BAR"]->update(player->getAttributes()->getAttributes().health, player->getAttributes()->getAttributes().max_health);
 	playerBar["MP_BAR"]->update(player->getAttributes()->getAttributes().mana, player->getAttributes()->getAttributes().max_mana);
 }

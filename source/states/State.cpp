@@ -210,5 +210,5 @@ void State::setVolume(gfx::SoundCategory _category, const float _newVal) // Set 
 {
 	IstateData->sd_VolumeCollector.lock()->setCategoryVolume(_category, _newVal);
 	for (auto& it : IsoundsMap)
-		it.second.setVolume(IstateData->sd_VolumeCollector.lock()->getCategoryVolume(_category));
+		it.second.setVolume(IstateData->sd_VolumeCollector.lock()->getPlaybackVolume(_category));
 }

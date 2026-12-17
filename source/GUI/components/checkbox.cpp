@@ -11,13 +11,13 @@ gui::CheckBox::CheckBox(sf::Vector2f _pos, float _size, sf::Font& _font, std::st
 	boxShape.setOutlineThickness(-1.f);
 	boxShape.setOutlineColor(sf::Color::Black);
 
-	// Внутренний квадрат-галочка
+	// Внутрішній квадрат із позначкою
 	float offset = std::roundf(_size * 0.15f);
 	checkShape.setPosition({_pos.x + offset, _pos.y + offset});
 	checkShape.setSize({_size - offset * 2.f , _size - offset * 2.f});
 	checkShape.setFillColor(fill);
 
-	// Текст рядом с чекбоксом
+	// Текст поруч із прапорцем
 	text.setFillColor(sf::Color(220, 220, 220));
 	text.setPosition({_pos.x + _size + offset, _pos.y + text.getGlobalBounds().size.y / 4.f});
 }

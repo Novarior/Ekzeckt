@@ -5,4 +5,15 @@
   </Configurations>
   <Project Path="../Poligone/Poligone.vcxproj" Id="3460e455-5b9b-4a68-9cd4-ee2ca28296f6" />
   <Project Path="Ekzeckt.vcxproj" Id="19ab6527-1093-49b2-b98b-7fce2073b718" />
+  <Folder Name="/Wiki/">
+    <File Path="../Ekzeckt.wiki/_Footer.md" />
+    <File Path="../Ekzeckt.wiki/_Sidebar.md" />
+    <File Path="../Ekzeckt.wiki/About.md" />
+    <File Path="../Ekzeckt.wiki/API-Reference.md" />
+    <File Path="../Ekzeckt.wiki/Changelog.md" />
+    <File Path="../Ekzeckt.wiki/Documentation.md" />
+    <File Path="../Ekzeckt.wiki/Getting-Started.md" />
+    <File Path="../Ekzeckt.wiki/Home.md" />
+    <File Path="../Ekzeckt.wiki/ThemeDocumentation.md" />
+  </Folder>
 </Solution>

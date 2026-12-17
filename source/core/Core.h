@@ -71,8 +71,7 @@ private:
 	// json data buffer
 	nlohmann::json jsonBuffer;
 
-	bool is_data_loaded = false;
-	bool is_data_corrupted = false;
+	std::filesystem::path cr_ConfigPath;
 	// lua state
 	// LuaVM luaVM;
 
@@ -92,8 +91,8 @@ private:
 
 protected:
 	// core functions
-	bool cr_LoadData();
-	bool cr_SaveData();
+	bool cr_LoadData(std::filesystem::path path);
+	bool cr_SaveData(std::filesystem::path path);
 
 public:
 	Core();

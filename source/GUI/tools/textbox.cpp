@@ -10,27 +10,27 @@
 //     this->limit = character_limit;
 //     this->multiline = multiline;
 
-//     // Настройка основного поля ввода
+//     // Налаштування основного поля введення
 //     this->shape.setPosition(position);
 //     this->shape.setSize(size);
 //     this->shape.setFillColor(sf::Color(50, 50, 50, 200));
 //     this->shape.setOutlineThickness(1.f);
 //     this->shape.setOutlineColor(sf::Color(150, 150, 150, 200));
 
-//     // Настройка текста
+//     // Налаштування тексту
 //     this->text.setFillColor(sf::Color(255, 255, 255, 255));
 //     this->text.setPosition({position.x + 5.f, position.y + 5.f});
 
-//     // Настройка текста-плейсхолдера
+//     // Налаштування тексту-підказки
 //     this->placeholderText.setFillColor(sf::Color(180, 180, 180, 200));
 //     this->placeholderText.setPosition({position.x + 5.f, position.y + 5.f});
 
-//     // Настройка курсора
+//     // Налаштування курсора
 //     this->cursor.setSize({2.f, static_cast<float>(character_size)});
 //     this->cursor.setFillColor(sf::Color(255, 255, 255, 200));
 //     this->cursor.setPosition({position.x + 5.f, position.y + 5.f});
 
-//     // Настройка цветов для различных состояний
+//     // Налаштування кольорів для різних станів
 //     this->textIdleColor = sf::Color(255, 255, 255, 200);
 //     this->textHoverColor = sf::Color(255, 255, 255, 255);
 //     this->textActiveColor = sf::Color(255, 255, 255, 255);
@@ -51,7 +51,7 @@
 //     // Деструктор
 // }
 
-// // Аксессоры
+// // Методи доступу
 // const std::string gui::TextBox::getText() const
 // {
 //     return this->text.getString();
@@ -64,7 +64,7 @@
 //     return this->textboxState == TEXTBOX_HOVER;
 // }
 
-// // Модификаторы
+// // Методи зміни
 // void gui::TextBox::setLimit(unsigned limit) { this->limit = limit; }
 
 // void gui::TextBox::setMultiline(bool multiline) { this->multiline = multiline; }
@@ -72,7 +72,7 @@
 // void gui::TextBox::setSelected(bool selected)
 // {
 //     this->selected = selected;
-//     // При выборе текстового поля сбрасываем таймер курсора
+//     // Коли вибираємо текстове поле, скидаємо таймер курсора
 //     if (selected)
 //         this->cursorBlinkTimer.restart();
 // }
@@ -88,18 +88,18 @@
 //     this->placeholderText.setString(placeholder);
 // }
 
-// // Функции
+// // Функції
 // void gui::TextBox::update(const sf::Vector2i &mousePosWindow)
 // {
-//     // Сброс состояния
+//     // Скидання стану
 //     this->textboxState = TEXTBOX_IDLE;
 
-//     // Проверка наведения мыши
+//     // Перевірка наведення вказівника миші
 //     if (this->shape.getGlobalBounds().contains(static_cast<sf::Vector2f>(mousePosWindow)))
 //     {
 //         this->textboxState = TEXTBOX_HOVER;
 
-//         // Если нажата левая кнопка мыши, выбираем поле
+//         // Якщо натиснули ліву кнопку миші, вибираємо поле
 //         if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 //         {
 //             this->textboxState = TEXTBOX_ACTIVE;
@@ -107,11 +107,11 @@
 //             this->cursorBlinkTimer.restart();
 //         }
 //     }
-//     // Если нажата левая кнопка мыши вне поля, снимаем выделение
+//     // Якщо натиснули ліву кнопку миші поза полем, знімаємо виділення
 //     else if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 //         this->selected = false;
 
-//     // Обновление визуального состояния
+//     // Оновлення вигляду поля
 //     switch (this->textboxState)
 //     {
 //     case TEXTBOX_IDLE:
@@ -139,7 +139,7 @@
 //         break;
 //     }
 
-//     // Мигание курсора каждые 0.5 секунды
+//     // Блимання курсора кожні 0,5 секунди
 //     if (this->selected)
 //         if (this->cursorBlinkTimer.getElapsedTime().asSeconds() >= 0.5f)
 //         {

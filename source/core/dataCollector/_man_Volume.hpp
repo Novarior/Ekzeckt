@@ -21,7 +21,7 @@ enum class SoundCategory {
 
 class VolumeCollector {
 private:
-	// Громкости
+	// Рівні гучності
 	std::map<SoundCategory, float> categoryVolumes = {
 		{SoundCategory::vol_MASTER, 50.f},
 		{SoundCategory::vol_SFX, 50.f},
@@ -41,16 +41,20 @@ public:
 	}
 	// set value Volume by category
 	void setCategoryVolume(SoundCategory category, float volume) {
-		if (category != SoundCategory::vol_MASTER)
-			categoryVolumes[category] = volume * categoryVolumes[SoundCategory::vol_MASTER] / 100.f;
-		else
-			categoryVolumes[category] = volume;
+		categoryVolumes[category] = volume;
 	}
 
 	// get value Volume by category
 	float getCategoryVolume(SoundCategory category) const {
 		auto it = categoryVolumes.find(category);
 		return it != categoryVolumes.end() ? it->second : 100.f;
+	}
+
+	// Scale for playback only; the slider and JSON use the raw preference.
+	float getPlaybackVolume(SoundCategory category) const {
+		const float raw = getCategoryVolume(category);
+		return category == SoundCategory::vol_MASTER ? raw
+			: raw * getCategoryVolume(SoundCategory::vol_MASTER) / 100.f;
 	}
 
 	// get all categories for next save to file

@@ -9,14 +9,14 @@ namespace appfn {
 namespace path {
 namespace sfile {
 const char app_name[] = "Ekzeckt";
-const char f_logger[] = "/logs.log";
-const char f_backup[] = "/backup_log.log";
-const char config_entitydata[] = "/entitysdata.json";
-const char config_inventory[] = "/inventorydata.json";
-const char config_playerdata[] = "/playerdata.json";
-const char config_window[] = "/window.json";
-const char config_noicedata[] = "/noicedata.json";
-const char config_gfxsettings[] = "/gfxsettings.json";
+const char f_logger[] = "logs.log";
+const char f_backup[] = "backup_logs.log";
+const char config_entitydata[] = "entitysdata.json";
+const char config_inventory[] = "inventorydata.json";
+const char config_playerdata[] = "playerdata.json";
+const char config_window[] = "window.json";
+const char config_noicedata[] = "noicedata.json";
+const char config_gfxsettings[] = "gfxsettings.json";
 };
 
 namespace fonts { // fonts

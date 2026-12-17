@@ -9,7 +9,7 @@
 #include "../core/dataCollector/_man_Shader.hpp"
 
 #include "../Content/Map/TileMap.hpp"
-#include "../Content/Map/SolarMapView.hpp"
+#include "../Content/GalaxyModel/SolarMapView.hpp"
 #include "../Content/GalaxyModel/SpiralModel.hpp"
 
 #include "../GUI/GUI_Component.hpp"

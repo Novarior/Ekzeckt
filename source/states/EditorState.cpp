@@ -1,6 +1,6 @@
 #include "EditorState.hpp"
 
-#include "../core/math/mymath.hpp"
+#include "../core/math/mathLib.hpp"
 
 #include "../localisation/helperText.hpp"
 
@@ -302,7 +302,7 @@ void EditorState::resetGUI() {
 	else
 		Iwindow.lock()->create(gfx.resolution, gfx.title, sf::State::Windowed, gfx.contextSettings);
 
-	Iwindow.lock()->setFramerateLimit(gfx.frameRateLimit);
+	Iwindow.lock()->setFramerateLimit(0);
 
 	initNoice();
 	initGUI();

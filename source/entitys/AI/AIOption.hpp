@@ -2,7 +2,7 @@
 #define AI_OPTIONS_HPP
 
 #include "../entity.hpp"
-#include "../../core/math/mymath.hpp"
+#include "../../core/math/mathLib.hpp"
 
 enum class FollowTargetEnum {
 	Point,

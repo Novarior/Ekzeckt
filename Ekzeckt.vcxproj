@@ -27,9 +27,15 @@
     <ClCompile Include="source\core\Core.cpp" />
     <ClCompile Include="source\core\Core_loader.cpp" />
     <ClCompile Include="source\core\main.cpp" />
+    <ClCompile Include="source\core\math\mathUtils.cpp" />
+    <ClCompile Include="source\core\math\matrix\matrix3.cpp" />
+    <ClCompile Include="source\core\math\matrix\matrix4.cpp" />
     <ClCompile Include="source\core\math\models fractal\LSystem.cpp" />
     <ClCompile Include="source\core\math\models noice\Noice_Perlin.cpp" />
     <ClCompile Include="source\core\math\models noice\Noice_PGN.cpp" />
+    <ClCompile Include="source\core\math\vectors\vector2.cpp" />
+    <ClCompile Include="source\core\math\vectors\vector3.cpp" />
+    <ClCompile Include="source\core\math\vectors\vector4.cpp" />
     <ClCompile Include="source\core\pch.cpp" />
     <ClCompile Include="source\core\math\models noice\Noice_Simplex.cpp" />
     <ClCompile Include="source\core\tools\appfn_pathtool.cpp" />
@@ -96,10 +102,18 @@
     <ClInclude Include="source\core\dataCollector\_man_Texture.hpp" />
     <ClInclude Include="source\core\dataCollector\_man_Volume.hpp" />
     <ClInclude Include="source\core\header.h" />
+    <ClInclude Include="source\core\math\mathDefines.h" />
+    <ClInclude Include="source\core\math\mathLib.hpp" />
+    <ClInclude Include="source\core\math\mathUtils.hpp" />
+    <ClInclude Include="source\core\math\matrix\matrix3.h" />
+    <ClInclude Include="source\core\math\matrix\matrix4.h" />
     <ClInclude Include="source\core\math\models fractal\LSystem.hpp" />
     <ClInclude Include="source\core\math\models noice\Noice_Perlin.hpp" />
     <ClInclude Include="source\core\math\models noice\Noice_PGN.hpp" />
     <ClInclude Include="source\core\math\models noice\Noise_data.h" />
+    <ClInclude Include="source\core\math\vectors\vector2.h" />
+    <ClInclude Include="source\core\math\vectors\vector3.h" />
+    <ClInclude Include="source\core\math\vectors\vector4.h" />
     <ClInclude Include="source\core\pch.h" />
     <ClInclude Include="source\core\tools\appfn_pathtool.hpp" />
     <ClInclude Include="source\core\tools\appfn_logger.hpp" />
@@ -147,6 +161,10 @@
   <ItemGroup>
     <None Include=".gitignore" />
     <None Include="build\x64\Debug\resouces\shaders\sBlackHole.frag" />
+    <None Include="file.md">
+      <SubType>
+      </SubType>
+    </None>
     <None Include="license" />
     <None Include="metadata\cmakever.h.in" />
     <None Include="metadata\Info.plist" />
@@ -163,6 +181,11 @@
     <None Include="resouces\shaders\sSunSurface_01.frag" />
     <None Include="resouces\shaders\sSunSurface_02.frag" />
     <None Include="resouces\styles\styles.json" />
+    <None Include="source\core\math\matrix\matrix3.inl" />
+    <None Include="source\core\math\matrix\matrix4.inl" />
+    <None Include="source\core\math\vectors\vector2.inl" />
+    <None Include="source\core\math\vectors\vector3.inl" />
+    <None Include="source\core\math\vectors\vector4.inl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="ico.png" />

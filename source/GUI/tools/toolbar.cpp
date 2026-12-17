@@ -4,13 +4,13 @@
 //     : orientation(orientation), buttonSize(button_size), padding(padding), spacing(spacing), visible(true)
 // {
 
-//     // Настройка фона панели инструментов
+//     // Налаштування тла панелі інструментів
 //     this->background.setPosition(position);
 //     this->background.setFillColor(sf::Color(50, 50, 50, 200));
 //     this->background.setOutlineThickness(1.f);
 //     this->background.setOutlineColor(sf::Color(100, 100, 100, 200));
 
-//     // Инициализируем размер фона
+//     // Ініціалізуємо розмір тла
 //     if (this->orientation == TOOLBAR_HORIZONTAL)
 //         this->background.setSize({this->padding * 2.f, this->padding * 2.f + this->buttonSize});
 //     else
@@ -20,14 +20,14 @@
 
 // gui::ToolBar::~ToolBar()
 // {
-//     // Удаляем все кнопки
+//     // Видаляємо всі кнопки
 //     for (auto &pair : this->buttons)
 //         delete pair.second;
 
 //     this->buttons.clear();
 // }
 
-// // Аксессоры
+// // Методи доступу
 // const bool gui::ToolBar::isVisible() const { return this->visible; }
 
 // const sf::Vector2f gui::ToolBar::getPosition() const
@@ -48,15 +48,15 @@
 //     return nullptr;
 // }
 
-// // Модификаторы
+// // Методи зміни
 // void gui::ToolBar::setPosition(const sf::Vector2f position)
 // {
 //     sf::Vector2f offset = position - this->background.getPosition();
 //     this->background.setPosition(position);
 
-//     // Перемещаем все кнопки
-//     // Примечание: так как Button не имеет метода setPosition, мы просто
-//     // пересоздаем кнопки в новых позициях
+//     // Переміщуємо всі кнопки
+//     // Примітка: оскільки в Button немає методу setPosition, ми просто
+//     // створюємо кнопки заново на нових позиціях
 //     this->repositionButtons();
 // }
 
@@ -91,10 +91,10 @@
 //     this->repositionButtons();
 // }
 
-// // Управление кнопками
+// // Керування кнопками
 // void gui::ToolBar::addButton(const std::string &key, const std::string &text, sf::Font &font, const std::function<void()> &callback)
 // {
-//     // Создаем новую кнопку
+//     // Створюємо нову кнопку
 //     float currentOffset = this->padding;
 
 //     if (!this->buttons.empty())
@@ -110,11 +110,11 @@
 //     else
 //         buttonPos = {this->background.getPosition().x + this->padding, this->background.getPosition().y + currentOffset};
 
-//     // Создаем новую кнопку с базовыми цветами
+//     // Створюємо нову кнопку з базовими кольорами
 //     gui::Button *button = new gui::Button(buttonPos, sf::Vector2f(this->buttonSize, this->buttonSize), text, gui::styles::buttons::btn_tools, gui::type::BUTTON);
 //     this->buttons[key] = button;
 
-//     // Обновляем размер фона
+//     // Оновлюємо розмір тла
 //     this->repositionButtons();
 // }
 
@@ -134,7 +134,7 @@
 //     }
 // }
 
-// // Обновление
+// // Оновлення
 // void gui::ToolBar::update(const sf::Vector2i &mousePosWindow)
 // {
 //     if (!this->visible)
@@ -144,18 +144,18 @@
 //         pair.second->update(mousePosWindow);
 // }
 
-// // Обработка нажатия
+// // Обробка натискання
 // void gui::ToolBar::handleClick(const sf::Vector2i &mousePosWindow)
 // {
 //     if (!this->visible)
 //         return;
 
-//     // Проверяем, нажата ли какая-либо кнопка
+//     // Перевіряємо, чи натиснули якусь кнопку
 //     for (auto &pair : this->buttons)
 //     {
 //         if (pair.second->isPressed())
 //         {
-//             // Здесь можно добавить вызов callback-функции, если необходимо
+//             // За потреби тут можна викликати функцію зворотного виклику
 //         }
 //     }
 // }

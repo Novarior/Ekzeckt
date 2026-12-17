@@ -1,12 +1,12 @@
 #include "helperText.hpp"
-// Определение статических переменных
+// Визначення статичних змінних
 helperText::Language helperText::ApplicationLangue::currentLanguage = helperText::Language::ENG;
 nlohmann::json helperText::Localization::loadedJson;
 std::filesystem::path helperText::Localization::currentFilePath;
 
 bool helperText::Localization::loadLocalizationFile(const std::filesystem::path& _filename) {
 	if (currentFilePath == _filename)
-		return true; // Файл уже загружен
+		return true; // Файл уже завантажено
 
 	std::ifstream ifs(_filename);
 	if (!ifs.is_open()) {

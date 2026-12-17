@@ -2,7 +2,7 @@
 #define STATE
 
 #include "../core/header.h"
-#include "../core/math/mymath.hpp"
+#include "../core/math/mathLib.hpp"
 #include "../core/cmakever.h"
 #include "../core/tools/appfn_memory.hpp"
 #include "../core/tools/appfn_fpsClock.hpp"

@@ -7,36 +7,36 @@
 //       animationDuration(0.3f)
 // {
 
-//     // Настройка фона панели
+//     // Налаштування тла панелі
 //     this->background.setPosition(position);
 //     this->background.setSize(size);
 //     this->background.setFillColor(sf::Color(50, 50, 50, this->fadeAlpha));
 //     this->background.setOutlineThickness(1.f);
 //     this->background.setOutlineColor(sf::Color(100, 100, 100, this->fadeAlpha));
 
-//     // Настройка заголовка панели
+//     // Налаштування заголовка панелі
 //     this->titleBar.setPosition(position);
 //     this->titleBar.setSize({size.x, 30.f});
 //     this->titleBar.setFillColor(sf::Color(70, 70, 70, this->fadeAlpha));
 
-//     // Настройка текста заголовка
+//     // Налаштування тексту заголовка
 //     this->title.setFillColor(sf::Color(255, 255, 255, this->fadeAlpha));
 //     this->title.setPosition({position.x + 10.f, position.y + 5.f});
 
-//     // Запоминаем начальное положение
+//     // Запам’ятовуємо початкове положення
 //     this->initialPosition = position;
 // }
 
 // gui::Panel::~Panel()
 // {
-//     // Удаляем все кнопки
+//     // Видаляємо всі кнопки
 //     for (auto &btn : this->buttons)
 //         delete btn.second;
 
 //     this->buttons.clear();
 // }
 
-// // Аксессоры
+// // Методи доступу
 // const bool gui::Panel::isVisible() const { return this->visible; }
 
 // const bool gui::Panel::isDraggable() const { return this->draggable; }
@@ -58,7 +58,7 @@
 //     return this->title.getString();
 // }
 
-// // Управление кнопками
+// // Керування кнопками
 // void gui::Panel::addButton(const std::string &key, gui::Button *button)
 // {
 //     this->buttons[key] = button;
@@ -81,17 +81,17 @@
 //     }
 // }
 
-// // Модификаторы
+// // Методи зміни
 // void gui::Panel::setPosition(const sf::Vector2f position)
 // {
-//     // Перемещаем все элементы панели на новую позицию
+//     // Переміщуємо всі елементи панелі на нову позицію
 //     sf::Vector2f offset = position - this->background.getPosition();
 
 //     this->background.setPosition(position);
 //     this->titleBar.setPosition(position);
 //     this->title.setPosition({position.x + 10.f, position.y + 5.f});
 
-//     // Перемещаем все кнопки
+//     // Переміщуємо всі кнопки
 //     for (auto &btn : this->buttons)
 //     {
 //         sf::Vector2f btnPos = btn.second->getPosition();
@@ -127,7 +127,7 @@
 
 // void gui::Panel::setVisible(const bool visible) { this->visible = visible; }
 
-// // Анимации
+// // Анімації
 // void gui::Panel::fadeIn(const float duration)
 // {
 //     if (!this->visible)
@@ -153,13 +153,13 @@
 //     }
 // }
 
-// // Обновление
+// // Оновлення
 // void gui::Panel::update(const sf::Vector2i &mousePosWindow, const float &dt)
 // {
 //     if (!this->visible && !this->animating)
 //         return;
 
-//     // Обновление анимации
+//     // Оновлення анімації
 //     if (this->animating)
 //     {
 //         float elapsed = this->animationClock.getElapsedTime().asSeconds();
@@ -179,7 +179,7 @@
 //         else
 //             this->fadeAlpha = this->closing ? 255.f * (1.f - progress) : 255.f * progress;
 
-//         // Обновляем альфа-канал для всех элементов
+//         // Оновлюємо альфа-канал усіх елементів
 //         sf::Color bgColor = this->background.getFillColor();
 //         sf::Color titleBarColor = this->titleBar.getFillColor();
 //         sf::Color textColor = this->title.getFillColor();
@@ -196,15 +196,15 @@
 //         this->background.setOutlineColor(outlineColor);
 //     }
 
-//     // Обновление кнопок
+//     // Оновлення кнопок
 //     for (auto &btn : this->buttons)
 //         btn.second->update(mousePosWindow);
 
-//     // Обработка перетаскивания
+//     // Обробка перетягування
 //     if (this->draggable)
 //     {
 //         sf::Vector2f mousePos = static_cast<sf::Vector2f>(mousePosWindow);
-//         // Если не перетаскиваем и нажата кнопка мыши в заголовке
+//         // Якщо панель ще не перетягуємо, а кнопку миші натиснуто в заголовку
 //         if (!this->dragging && sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && this->titleBar.getGlobalBounds().contains(mousePos))
 //         {
 
@@ -213,14 +213,14 @@
 //             this->initialPosition = this->background.getPosition();
 //         }
 
-//         // Если перетаскиваем и кнопка мыши нажата
+//         // Якщо перетягуємо панель і кнопку миші утримують
 //         if (this->dragging)
 //             if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
 //             {
-//                 // Вычисляем смещение мыши относительно начальной точки
+//                 // Обчислюємо зміщення миші відносно початкової точки
 //                 sf::Vector2f offset = mousePos - this->dragStart;
 
-//                 // Устанавливаем новую позицию панели
+//                 // Встановлюємо нове положення панелі
 //                 this->setPosition(this->initialPosition + offset);
 //             }
 //             else

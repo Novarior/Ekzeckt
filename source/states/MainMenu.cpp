@@ -45,7 +45,7 @@ void MainMenu::initButtons() {
 
 	sf::Vector2f sizebutton{mmath::p2pX(15.f, (float)(ws.x)),mmath::p2pX(7.f, (float)(ws.y))};
 
-	// Массив с координатами для каждой кнопки
+	// Масив координат усіх кнопок
 	std::vector<sf::Vector2f> buttonOffsets = {
 		{offsetX * 15.5f, offsetY * 2}, // noice
 		{offsetX * 15.5f, offsetY * 10}, // continue
@@ -54,7 +54,7 @@ void MainMenu::initButtons() {
 		{offsetX * 15.5f, offsetY * 18} // exit
 	};
 
-	// Данные о кнопках
+	// Дані про кнопки
 	std::vector<ButtonLINFO> buttonData = {
 		{"NOICE_BTN", helperText::Button::BUTTON_NOICE_EDITOR},
 		{"CONT_BTN", helperText::Button::BUTTON_CONTINUE},
@@ -62,14 +62,14 @@ void MainMenu::initButtons() {
 		{"SETTINGS_BTN", helperText::Button::BUTTON_OPTIONS},
 		{"EXIT_BTN", helperText::Button::BUTTON_EXIT}};
 
-	// Добавляем кнопку для отладки в режиме отладки
+	// У режимі налагодження додаємо кнопку для налагодження
 #ifdef _DEBUG
 	buttonData.push_back({"DRS_BTN", helperText::Button::BUTTON_DEBUG_ROOM_STATE});
 
-	// Добавляем позицию для кнопки отладки
+	// Додаємо позицію кнопки налагодження
 	buttonOffsets.push_back({offsetX, offsetY});
 #endif
-	//Цикл для создания кнопок с данными из массива
+	//Створюємо кнопки в циклі за даними з масиву
 	IGUILayout.resize(1);
 	for (size_t i = 0; i < buttonData.size(); ++i) {
 		const auto& button = buttonData[i];
@@ -308,7 +308,7 @@ void MainMenu::updateSounds(const float& delta_time) {
 		 {"PRESS_BUTTON", gfx::SoundCategory::vol_UI}}) {
 		auto it = IsoundsMap.find(key);
 		if (it != IsoundsMap.end())
-			it->second.setVolume(IstateData->sd_VolumeCollector.lock()->getCategoryVolume(category));
+			it->second.setVolume(IstateData->sd_VolumeCollector.lock()->getPlaybackVolume(category));
 	}
 
 	// check for playing music "main menu"

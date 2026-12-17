@@ -1,12 +1,12 @@
 #ifndef HELPERTEXT
 #define HELPERTEXT
 
-// здесь все тектовые наименование (названия) для всех элементов
-// также служат для подсказок действий для какихто кнопок
+// Тут зібрані текстові назви для всіх елементів
+// Ці тексти також слугують підказками до дій деяких кнопок
 
-// также учитывается что текстовые наименования могут быть на разных языках
-// поэтому важно чтобы они были в отдельном файле
-// и было легко их заменить на другой язык
+// Текстові назви можуть бути різними мовами
+// Тому їх варто зберігати в окремому файлі,
+// щоб можна було легко перемкнути мову
 
 #include <string>
 #include "../core/header.h"
@@ -22,24 +22,24 @@ enum class Language {
 	UKR
 };
 
-// абстрактный класс которы хранит текущий выбраный язык
-// также есть переменная (строчкая и булиевая) которая хранит то что язык
-// кастомный
+// Абстрактний клас, що зберігає поточну мову
+// Назву мови зберігаємо в рядку, а ознаку того, що вона користувацька,
+// у логічній змінній
 class Localization {
 private:
 	static nlohmann::json loadedJson;
 	static std::filesystem::path currentFilePath;
 
-	// Метод для загрузки JSON-файла, если он не был загружен ранее
+	// Метод завантажує JSON-файл, якщо його ще не завантажено
 	static bool loadLocalizationFile(const std::filesystem::path& _filename);
 
 public:
-	// Загружает локализацию в зависимости от языка
+	// Завантажує локалізацію залежно від мови
 	static bool initializeLocalization(Language language);
 	static std::string getLocalizedString(const std::string& category, const std::string& key, const std::string& defaultValue);
 };
 
-// Структура с текстами для кнопок
+// Структура з текстами для кнопок
 struct Button {
 	static std::string BUTTON_PLAY;
 	static std::string BUTTON_OPTIONS;

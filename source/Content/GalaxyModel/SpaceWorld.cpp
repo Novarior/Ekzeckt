@@ -1,7 +1,7 @@
 #include <algorithm>
 
 #include "SpaceWorld.h"
-#include "../../core/math/mymath.hpp"
+#include "../../core/math/mathLib.hpp"
 
 void SpaceWorld::initSun() {}
 

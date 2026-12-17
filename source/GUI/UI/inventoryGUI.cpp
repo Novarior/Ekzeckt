@@ -38,7 +38,7 @@ void gui::InventoryGUI::initSlots(sf::Vector2<uint16_t> _size) {
 
 	InventorySlot tempSlot;
 
-	for (size_t it = 0; it < sizei; it++) {
+	for (int it = 0; it < sizei; it++) {
 		shape.setPosition({offset.x + (sizeshape * 1.25f * (it % _size.x)), offset.y + (sizeshape * 1.25f * std::floorf(it / _size.x))});
 		tempSlot.shapeBack = shape;
 		tempSlot.id = it;

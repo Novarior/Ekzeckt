@@ -147,6 +147,24 @@
     <ClCompile Include="source\Content\GalaxyModel\SpaceWorld.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="source\core\math\matrix\matrix3.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="source\core\math\matrix\matrix4.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="source\core\math\vectors\vector2.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="source\core\math\vectors\vector3.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="source\core\math\vectors\vector4.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="source\core\math\mathUtils.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="source\core\dataCollector\_keybind_enum.h">
@@ -383,6 +401,30 @@
     <ClInclude Include="source\Content\GalaxyModel\SpaceWorld.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="source\core\math\matrix\matrix3.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\core\math\matrix\matrix4.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\core\math\vectors\vector2.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\core\math\vectors\vector3.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\core\math\vectors\vector4.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\core\math\mathDefines.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\core\math\mathLib.hpp">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="source\core\math\mathUtils.hpp">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />
@@ -403,6 +445,22 @@
     <None Include="resouces\shaders\sSunSurface_02.frag" />
     <None Include="resouces\shaders\sLightShader.frag" />
     <None Include="resouces\shaders\sSunSurface_01.frag" />
+    <None Include="source\core\math\matrix\matrix3.inl">
+      <Filter>Файлы заголовков</Filter>
+    </None>
+    <None Include="source\core\math\matrix\matrix4.inl">
+      <Filter>Файлы заголовков</Filter>
+    </None>
+    <None Include="source\core\math\vectors\vector2.inl">
+      <Filter>Файлы заголовков</Filter>
+    </None>
+    <None Include="source\core\math\vectors\vector3.inl">
+      <Filter>Файлы заголовков</Filter>
+    </None>
+    <None Include="source\core\math\vectors\vector4.inl">
+      <Filter>Файлы заголовков</Filter>
+    </None>
+    <None Include="file.md" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="ico.png">

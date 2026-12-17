@@ -9,8 +9,6 @@ class Planet;
 class Sun;
 class MetheorBelt;
 
-void background;
-
 class SpaceWorld {
 private:
 	std::vector<sf::CircleShape> sun;

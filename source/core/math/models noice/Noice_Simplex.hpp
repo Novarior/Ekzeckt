@@ -1,7 +1,7 @@
 #ifndef CPP_MATH_SIMPLEX_NOICE_HPP
 #define CPP_MATH_SIMPLEX_NOICE_HPP
 
-#include "../mymath.hpp"
+#include "../mathLib.hpp"
 
 class SimplexNoise {
 public:

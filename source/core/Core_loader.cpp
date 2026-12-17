@@ -1,82 +1,192 @@
 #include "Core.h"
 
-// mega load stuff here
-// read the object with data and paste it to structs
-bool Core::cr_LoadData() {
-	auto a_gfx = cr_gfxSettings.get();
-	auto a_vol = cr_VolumeCollector.get();
+#include <array>
+#include <chrono>
+#include <cmath>
+#include <fstream>
+#include <limits>
+#include <utility>
 
-	try {
-#ifdef __MDEBUG__
-		appfn::Logger::logStatic("Loading config data...", "Core::cr_LoadData()");
-#endif // __MDEBUG__
-		if (!jsonBuffer.contains("cr_window")) {
-			appfn::Logger::logStatic("Missing cr_window section", "Core::cr_LoadData()");
-			return false;
-		}
-		// bind &window
-		const auto& window = jsonBuffer["cr_window"];
+namespace {
+namespace fs = std::filesystem;
+using gfx::SoundCategory;
 
-		// load data to gfx struct
-		a_gfx->title = window["title"].get<std::string>();
-		a_gfx->resolution.size.x = window["resolution"]["width"].get<unsigned>();
-		a_gfx->resolution.size.y = window["resolution"]["height"].get<unsigned>();
-		a_gfx->fullscreen = window.value("fullscreen", false);
-		a_gfx->frameRateLimit = window.value("frameRateLimit", 60);
-		a_gfx->verticalSync = window.value("verticalSync", false);
-		a_gfx->contextSettings.antiAliasingLevel = window.value("antialiasingLevel", 0);
+constexpr std::array volumes{
+	std::pair{"master", SoundCategory::vol_MASTER},
+	std::pair{"sfx", SoundCategory::vol_SFX},
+	std::pair{"music", SoundCategory::vol_MUSIC},
+	std::pair{"ambient", SoundCategory::vol_AMBIENT},
+	std::pair{"entity", SoundCategory::vol_ENTITY},
+	std::pair{"ui", SoundCategory::vol_UI},
+	std::pair{"dialogue", SoundCategory::vol_DIALOGUE},
+	std::pair{"foley", SoundCategory::vol_FOLEY},
+	std::pair{"weapon", SoundCategory::vol_WEAPON},
+	std::pair{"environment", SoundCategory::vol_ENVIRONMENT}
+};
 
-		// load sound volumes
-		if (!jsonBuffer.contains("cr_sound_volumes"))
-			return false; // check if section exists
-
-		const auto& sounds = jsonBuffer["cr_sound_volumes"];
-		a_vol->setCategoryVolume(gfx::SoundCategory::vol_MASTER, sounds["master"].get<float>());
-		a_vol->setCategoryVolume(gfx::SoundCategory::vol_SFX, sounds["sfx"].get<float>());
-		a_vol->setCategoryVolume(gfx::SoundCategory::vol_MUSIC, sounds["music"].get<float>());
-		a_vol->setCategoryVolume(gfx::SoundCategory::vol_AMBIENT, sounds["ambient"].get<float>());
-		a_vol->setCategoryVolume(gfx::SoundCategory::vol_ENTITY, sounds["entity"].get<float>());
-		a_vol->setCategoryVolume(gfx::SoundCategory::vol_UI, sounds["ui"].get<float>());
-		a_vol->setCategoryVolume(gfx::SoundCategory::vol_DIALOGUE, sounds["dialogue"].get<float>());
-		a_vol->setCategoryVolume(gfx::SoundCategory::vol_FOLEY, sounds["foley"].get<float>());
-		a_vol->setCategoryVolume(gfx::SoundCategory::vol_WEAPON, sounds["weapon"].get<float>());
-		a_vol->setCategoryVolume(gfx::SoundCategory::vol_ENVIRONMENT, sounds["environment"].get<float>());
-
-	} catch (json::type_error& e) { // catch json type errors
-		appfn::Logger::logStatic("JSON::TYPE_LERROR: " + std::string(e.what()), "Core::cr_LoadData()");
-		return false;
-	}
-	return true; // parse and past success
+void configError(const fs::path& path, const char* message) {
+	std::cerr << "Config " << path << ": " << message << '\n';
 }
 
-// mega save stuff here
-bool Core::cr_SaveData() {
-	auto a_gfx = cr_gfxSettings.get();
-	auto a_vol = cr_VolumeCollector.get();
+bool readUnsigned(const json& section, const char* key, unsigned& value) {
+	const auto field = section.find(key);
+	if (field == section.end())
+		return true;
+	if (!field->is_number_integer() ||
+		(!field->is_number_unsigned() && field->get<json::number_integer_t>() < 0) ||
+		field->get<json::number_unsigned_t>() > (std::numeric_limits<unsigned>::max)())
+		return false;
+	value = field->get<unsigned>();
+	return true;
+}
 
-	std::filesystem::path filePath = appfn::PathTool::getPathConfigDirectory().append("save").append(appfn::path::sfile::config_window);
-	std::ofstream ofs(filePath);
-	if (!ofs.is_open()) {
-		appfn::Logger::logStatic("CANNOT OPEN FILE", "l:96 -> GFX::loadFromFile()");
+bool readBool(const json& section, const char* key, bool& value) {
+	const auto field = section.find(key);
+	if (field == section.end())
+		return true;
+	if (!field->is_boolean())
+		return false;
+	value = field->get<bool>();
+	return true;
+}
+
+bool loadWindowSettings(const json& config, gfx::myGFXStruct& settings) {
+	const auto window = config.find("cr_window");
+	if (window == config.end())
+		return true;
+	if (!window->is_object())
+		return false;
+
+	auto next = settings;
+	const auto title = window->find("title");
+	if (title != window->end()) {
+		if (!title->is_string())
+			return false;
+		next.title = title->get<std::string>();
+	}
+	const auto resolution = window->find("resolution");
+	if (resolution != window->end()) {
+		auto size = next.resolution.size;
+		if (!resolution->is_object() ||
+			!readUnsigned(*resolution, "width", size.x) ||
+			!readUnsigned(*resolution, "height", size.y) ||
+			size.x == 0 || size.y == 0)
+			return false;
+		next.updateResolution(size);
+	}
+	if (!readBool(*window, "fullscreen", next.fullscreen) ||
+		!readBool(*window, "verticalSync", next.verticalSync) ||
+		!readUnsigned(*window, "frameRateLimit", next.frameRateLimit) ||
+		!readUnsigned(*window, "antialiasingLevel", next.contextSettings.antiAliasingLevel))
+		return false;
+	settings = std::move(next);
+	return true;
+}
+
+bool loadSoundVolumes(const json& config, gfx::VolumeCollector& collector) {
+	const auto sound = config.find("cr_sound_volumes");
+	if (sound == config.end())
+		return true;
+	if (!sound->is_object())
+		return false;
+	auto next = collector.getCategoryVolumes();
+	for (const auto& [key, category] : volumes) {
+		const auto field = sound->find(key);
+		if (field == sound->end())
+			continue;
+		if (!field->is_number())
+			return false;
+		const double volume = field->get<double>();
+		if (!std::isfinite(volume) || volume < 0 || volume > 100)
+			return false;
+		next[category] = static_cast<float>(volume);
+	}
+	collector.setCategoryVolumes(next);
+	return true;
+}
+
+void saveWindowSettings(json& config, const gfx::myGFXStruct& settings) {
+	auto& window = config["cr_window"];
+	window["title"] = settings.title;
+	window["resolution"]["width"] = settings.resolution.size.x;
+	window["resolution"]["height"] = settings.resolution.size.y;
+	window["fullscreen"] = settings.fullscreen;
+	window["verticalSync"] = settings.verticalSync;
+	window["frameRateLimit"] = settings.frameRateLimit;
+	window["antialiasingLevel"] = settings.contextSettings.antiAliasingLevel;
+}
+
+void saveSoundVolumes(json& config, const gfx::VolumeCollector& collector) {
+	auto& sound = config["cr_sound_volumes"];
+	for (const auto& [key, category] : volumes)
+		sound[key] = collector.getCategoryVolume(category);
+}
+
+bool writeConfig(const fs::path& path, const json& config) {
+	// Write beside the destination, then replace it only after the stream closes successfully.
+	const auto contents = config.dump(4);
+	const auto stamp = std::chrono::steady_clock::now().time_since_epoch().count();
+	auto scratch = path;
+	scratch += ".tmp-" + std::to_string(stamp);
+	std::error_code ec;
+	if (!fs::create_directory(scratch, ec)) {
+		configError(path, "cannot create temporary write directory");
 		return false;
 	}
+	const auto temp = scratch / "settings.json";
+	std::ofstream stream(temp, std::ios::binary);
+	if (stream)
+		stream << contents << '\n';
+	stream.close();
+	const bool written = static_cast<bool>(stream);
+	if (written)
+		fs::rename(temp, path, ec);
+	const bool committed = written && !ec;
+	if (!committed)
+		configError(path, "saving failed; the previous file was not replaced");
+	std::error_code cleanup;
+	fs::remove(temp, cleanup);
+	fs::remove(scratch, cleanup);
+	return committed;
+}
+}
 
-	try {
-		jsonBuffer["cr_window"]["title"] = a_gfx->title;
-
-		// after that write to file
-		std::ofstream ofs(filePath);
-		// check if file was opened
-		if (!ofs.is_open()) {
-			ofs << jsonBuffer.dump(4);
-			ofs.close();
-		} else {
-			return false;
-		}
-
-	} catch (json::type_error& e) { // catch json type errors
-		appfn::Logger::logStatic("GFX::JSON::TYPE_LERROR: " + std::string(e.what()), "l:113 -> GFX::loadFromFile()");
-		return false; // some arror in loading data from json
+bool Core::cr_LoadData(std::filesystem::path path) {
+	std::ifstream file(path, std::ios::binary);
+	if (!file) {
+		configError(path, "cannot open for reading");
+		return false;
 	}
-	return true; // load success
-};
+	const auto config = json::parse(file, nullptr, false);
+	if (!config.is_object() || file.bad()) {
+		configError(path, "expected a valid JSON object");
+		return false;
+	}
+	const bool windowOk = loadWindowSettings(config, *cr_gfxSettings);
+	const bool soundOk = loadSoundVolumes(config, *cr_VolumeCollector);
+	if (!windowOk)
+		configError(path, "invalid cr_window; kept previous values");
+	if (!soundOk)
+		configError(path, "invalid cr_sound_volumes; kept previous values");
+	if (!windowOk || !soundOk)
+		return false;
+	jsonBuffer = config;
+	return true;
+}
+
+bool Core::cr_SaveData(std::filesystem::path path) {
+	if (path.empty())
+		return false;
+	try {
+		auto config = jsonBuffer.is_object() ? jsonBuffer : json::object();
+		saveWindowSettings(config, *cr_gfxSettings);
+		saveSoundVolumes(config, *cr_VolumeCollector);
+		if (!writeConfig(path, config))
+			return false;
+		jsonBuffer = std::move(config);
+		return true;
+	} catch (const std::exception& e) {
+		configError(path, e.what());
+		return false;
+	}
+}

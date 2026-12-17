@@ -13,10 +13,7 @@ std::unordered_map<ShaderID, std::string> ShaderIDMapping::idToStringMap;
 
 // check if app directory exists
 void Core::coreInitDirectories() {
-	if (appfn::PathTool::checkAppDirectoryesExists())
-		appfn::Logger::logStatic("App directory already exists", "Core::coreInitDirectories()");
-	else
-		appfn::PathTool::createAppDirectories();
+	appfn::PathTool::createAppSaveDirectories();
 }
 
 // coreInitialisations root data, window, fonts and etc
@@ -30,15 +27,22 @@ void Core::coreInitVariabless() {
 	cr_elapsedTime = 0.f;
 
 
-	if (!cr_LoadData()) {
-		appfn::Logger::logStatic("Failed to load data!", "Core::coreInitVariables()");
-	}
+	// Use the same file for reading, first-run creation and shutdown.
+	if (cr_gfxSettings->videoModes.size() > 2)
+		cr_gfxSettings->resolution = cr_gfxSettings->videoModes[2];
+	cr_gfxSettings->updateResolution(cr_gfxSettings->resolution.size);
 
-	// before load data from json file
-	// cr_LoadData2(cr_databuffer, *cr_gfxSettings, *cr_KeyBinds *cr_VolumeCollector);
-	auto result = cr_LoadData();
-	if (!result)
-		appfn::Logger::logStatic("Failed to load keybinds!", "Core::coreInitVariables()");
+	const auto configDir = appfn::PathTool::getPathDocumentsDirectory();
+	if (!configDir.empty()) {
+		const auto path = configDir / std::filesystem::path(appfn::path::sfile::config_window).filename();
+		std::error_code ec;
+		const bool exists = std::filesystem::exists(path, ec);
+		if (ec) {
+			std::cerr << "Cannot check config " << path << ": " << ec.message() << '\n';
+		} else if (exists ? cr_LoadData(path) : cr_SaveData(path)) {
+			cr_ConfigPath = path;
+		}
+	}
 
 	// set zero in dt and restart clock
 	cr_deltaTime = 0.0f;
@@ -71,19 +75,13 @@ void Core::coreInitLocations() {
 }
 
 void Core::coreInitWindow() {
-	cr_Window = std::make_shared<sf::RenderWindow>(sf::RenderWindow(sf::VideoMode::getFullscreenModes()[2], cr_gfxSettings->title, sf::State::Windowed));
-#ifdef _DEBUG
-	std::stringstream s;
-	auto& vs = sf::VideoMode::getFullscreenModes();
-	for (auto& t : vs)
-		s << "\nvm:\t" << t.size.x << " x " << t.size.y;
-
-	appfn::Logger::logStatic(s.str(), "CORE");
-#endif
-	if (cr_gfxSettings->fullscreen && cr_Window->isOpen()) { // init as fullscrean mode with fullwidth reso
-		cr_Window->create(sf::VideoMode({cr_gfxSettings->_winResolutions.x, cr_gfxSettings->_winResolutions.y}),
-						 cr_gfxSettings->title, sf::State::Fullscreen, cr_gfxSettings->contextSettings);
+	auto mode = cr_gfxSettings->resolution;
+	auto state = cr_gfxSettings->fullscreen ? sf::State::Fullscreen : sf::State::Windowed;
+	if (cr_gfxSettings->fullscreen && !mode.isValid()) {
+		mode = sf::VideoMode::getDesktopMode();
 	}
+	cr_Window = std::make_shared<sf::RenderWindow>(
+		mode, cr_gfxSettings->title, state, cr_gfxSettings->contextSettings);
 	cr_gfxSettings->updateResolution(cr_Window->getSize());
 	cr_Window->setFramerateLimit(cr_gfxSettings->frameRateLimit);
 	cr_Window->setVerticalSyncEnabled(cr_gfxSettings->verticalSync);
@@ -176,7 +174,7 @@ void Core::coreInitState() {
 }
 
 void Core::coreInitLua() {
-	// Инициализация Srcipts Lua VM
+	// Ініціалізація віртуальної машини Lua для скриптів
 	// luaL_dofile(luaVM,appfn::path::scripts::lua_test);
 }
 
@@ -250,7 +248,8 @@ Core::Core() {
 }
 
 Core::~Core() {
-	cr_SaveData();
+	if (!cr_ConfigPath.empty())
+		cr_SaveData(cr_ConfigPath);
 
 	while (!cr_State.empty()) {
 		delete cr_State.top();

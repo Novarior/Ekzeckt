@@ -2,7 +2,7 @@
 #define CPP_MATH_PSEDO_GENERATION_NOICE_HPP
 
 #include "Noise_data.h"
-#include "../mymath.hpp"
+#include "../mathLib.hpp"
 
 class ProcessGenerationNoice {
 private:

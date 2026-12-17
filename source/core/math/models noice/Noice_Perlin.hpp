@@ -1,7 +1,7 @@
 #ifndef CPP_MATH_PERLIN_NOISE_HPP
 #define CPP_MATH_PERLIN_NOISE_HPP
 
-#include "../mymath.hpp"
+#include "../mathLib.hpp"
 #include "Noise_data.h"
 
 class PerlinNoise {

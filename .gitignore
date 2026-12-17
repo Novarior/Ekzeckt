@@ -4,9 +4,11 @@ bin/.DS_Store
 
 # Build and CMake directories with Compiled binary files
 vs_temp/
+[Tt]ests/
 [Oo]ut/
 [Bb]in/
 x64/
+file.md
 [Bb]uild/
 CMakeFiles/
 CMakeCache.txt
