@@ -31,3 +31,4 @@ example-commit-instruction.md
 *.cmake
 *.etl
 *.user
+*.md
