@@ -20,7 +20,6 @@
 #include <ios>
 #include <istream>
 #include <stddef.h>
-#include <strstream>
 
 #ifdef __APPLE__
 #include <sys/types.h>

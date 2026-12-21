@@ -1,12 +1,14 @@
 #ifndef CORE_APPFN_LOGGER_H
 #define CORE_APPFN_LOGGER_H
 
-#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <mutex>
 #include <sstream>
 #include <array>
+#include <chrono>
+#include <iomanip>
+#include <ctime>
 
 #include "appfn_consts.h"
 #include "appfn_pathtool.hpp"

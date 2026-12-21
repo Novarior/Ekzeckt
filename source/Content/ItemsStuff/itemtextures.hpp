@@ -1,5 +1,4 @@
 #ifndef ITEMTEXTURES
-#ifndef ITEMTEXTURES
 #define ITEMTEXTURES
 
 namespace ItemTextures {

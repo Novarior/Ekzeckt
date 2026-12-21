@@ -1,6 +1,15 @@
 #include "appfn_pathtool.hpp"
 #include "appfn_consts.h"
 
+#ifdef __APPLE__
+#include <CoreFoundation/CoreFoundation.h>
+#include <pwd.h>
+#include <unistd.h>
+#elif defined(_WIN32)
+#include <Windows.h>
+#include <shlobj.h>
+#endif
+#include <iostream>
 std::filesystem::path appfn::PathTool::pResources;
 std::filesystem::path appfn::PathTool::pDocuments;
 

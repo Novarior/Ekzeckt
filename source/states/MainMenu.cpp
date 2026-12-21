@@ -1,5 +1,9 @@
 #include "MainMenu.hpp"
 
+#include "EditorState.hpp"
+#include "Process.hpp"
+#include "settings.hpp"
+
 void MainMenu::initBackground() {
 	auto ws = Iwindow.lock()->getSize();
 	sf::Texture tx;

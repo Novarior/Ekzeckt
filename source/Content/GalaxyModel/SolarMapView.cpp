@@ -1,5 +1,7 @@
 #include "SolarMapView.hpp"
+
 #include "../../core/dataCollector/_man_Fonts.hpp"
+#include "../../core/math/mathUtils.hpp"
 
 void SolarMapView::clear() {
 	sun.clear();

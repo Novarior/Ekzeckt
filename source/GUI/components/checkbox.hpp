@@ -1,10 +1,7 @@
 #ifndef GUI_SIMPLE_CHECKBOX_HPP
 #define GUI_SIMPLE_CHECKBOX_HPP
 
-#include "../../core/header.h"
-
 #include "../GUI_Component.hpp"
-
 
 namespace gui {
 class CheckBox: public GuiComponent {

@@ -1,7 +1,7 @@
 #ifndef ATTRIBUTES_HPP
 #define ATTRIBUTES_HPP
 
-#include "../../core/header.h"
+#include <string>
 
 struct Atri {
 	float health = 10;

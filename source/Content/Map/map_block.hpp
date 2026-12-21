@@ -1,6 +1,6 @@
 #ifndef CPP_CONTENT_BLOCKS_HPP
 #define CPP_CONTENT_BLOCKS_HPP
-#include "../../core/header.h"
+#include <SFML/Graphics.hpp>
 
 enum BLOCKTYPE {
 	NAN_DEF = 0,

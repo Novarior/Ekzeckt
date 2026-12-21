@@ -14,7 +14,6 @@
 #include "../localisation/helperText.hpp"
 
 #include "../states/State.hpp"
-#include "../states/MainMenu.hpp"
 
 #include "tools/appfn_pathtool.hpp"
 #include "tools/appfn_logger.hpp"

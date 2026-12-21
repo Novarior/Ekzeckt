@@ -1,6 +1,8 @@
 #pragma once
 
-#include "../core/header.h"
+#include <memory>
+#include <string>
+#include <SFML/Graphics.hpp>
 
 struct ComponentData {
 	std::shared_ptr<sf::Font> font;

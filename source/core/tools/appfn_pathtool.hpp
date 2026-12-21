@@ -2,18 +2,6 @@
 #define CORE_APPFN_PATH_H
 
 #include <filesystem>
-#include <iostream>
-#include <sstream>
-
-#ifdef __APPLE__
-#include <CoreFoundation/CoreFoundation.h>
-#include <pwd.h>
-#include <unistd.h>
-#elif _WIN32
-#include <Windows.h>
-#include <shlobj.h>
-#endif
-
 
 namespace appfn {
 class PathTool {

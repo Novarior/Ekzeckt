@@ -1,7 +1,7 @@
 #ifndef CPP_HITBOX_HPP
 #define CPP_HITBOX_HPP
 
-#include "../../core/header.h"
+#include <SFML/Graphics.hpp>
 
 class HitboxComponent {
 private:

@@ -1,7 +1,8 @@
 #ifndef CPP_MovementComponent_HPP
 #define CPP_MovementComponent_HPP
 
-#include "../../core/header.h"
+#include <SFML/System/Vector2.hpp>
+#include <SFML/Graphics/Sprite.hpp>
 
 enum MovamentState {
 	NONe = -1,

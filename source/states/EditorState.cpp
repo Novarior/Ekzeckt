@@ -1,6 +1,6 @@
 #include "EditorState.hpp"
 
-#include "../core/math/mathLib.hpp"
+#include "../core/math/mathUtils.hpp"
 
 #include "../localisation/helperText.hpp"
 

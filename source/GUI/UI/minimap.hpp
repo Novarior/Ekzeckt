@@ -1,7 +1,9 @@
 #ifndef GUI_SIMPLE_COMPONENTS_MINIMAP_HPP
 #define GUI_SIMPLE_COMPONENTS_MINIMAP_HPP
-#include "../../core/header.h"
+
+#include <SFML/Graphics.hpp>
 #include "../../core/tools/appfn_logger.hpp"
+
 namespace gui {
 class MiniMap {
 private:

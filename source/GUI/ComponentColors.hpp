@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../core/header.h"
+#include <SFML/Graphics.hpp>
 
 struct ComponentColors {
 	// idle color

@@ -1,5 +1,7 @@
 #include "attributes.hpp"
 
+#include <cmath>
+
 Attributes::Attributes(Atri* attributes) {
 	if (attributes != nullptr)
 		this->m_attributes = *attributes;

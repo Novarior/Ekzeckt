@@ -2,6 +2,7 @@
 #define GUI_SIMPLE_STATIC_SELECTOR_HPP
 
 #include "button.hpp"
+#include <map>
 namespace gui {
 class StaticSelector {
 private:

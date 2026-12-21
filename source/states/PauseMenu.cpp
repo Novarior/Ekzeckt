@@ -1,5 +1,8 @@
 #include "PauseMenu.hpp"
 
+#include "../core/math/mathUtils.hpp"
+#include "../core/tools/appfn_logger.hpp"
+
 PauseMenu::PauseMenu(sf::Vector2f resolution, sf::Font& font, std::string& text):menuText(sf::Text(font)) {
 	menuText = sf::Text(font, text, mmath::calcCharSize(resolution.x, resolution.y));
 

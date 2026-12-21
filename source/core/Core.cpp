@@ -1,5 +1,7 @@
 #include "Core.h"
 
+#include "../states/MainMenu.hpp"
+
 // Static Clock & FPS
 unsigned int appfn::FPS::mFrame = 0;
 unsigned int appfn::FPS::mFps = 0;

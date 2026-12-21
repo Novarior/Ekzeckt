@@ -1,7 +1,7 @@
 #ifndef TILEMAP
 #define TILEMAP
 
-#include "../../core/header.h"
+#include <SFML/Graphics.hpp>
 
 #include "map_block.hpp"
 #include "../../entitys/entity.hpp"

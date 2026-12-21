@@ -3,7 +3,7 @@
 
 #include "../GUI_Component.hpp"
 
-#include "../../core/header.h"
+
 
 namespace gui {
 template <typename T>

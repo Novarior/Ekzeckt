@@ -4,13 +4,10 @@
 #include "ComponentData.hpp"
 #include "ComponentColors.hpp"
 
-#include "../core/header.h"
-
-#include "../core/_myFiles.h"
 #include "../core/tools/appfn_consts.h"
 #include "../core/tools/appfn_pathtool.hpp"
 #include "../core/tools/appfn_logger.hpp"
-#include "../core/math/mathLib.hpp"
+#include "../core/math/mathUtils.hpp"
 #include "../core/dataCollector/_man_Fonts.hpp"
 
 

@@ -191,9 +191,6 @@
     <ClInclude Include="source\core\tools\appfn_consts.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="source\core\_myFiles.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
     <ClInclude Include="source\core\cmakever.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>

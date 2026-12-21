@@ -1,5 +1,3 @@
-#include "../../core/header.h"
-
 #include "TileMap.hpp"
 
 void TileMap::initMapVariables() {
