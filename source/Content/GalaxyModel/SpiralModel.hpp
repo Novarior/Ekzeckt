@@ -7,8 +7,10 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/GpuPreference.hpp>
 
+#include "StarChunk.h"
 #include "StarData.hpp"
-
+#include <random>
+#include <memory>
 
 enum sortMode {
 	LessToGeat,
@@ -26,39 +28,37 @@ struct ModelData {
 	const float galaxyRadius = 250'000.f;
 };
 
-class SpiralModel:public sf::Drawable, public sf::Transformable {
+class SpiralModel {
 private:
 	sf::VertexArray mPointStarArm;
 	sf::CircleShape sBlackHole;
 	std::vector<StarData> vStarsData;
 
-	ModelData* mData;
+	std::shared_ptr<ModelData> mData;
 
-	sf::Color getStarColor(float randomValue) const;
 	sf::Vector2f calculateSpiralPoint(float angle, float radius) const;
 	
 	void generateArmStars();
-
 	void initShapes();
-
 	void cleanupCoreRadius();
-
 	void sortByMass(sortMode _m);
 
 	// Salpeter initial mass function, IMF
 	// return a how much sollar mass we get 
 	float SalpeterIMF(std::mt19937& gen, float minMass, float maxMass);
 
+	void clearModel();
 public:
-	SpiralModel(ModelData* data);
+	SpiralModel(std::shared_ptr<ModelData> data);
 	virtual ~SpiralModel();
 
+	void updateModelData(std::shared_ptr<ModelData> _data);
+	std::shared_ptr<ModelData> getModelData();
+
 	std::vector<StarData>& getStars();
+	const sf::VertexArray& getStarsArray();
 
-	void clearModel();
 	void regenerateSpiral();
-
-	virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };
 
 #endif // MODEL_SPIRAL_HPP

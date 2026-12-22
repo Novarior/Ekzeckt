@@ -21,7 +21,7 @@ private:
 	std::vector<sf::Texture> background_textures;
 	std::vector<sf::RectangleShape> backgrond_shapes;
 	std::unique_ptr<SpiralModel> sModel;
-	ModelData sData;
+	std::shared_ptr<ModelData> sData = std::make_shared<ModelData>();
 
 	// Initialization methods
 	void initButtons(); // Initialize buttons

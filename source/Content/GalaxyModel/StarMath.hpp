@@ -58,4 +58,20 @@ inline const sf::Color getStarColorByMass(float mass) {
 	else if (mass < 16.f) return sf::Color(171, 193, 255);
 	else return sf::Color(156, 182, 255);
 }
+
+inline const sf::Color getStarColor(float randomValue) {
+	randomValue = randomValue * 6.0f; // Перетворюємо в 0-10
+	int type = static_cast<int>(randomValue);
+
+	switch (type) {
+	case 0: return sf::Color(155, 176, 255);
+	case 1: return sf::Color(170, 191, 255);
+	case 2: return sf::Color(202, 215, 255);
+	case 3: return sf::Color(248, 247, 255);
+	case 4: return sf::Color(255, 244, 234);
+	case 5: return sf::Color(255, 210, 161);
+	case 6: return sf::Color(255, 204, 111);
+	default: return sf::Color::White;
+	}
+}
 }

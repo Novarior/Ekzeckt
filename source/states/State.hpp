@@ -70,6 +70,7 @@ protected:
 	bool Iquit;			// Flag to quit the state
 	bool Ipaused;		// Flag to pause the state
 	bool Idebud;		// Flag for debug mode into game
+	float IdebudTimer;	// clock for less updating debug text
 	float Ikeytime;		// Time since last key press
 	float IkeytimeMax;	// Maximum time between key presses
 	float IgridSize;	// Size of the grid
@@ -116,6 +117,7 @@ public:
 	const bool& getQuit() const { return Iquit; }	// Get quit flag
 	const bool getKeytime();						// Get key time
 
+	bool shouldRefreshDebutInfo(const float delta_time);
 	void updateDebugTextBase(const float& delta_time);
 	virtual void updateDebugTextState(const float& delta_time) = 0;
 	void updateDebugText();

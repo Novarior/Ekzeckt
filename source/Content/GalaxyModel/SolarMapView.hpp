@@ -18,7 +18,7 @@ class SolarMapView: public sf::Drawable, public sf::Transformable {
 	std::vector<sf::CircleShape> orbits;
 	DashedCircleShape dashedOrbit;
 
-	StarData* data;
+	std::weak_ptr<StarData> data;
 
 	bool isVisabel = false;
 	bool solarSystemExist = false;
@@ -29,7 +29,7 @@ public:
 	SolarMapView();
 	virtual ~SolarMapView() { clear(); }
 
-	void setupSolarData(StarData* _data);
+	void setupSolarData(std::weak_ptr<StarData> _data);
 	const bool initView(sf::Vector2u _winSize);
 	const bool isDataExist() const;
 	const bool isVisable() const;

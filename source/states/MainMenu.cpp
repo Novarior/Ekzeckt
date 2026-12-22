@@ -119,7 +119,7 @@ void MainMenu::resetGUI() {
 }
 
 void MainMenu::initBackgroundSpiral() {
-	sModel = std::make_unique<SpiralModel>(&sData);
+	sModel = std::make_unique<SpiralModel>(sData);
 }
 
 void MainMenu::initSounds() {
@@ -203,13 +203,14 @@ void MainMenu::update(const float& delta_time) {
 	updateButtons();
 	updateSounds(delta_time);
 
-	if (Idebud) {
+	if (Idebud && shouldRefreshDebutInfo(delta_time)) {
 		updateDebugTextBase(delta_time);
 		updateDebugTextState(delta_time);
 		updateDebugText();
 	}
 
-	sModel.get()->rotate(sf::degrees(-delta_time / 2.f));
+	//implimit with other way
+	//sModel.get()->rotate(sf::degrees(-delta_time / 2.f));
 }
 
 void MainMenu::updateInput(const float& delta_time) {
@@ -260,7 +261,7 @@ void MainMenu::updateGUI(const float& delta_time) {
 
 void MainMenu::prepareShader() {
 	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
-	float cr_rad = sData.CoreRadius;
+	float cr_rad = sData->CoreRadius;
 	sf::Glsl::Vec2 resolution = sf::Vector2f(IRenderTexture.getSize());
 	sf::Glsl::Vec2 shapeSize = sf::Vector2f(cr_rad * 2.f, cr_rad * 2.f);
 	sf::Glsl::Vec2 shapePos(-cr_rad, -cr_rad);
@@ -286,7 +287,7 @@ void MainMenu::updateShader() {
 	//sh_blhole.setUniform("iShaderColor", shapeColor);
 
 	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
-	float cr_rad = sData.CoreRadius;
+	float cr_rad = sData->CoreRadius;
 	sf::Glsl::Vec2 resolution = sf::Vector2f(IRenderTexture.getSize());
 	sf::Glsl::Vec2 shapeSize = sf::Vector2f(cr_rad * 2.f, cr_rad * 2.f);
 	sf::Glsl::Vec2 shapePos(-cr_rad, -cr_rad);
@@ -333,7 +334,7 @@ void MainMenu::render(sf::RenderWindow& target) {
 	//for (auto& it : backgrond_shapes)
 	//	IRenderTexture.draw(it);
 	IRenderTexture.setView(IView);
-	IRenderTexture.draw(*sModel, &sh_blhole);
+	//IRenderTexture.draw(*sModel, &sh_blhole);
 	IRenderTexture.setView(IRenderTexture.getDefaultView());
 
 

@@ -19,8 +19,8 @@ void Attributes::chekForLevel(int experience) {
 		this->m_attributes.experience -= this->m_attributes.experience_for_level;
 		this->m_attributes.experience_for_level = 100 + ((this->m_attributes.level - 1) * 65);
 		// calculate new max health using max health and level and some_points
-		this->m_attributes.max_health = 200 + std::floor(5 * (this->m_attributes.level - 1)) + (this->m_attributes.some_points * 18);
-		this->m_attributes.max_mana = 10 + std::floor(5 * (this->m_attributes.level * 0.25)) + (this->m_attributes.some_points / 16) * 10;
+		this->m_attributes.max_health = 200 + 5 * (this->m_attributes.level - 1) + (this->m_attributes.some_points * 18);
+		this->m_attributes.max_mana = 10 + (this->m_attributes.level * 10'000) / 2'000 + (this->m_attributes.some_points / 16) * 10;
 
 		// set health to max health
 		// calculate new regen using max health and level

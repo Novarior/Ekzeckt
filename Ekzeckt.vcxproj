@@ -71,6 +71,7 @@
     <ClCompile Include="source\Content\GalaxyModel\SpaceWorld.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="source\Content\GalaxyModel\StarChunk.h" />
     <ClInclude Include="source\Content\GalaxyModel\StarMath.hpp" />
     <ClInclude Include="source\Content\GalaxyModel\StarsPixelate.h" />
     <ClInclude Include="source\Content\GalaxyModel\SolarMapView.hpp" />

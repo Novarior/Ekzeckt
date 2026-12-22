@@ -11,16 +11,16 @@ void SolarMapView::clear() {
 
 SolarMapView::SolarMapView():
 	tLabelText(*FontManager::getFont(FontID::FONT_GAMEF_01), "A", 60U),
-	tName(*FontManager::getFont(FontID::FONT_DEBUG), "A", 20U),
-	data(nullptr) {}
+	tName(*FontManager::getFont(FontID::FONT_DEBUG), "A", 20U) {}
 
 
-void SolarMapView::setupSolarData(StarData* _data) {
+void SolarMapView::setupSolarData(std::weak_ptr<StarData> _data) {
 	data = _data;
 }
 
 const bool SolarMapView::initView(sf::Vector2u _winSize) {
 	clear();
+	auto t = data.lock();
 	auto wsize = sf::Vector2f(_winSize);
 	auto center = wsize / 2.f;
 	auto x1y1 = sf::Vector2f(mmath::p2pX(1.f, wsize.x), mmath::p2pX(1.f, wsize.y));
@@ -32,7 +32,7 @@ const bool SolarMapView::initView(sf::Vector2u _winSize) {
 		tName.setOutlineColor(sf::Color(0, 15, 20, 20));
 		tName.setFillColor(sf::Color(24, 43, 62));
 
-		if (!data) {
+		if (!t) {
 			tName.setString("unknown ID");
 			tLabelText.setString("System Not Initialised...");
 
@@ -44,17 +44,17 @@ const bool SolarMapView::initView(sf::Vector2u _winSize) {
 
 			solarSystemExist = false;
 		} else { // iff data exist
-			auto posSeed = data->position.x + data->position.y;
+			auto posSeed = t->position.x + t->position.y;
 			posSeed = std::round(posSeed * 100000.0f) / 100000.0f;
 			uint64_t seed = mmath::splitmix64(static_cast<uint64_t>(posSeed));
 
 			std::mt19937 generator(seed);
-			auto S0 = std::log(data->radius + 1.f) * 100.f;
+			auto S0 = std::log(t->radius + 1.f) * 100.f;
 			if (S0 > 50.f) S0 = 50.f;
 
 			auto sunpos = sf::Vector2f(center.x - S0, center.y - S0);
 			sf::CircleShape sunproto;
-			if (!data->isBinary) { //init one central sun
+			if (!t->isBinary) { //init one central sun
 				sunproto.setRadius(S0);
 				sunproto.setPosition(sunpos);
 				sunproto.setFillColor(sf::Color::White); // coz its weel be colored with a shader
@@ -105,18 +105,19 @@ const bool SolarMapView::initView(sf::Vector2u _winSize) {
 }
 
 const bool SolarMapView::isDataExist() const {
-	return data != nullptr;
+	return !data.expired();
 }
 
 const bool SolarMapView::isVisable() const { return isVisabel; }
 void SolarMapView::togleVIsable() { isVisabel = !isVisabel; }
 
 void SolarMapView::prepareShader(sf::Shader& shader) {
-	if (!data)
+	auto t = data.lock();
+	if (!t)
 		return;
 
 	auto resolution = shpBackground.getSize();
-	float  cr_rad = data->radius * 100.f;
+	float  cr_rad = t->radius * 100.f;
 	size_t arrsize = planets.size();
 	std::vector<sf::Glsl::Vec2>posArray;
 
@@ -139,7 +140,8 @@ void SolarMapView::prepareShader(sf::Shader& shader) {
 }
 
 void SolarMapView::draw(sf::RenderTarget& target, sf::RenderStates states) const {
-	if (data && solarSystemExist) {
+	auto t = data.lock();
+	if (t && solarSystemExist) {
 		target.draw(shpBackground);
 		target.draw(tName);
 

@@ -11,6 +11,7 @@
 #include "../Content/Map/TileMap.hpp"
 #include "../Content/GalaxyModel/SolarMapView.hpp"
 #include "../Content/GalaxyModel/SpiralModel.hpp"
+#include "../Content/GalaxyModel/SpaceWorld.h"
 
 #include "../GUI/GUI_Component.hpp"
 #include "../GUI/components/button.hpp"
@@ -23,7 +24,7 @@
 enum cViewGen {
 	vNoice = 0,
 	vLSystem,
-	vSpiral,
+	vSpaceWorld,
 	vAll,
 	vCount
 };
@@ -38,10 +39,8 @@ private:
 	// trees
 	LSystem* myLS; // L-system for generating trees
 
-	// spiral model
-	SpiralModel* spiralModel;
-	StarData* starDataBuffer = nullptr;
-	ModelData spiralData;
+	std::unique_ptr<SpaceWorld> spaseWorld_uptr;
+	std::shared_ptr<StarData> starDataBuffer;
 
 	sf::VertexArray toStar;
 	SolarMapView solarviewer;
@@ -78,7 +77,7 @@ private:
 	sf::IntRect findNonTransparentRect(const sf::Image& image); // Find non-transparent rectangle in an image
 	virtual size_t getMemoryUsage() const { return sizeof(*this); }
 
-	StarData* getModelInfo();
+	std::shared_ptr<StarData> getModelInfo();
 	void updateModelInfo(std::stringstream& ss);
 
 public:
@@ -95,7 +94,6 @@ public:
 	void updateSounds(const float& delta_time);		// Update sounds
 
 	void updateDebugVertex();
-
 
 	void prepareShader() override;
 	void updateShader() override;

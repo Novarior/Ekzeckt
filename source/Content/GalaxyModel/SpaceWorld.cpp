@@ -1,90 +1,111 @@
 #include <algorithm>
+#include <cmath>
 
 #include "SpaceWorld.h"
+#include <iostream>
 #include "../../core/math/mathLib.hpp"
 
-void SpaceWorld::initSun() {}
-
-void SpaceWorld::InitPlanets() {}
-
-void SpaceWorld::initMetheorBelt() {}
-
-void SpaceWorld::initBackground() {}
-
 void SpaceWorld::clear() {
-
+	for (auto& itX : mChunks)
+		itX.clear();
+	mChunks.clear();
 
 }
 
 SpaceWorld::SpaceWorld() {}
 
-SpaceWorld::~SpaceWorld() {}
+SpaceWorld::~SpaceWorld() {
+	clear();
+}
 
-bool SpaceWorld::initSolarSystem(StarData* _data) {
-	if (!_data)
-		return false;
-	// randd generator
-	float posSeed = _data->position.x + _data->position.y;
-	posSeed = std::round(posSeed * 100000.0f) / 100000.0f;
-	uint64_t seed = mmath::splitmix64(static_cast<uint64_t>(posSeed));
-	std::mt19937 generator(seed);
+void SpaceWorld::initModelData() {
+	mModelData = std::make_shared<ModelData>();
+}
 
-	// solar variabless
-	float S0 = (_data->radius + 1.f) * 100.f;
-	sf::Vector2f sunpos = sf::Vector2f(-S0, -S0);
+void SpaceWorld::initModel() {
+	spiralModel = std::make_unique<SpiralModel>(mModelData);
+}
 
-	// data for formation 
-	std::uniform_real_distribution<float> angleDist(0.f, 360.f);
-	std::uniform_real_distribution<float> radiusDist(S0 * 1.25f, S0 * 2.25f);
-	std::uniform_int_distribution<int> platedDist(0, 8);
-	auto planetCount = platedDist(generator);
-	float layeredRadius = S0;
+void SpaceWorld::initModelSystem() {
+	auto& starsArray = spiralModel->getStarsArray();
+	auto size = starsArray.getVertexCount();
+	auto sizelim = worldSizeOnChunks - 1;
+	auto halfsizeWorld = worldSizeOnChunks / 2;
 
+	for (size_t it = 0; it < size; it++) {
+		auto starPos = starsArray[it].position;
+		auto color = starsArray[it].color;
+		auto chunkID = sf::Vector2i(halfsizeWorld + starPos.x / chunkSize_int_t,
+									halfsizeWorld + starPos.y / chunkSize_int_t);
 
-	sf::CircleShape sunproto;
-	if (!_data->isBinary) { //init one central sun
-		sunproto.setRadius(S0);
-		sunproto.setPosition(sunpos);
-		sunproto.setFillColor(sf::Color::White); // coz its well be colored with a shader
-	} else { // for two or more
-		// todo: add later
+		chunkID.x = (chunkID.x < 0) ? 0 : (chunkID.x > sizelim ? sizelim : chunkID.x);
+		chunkID.y = (chunkID.y < 0) ? 0 : (chunkID.y > sizelim ? sizelim : chunkID.y);
+
+		mChunks[chunkID.x][chunkID.y].addPoint(starPos, color);
 	}
-	sun.push_back(sunproto);
+}
 
-	for (int i = 0; i <= planetCount; i++) {
-		sf::Color halfgray(255, 255, 255, 100);
-		layeredRadius *= 0.90f;
-		layeredRadius += radiusDist(generator);
-		sf::CircleShape circle(layeredRadius, 64);
-		circle.setPosition({-layeredRadius , -layeredRadius});
-		circle.setFillColor(sf::Color::Transparent);
-		circle.setOutlineThickness(1.f);
-		circle.setOutlineColor(halfgray);
-		orbits.push_back(circle);
-		float angle = angleDist(generator);
+const StarData* SpaceWorld::getClosestStarsToPoint(sf::Vector2f _pos) {
+	auto& stars = spiralModel->getStars();
+	float distance = 0.f;
 
-		sf::Vector2f radiusPlanet(10.f, 10.f);
+	auto closest = std::ranges::min_element(stars, {}, [&](const StarData& el1) {
+		auto fastsqrt = [](const sf::Vector2f& p1, const sf::Vector2f& p2) {
+			auto len = p2 - p1;
+			return len.length();
+		};
+		auto& aPos = el1.position;
+		return fastsqrt(aPos, _pos);
+	});
 
-		sf::CircleShape planet(radiusPlanet.x, 64);
-		planet.setPosition(sf::Vector2f(layeredRadius, sf::degrees(angle)) - radiusPlanet);
-		planet.setFillColor(halfgray);
-		planets.push_back(planet);
-	}
-	layeredRadius *= 0.90f;
-	layeredRadius += radiusDist(generator);
+	if (closest != stars.end())
+		return &(*closest);
 
-	dashedOrbit = DashedCircleShape(layeredRadius, 128);
-	return true;
+	return nullptr;
+}
+
+const ModelData& SpaceWorld::getModelData() {
+	return *mModelData;
+}
+
+void SpaceWorld::initChunks() {
+	mChunks.resize(worldSizeOnChunks);
+
+	for (int x = 0; x < worldSizeOnChunks; x++)
+		mChunks[x].reserve(worldSizeOnChunks);
+
+	for (int x = 0; x < worldSizeOnChunks; x++)
+		for (int y = 0; y < worldSizeOnChunks; y++)
+			mChunks[x].push_back(Chunk(sf::Vector2i(x, y)));
 }
 
 void SpaceWorld::update() {}
 
+void SpaceWorld::updateModel() {
+	clear();
+	initChunks();
+	initModelData();
+	initModel();
+	initModelSystem();
+}
+
+void SpaceWorld::updateRenderArea(sf::View _view) {
+	auto size = _view.getSize() / static_cast<float>(chunkSize_int_t);
+	auto center = _view.getCenter() / static_cast<float>(chunkSize_int_t);
+	const float half = worldSizeOnChunks / 2.f;
+
+	// View bounds in chunk coordinates.
+	auto pos = center - size / 2.f + sf::Vector2f(half, half);
+	auto end = pos + size;
+
+	rArea.fromX = std::clamp(static_cast<int>(std::floor(pos.x)) - rArea.offsetX, 0, worldSizeOnChunks);
+	rArea.fromY = std::clamp(static_cast<int>(std::floor(pos.y)) - rArea.offsetY, 0, worldSizeOnChunks);
+	rArea.toX = std::clamp(static_cast<int>(std::ceil(end.x)) + rArea.offsetX, 0, worldSizeOnChunks);
+	rArea.toY = std::clamp(static_cast<int>(std::ceil(end.y)) + rArea.offsetY, 0, worldSizeOnChunks);
+}
+
 void SpaceWorld::render(sf::RenderTarget& target) {
-	for (auto& it : orbits)
-		target.draw(it);
-	target.draw(dashedOrbit);
-	for (auto& it : planets)
-		target.draw(it);
-	for (auto& it : sun)
-		target.draw(it);
+	for (int x = rArea.fromX; x < rArea.toX; x++)
+		for (int y = rArea.fromY; y < rArea.toY; y++)
+			target.draw(mChunks[x][y]);
 }

@@ -1,14 +1,11 @@
 #include "PauseMenu.hpp"
 
 #include "../core/math/mathUtils.hpp"
-#include "../core/tools/appfn_logger.hpp"
+
 
 PauseMenu::PauseMenu(sf::Vector2f resolution, sf::Font& font, std::string& text):menuText(sf::Text(font)) {
 	menuText = sf::Text(font, text, mmath::calcCharSize(resolution.x, resolution.y));
 
-	// logger
-	appfn::Logger::logStatic("PauseMenu constructor", "PauseMenu");
-	// Init background
 
 	background.setSize(resolution);
 	background.setFillColor(sf::Color(0, 0, 0, 100));
@@ -27,7 +24,6 @@ PauseMenu::PauseMenu(sf::Vector2f resolution, sf::Font& font, std::string& text)
 }
 
 PauseMenu::~PauseMenu() {
-	appfn::Logger::logStatic("PauseMenu destructor", "PauseMenu");
 	buttons.clear();
 }
 
@@ -45,10 +41,6 @@ void PauseMenu::addButton(float btnPosY, sf::Vector2f btnSize, unsigned char_siz
 
 
 	buttons[key] = std::make_shared<gui::Button>(Pos, Size, text);
-
-#ifdef __MDEBUG__
-	appfn::Logger::logStatic("PauseMenu::addButton: " + key, "PauseMenu");
-#endif
 }
 
 void PauseMenu::update(const sf::Vector2f& mousePosWindow) {

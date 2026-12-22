@@ -8,7 +8,7 @@
 State::State(StateData* state_data)
 	: IstateData(state_data),
 	Itext(*FontManager::getFont(FontID::FONT_DEBUG), "",
-		 IstateData->sd_characterSize_debug),
+		  IstateData->sd_characterSize_debug),
 	IRenderSprite(TextureManager::getTexture(TextureID::TEXTURE_NULL)), IStateName("Base") {
 	// write log message what im here doing something
 	appfn::Logger::logStatic("Start initilization state", "State::State()");
@@ -22,6 +22,7 @@ State::State(StateData* state_data)
 	Iquit = false;
 	Ipaused = false;
 	Ikeytime = 0.f;
+	IdebudTimer = 0.f;
 	IkeytimeMax = 0.3f;
 	IgridSize = state_data->sd_gridSize;
 	// get access to volume manager from global state data like a shared pointer
@@ -38,7 +39,7 @@ State::State(StateData* state_data)
 	initBuffer();
 	initRenderDefines();
 	resetView();
-	
+
 }
 
 State::~State() { appfn::Logger::logStatic("destroy state", "State::~State()"); }
@@ -47,6 +48,15 @@ State::~State() { appfn::Logger::logStatic("destroy state", "State::~State()"); 
 const bool State::getKeytime() {
 	if (Ikeytime >= IkeytimeMax) {
 		Ikeytime = 0.f;
+		return true;
+	}
+	return false;
+}
+
+bool State::shouldRefreshDebutInfo(const float delta_time) {
+	IdebudTimer += delta_time;
+	if (IdebudTimer >= 0.25f) {
+		IdebudTimer = 0.f;
 		return true;
 	}
 	return false;
@@ -145,8 +155,8 @@ void State::zoomView() {
 	float newWidth = viewsize.x / zoomFactor;
 	float newHeight = viewsize.y / zoomFactor;
 
-	newWidth = std::min(1'000'000.f, std::max(newWidth, 320.f));
-	newHeight = std::min(1'000'000.f, std::max(newHeight, 180.f));
+	newWidth = std::min(600'000.f, std::max(newWidth, 320.f));
+	newHeight = std::min(600'000.f, std::max(newHeight, 180.f));
 
 	float originalAspect = viewsize.x / viewsize.y;
 	float newAspect = newWidth / newHeight;

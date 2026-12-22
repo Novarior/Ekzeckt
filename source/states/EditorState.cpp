@@ -32,7 +32,7 @@ void EditorState::initTabMenuCheckbox() {
 	float btnSize = mmath::p2pX(2.F, tabSize.y);
 
 	////sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(54.f, tbSize.y)),
-	//IGUILayout[cViewGen::vSpiral]["REN_SPIRAL_DUST"] =new gui::CheckBox(
+	//IGUILayout[cViewGen::vSpaceWorld]["REN_SPIRAL_DUST"] =new gui::CheckBox(
 	//	sf::Vector2f(tabPos.x, tabPos.y + mmath::p2pX(60.f, tabSize.y)),
 	//	btnSize, *FontManager::getFont(FontID::FONT_DEBUG), "rDust", spiralDrawData->rDust, IstateData->sd_characterSize_game_small);
 
@@ -76,7 +76,7 @@ void EditorState::initButtons() { // init buttons
 		sf::Vector2f(tabPos.x + btnSize3.x, tabPos.y + tabSize.y - btnOffsetY),
 		btnSize3, "Gen Noice");
 
-	IGUILayout[cViewGen::vSpiral]["G_SPIRAL"] = new gui::Button(
+	IGUILayout[cViewGen::vSpaceWorld]["G_SPACEWORLD"] = new gui::Button(
 		sf::Vector2f(tabPos.x + btnSize3.x, tabPos.y + tabSize.y - btnOffsetY),
 		btnSize3, "Gen Spiral");
 
@@ -121,27 +121,27 @@ void EditorState::initSelectors() { // init static selector in tab menu
 	//staticSelector[cViewGen::vNoice]["AMPLIFIRE"]->setCurrentValue(m_noiceData->amplifire);
 	//staticSelector[cViewGen::vNoice]["PERSISTENCE"]->setCurrentValue(m_noiceData->persistence);
 
-	auto& sData = spiralData;
+	//auto& sData = spiralData;
 
-	staticSelectorUInt[cViewGen::vSpiral]["SPR_ARMS"] = new gui::SliderUInt(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(1.f, tbSize.y)),
-		btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArms, 1U, 30U, "Spiral Arms: ");
+	//staticSelectorUInt[cViewGen::vSpaceWorld]["SPR_ARMS"] = new gui::SliderUInt(
+	//	sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(1.f, tbSize.y)),
+	//	btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArms, 1U, 30U, "Spiral Arms: ");
 
-	staticSelector[cViewGen::vSpiral]["SPR_ARMS_CURVE"] = new gui::SliderFloat(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(7.f, tbSize.y)),
-		btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArmCurvature, 0.f, 90.f, "Spiral Arms Curve: ");
+	//staticSelector[cViewGen::vSpaceWorld]["SPR_ARMS_CURVE"] = new gui::SliderFloat(
+	//	sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(7.f, tbSize.y)),
+	//	btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArmCurvature, 0.f, 90.f, "Spiral Arms Curve: ");
 
-	staticSelector[cViewGen::vSpiral]["SPR_CORE_RAD"] = new gui::SliderFloat(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(13.f, tbSize.y)),
-		btnSize, font, IstateData->sd_characterSize_game_small, sData.CoreRadius, 0.f, 1000.0f, "Core Radius: ");
+	//staticSelector[cViewGen::vSpaceWorld]["SPR_CORE_RAD"] = new gui::SliderFloat(
+	//	sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(13.f, tbSize.y)),
+	//	btnSize, font, IstateData->sd_characterSize_game_small, sData.CoreRadius, 0.f, 1000.0f, "Core Radius: ");
 
-	staticSelectorUInt[cViewGen::vSpiral]["SPR_ARM_WIDHT"] = new gui::SliderUInt(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(19.f, tbSize.y)),
-		btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArmsWigth, 100U, 20000U, "Spiral Arm Width: ");
+	//staticSelectorUInt[cViewGen::vSpaceWorld]["SPR_ARM_WIDHT"] = new gui::SliderUInt(
+	//	sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(19.f, tbSize.y)),
+	//	btnSize, font, IstateData->sd_characterSize_game_small, sData.spiralArmsWigth, 100U, 20000U, "Spiral Arm Width: ");
 
-	staticSelectorUInt[cViewGen::vSpiral]["SPR_STR_COUNT"] = new gui::SliderUInt(
-		sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(25.f, tbSize.y)),
-		btnSize, font, IstateData->sd_characterSize_game_small, sData.starCount, 10000, 100000U, "Spiral Arm Width: ");
+	//staticSelectorUInt[cViewGen::vSpaceWorld]["SPR_STR_COUNT"] = new gui::SliderUInt(
+	//	sf::Vector2f(tbPos.x, tbPos.y + mmath::p2pX(25.f, tbSize.y)),
+	//	btnSize, font, IstateData->sd_characterSize_game_small, sData.starCount, 10000, 100000U, "Spiral Arm Width: ");
 }
 
 void EditorState::initNoice() {
@@ -173,12 +173,14 @@ void EditorState::initMathMoodels() {
 }
 
 void EditorState::initSpiralMathModel() {
-	spiralModel = new SpiralModel(&spiralData);
-
+	spaseWorld_uptr = std::make_unique<SpaceWorld>();
+	spaseWorld_uptr->updateModel();
 }
 
 void EditorState::initSolarViewer() {
 	solarviewer.initView(IstateData->sd_Window.lock()->getSize());
+
+
 }
 
 void EditorState::initLSystemMathModel() {	// init LSystem
@@ -203,8 +205,8 @@ EditorState::EditorState(StateData* statedata): State(statedata) {
 
 	appfn::Logger::logStatic("Start initilization EditorState", "EditorState::EditorState()");
 
-	strCurrentViewGen = {"vNoice", "vLSystem","vSpiral","vAll"};
-	current_View_Generator = cViewGen::vSpiral; // Current view generator
+	strCurrentViewGen = {"vNoice", "vLSystem","vSpaceWorld","vAll"};
+	current_View_Generator = cViewGen::vSpaceWorld; // Current view generator
 	IView.move(-IView.getCenter());
 
 
@@ -238,13 +240,14 @@ EditorState::~EditorState() {
 			delete it.second;
 
 	delete m_NoiceViewer;
-	delete spiralModel;
 	delete selector;
 	delete myLS;
 	delete m_noiceData;
 }
 
 void EditorState::updateDebugTextState(const float& delta_time) {
+
+
 	IstringStream
 		<< "\nNavigation:\n\t\t['/'] Togle LINFO menu"
 		<< "\n\t\t['Q'] Switch Noice generator"
@@ -270,14 +273,9 @@ void EditorState::updateDebugTextState(const float& delta_time) {
 		IstringStream << "\nTree Data:\n\tTreeSize:\t" << myLS->getSizeTree()
 			<< "\n\tTreeAxiom\t" << myLS->getAxiomSize();
 		break;
-	case cViewGen::vSpiral:
-		IstringStream << "\nUse[W A S D] to move\nGalaxy Parameters:\n\tSeed: " << spiralData.seed
-			<< "\n\tRadius: " << spiralData.galaxyRadius
-			<< "\n\tCount Stars: " << spiralData.starCount
-			<< "\n\tArms: " << spiralData.spiralArms
-			<< "\n\tArms Curvature: " << spiralData.spiralArmCurvature
-			<< "\n\tCore Radius: " << spiralData.CoreRadius
-			<< "\n\tPosition Count: " << spiralModel->getStars().size();
+	case cViewGen::vSpaceWorld:
+		IstringStream << "\nUse[W A S D] to move";
+
 		updateModelInfo(IstringStream);
 		break;
 	}
@@ -388,7 +386,7 @@ void EditorState::updateInput(const float& delta_time) {
 		showTabmenu = !showTabmenu;
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && getKeytime()) {
-		if (current_View_Generator < static_cast<int>(cViewGen::vSpiral))
+		if (current_View_Generator < static_cast<int>(cViewGen::vCount))
 			current_View_Generator++;
 		else
 			current_View_Generator = cViewGen::vNoice;
@@ -409,13 +407,14 @@ void EditorState::updateInput(const float& delta_time) {
 		break;
 	case cViewGen::vLSystem:
 		break;
-	case cViewGen::vSpiral:
+	case cViewGen::vSpaceWorld:
+
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) && getKeytime()) solarviewer.togleVIsable();
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) IView.move({-10.f, 0.f});
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) IView.move({10.f, 0.f});
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) IView.move({0.f, 10.f});
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) IView.move({0.f, -10.f});
-		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::G) && getKeytime()) spiralModel->regenerateSpiral();
+		//if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::G) && getKeytime()) spiralModel->regenerateSpiral();
 
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Middle) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift))
 			zoomView();
@@ -423,9 +422,10 @@ void EditorState::updateInput(const float& delta_time) {
 			resetView();
 		else if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Middle))
 			moveView();
-		
+
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) && getKeytime()) {
-			solarviewer.setupSolarData(getModelInfo());
+			starDataBuffer = getModelInfo();
+			solarviewer.setupSolarData(starDataBuffer);
 			solarviewer.initView(IstateData->sd_Window.lock()->getSize());
 		}
 		break;
@@ -497,14 +497,13 @@ void EditorState::updateButtons(const float& delta_time) {
 			myLS->generate();
 			saveTreeAsImage(*IstateData->sd_Window.lock());
 		}
-
 		break;
-	case cViewGen::vSpiral:
-		if (IGUILayout[cViewGen::vSpiral]["G_SPIRAL"]->isPressed() && getKeytime()) {
-			spiralModel->regenerateSpiral();
-		}
-		if (staticSelectorUInt[cViewGen::vSpiral]["SPR_STR_COUNT"]->isValueChanged()) {
-			spiralData.starCount = staticSelectorUInt[cViewGen::vSpiral]["SPR_STR_COUNT"]->getValue();
+	case cViewGen::vSpaceWorld:
+		if (IGUILayout[cViewGen::vSpaceWorld]["G_SPACEWORLD"]->isPressed() && getKeytime()) {
+			starDataBuffer.reset();
+			solarviewer.setupSolarData({});
+			solarviewer.initView(IstateData->sd_Window.lock()->getSize());
+			spaseWorld_uptr->updateModel();
 		}
 		break;
 	default: // default case
@@ -517,36 +516,23 @@ void EditorState::updateButtons(const float& delta_time) {
 void EditorState::updateSounds(const float& delta_time) {}
 
 void EditorState::updateDebugVertex() {
-	if (starDataBuffer) {
+	const auto& buff = starDataBuffer;
+	if (buff) {
 
 		toStar[0].position = ImousePosView;
-		toStar[1].position = starDataBuffer->position;
+		toStar[1].position = buff->position;
 	}
 }
 
-StarData* EditorState::getModelInfo() {
-	auto& stars = spiralModel->getStars();
-	auto& vmp = ImousePosView;
-
-	float distance = 0.f;
-	auto& closest = std::ranges::min_element(stars, {}, [&](const StarData& el1) {
-		auto fastsqrt = [](const sf::Vector2f& p1, const sf::Vector2f& p2) {
-			auto len = p2 - p1;
-			return len.length();
-		};
-		auto& aPos = el1.position;
-		return fastsqrt(aPos, vmp);
-	});
-
-	if (closest != stars.end())
-		starDataBuffer = &(*closest);
-
-	return starDataBuffer;
+std::shared_ptr<StarData> EditorState::getModelInfo() {
+	const auto* star = spaseWorld_uptr->getClosestStarsToPoint(ImousePosView);
+	return star ? std::make_shared<StarData>(*star) : nullptr;
 }
 
 void EditorState::updateModelInfo(std::stringstream& ss) {
-	if (starDataBuffer) {
-		ss << starDataBuffer->getStarInformation();
+	const auto& t = starDataBuffer;
+	if (t) {
+		ss << t->getStarInformation();
 		updateDebugVertex();
 		ss << "\n\t\tp1:" << toStar[1].position.x << " x " << toStar[1].position.y;
 	} else {
@@ -566,7 +552,7 @@ void EditorState::update(const float& delta_time) {
 		updateButtons(delta_time);
 
 
-	if (Idebud) {
+	if (Idebud && shouldRefreshDebutInfo(delta_time)) {
 		updateDebugTextBase(delta_time);
 		updateDebugTextState(delta_time);
 		updateDebugText();
@@ -577,7 +563,7 @@ void EditorState::prepareShader() {
 	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_BLACKHOLE);
 	auto& solarview = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
 
-	float cr_rad = spiralData.CoreRadius;
+	float cr_rad = spaseWorld_uptr->getModelData().CoreRadius;
 	sf::Glsl::Vec2 resolution = sf::Vector2f(IRenderTexture.getSize());
 	sf::Glsl::Vec2 shapeSize = sf::Vector2f(cr_rad * 2.f, cr_rad * 2.f);
 	sf::Glsl::Vec2 shapePos(-cr_rad, -cr_rad);
@@ -652,13 +638,15 @@ void EditorState::render(sf::RenderWindow& target) {
 		if (myLS != nullptr)
 			myLS->render(IRenderTexture);
 		break;
-	case cViewGen::vSpiral:
+	case cViewGen::vSpaceWorld:
+
 		if (solarviewer.isVisable()) {
 			IRenderTexture.setView(IRenderTexture.getDefaultView());
 			IRenderTexture.draw(solarviewer);
 		} else {
 			IRenderTexture.draw(toStar);
-			IRenderTexture.draw(*spiralModel, &shdr);
+			spaseWorld_uptr->updateRenderArea(IView);
+			spaseWorld_uptr->render(IRenderTexture);
 			IRenderTexture.setView(IRenderTexture.getDefaultView());
 		}
 		break;

@@ -337,7 +337,7 @@ void Process::update(const float& delta_time) {
 	}
 	updateTileMap(delta_time);
 
-	if (Idebud) {
+	if (Idebud && shouldRefreshDebutInfo(delta_time)) {
 		updateDebugTextBase(delta_time);
 		updateDebugTextState(delta_time);
 		updateDebugText();

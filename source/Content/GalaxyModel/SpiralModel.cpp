@@ -2,7 +2,6 @@
 #include <random>
 #include <algorithm>
 
-
 #include "SpiralModel.hpp"
 #include "StarMath.hpp"
 #include "StarsPixelate.h"
@@ -28,7 +27,12 @@ float SpiralModel::SalpeterIMF(std::mt19937& gen, float minMass, float maxMass) 
 	return mass;
 }
 
-SpiralModel::SpiralModel(ModelData* data):mData(data) {
+void SpiralModel::clearModel() {
+	mPointStarArm.clear();
+	vStarsData.clear();
+}
+
+SpiralModel::SpiralModel(std::shared_ptr<ModelData> data):mData(data) {
 	regenerateSpiral();
 }
 
@@ -36,48 +40,30 @@ SpiralModel::~SpiralModel() {
 	clearModel();
 }
 
+void SpiralModel::updateModelData(std::shared_ptr<ModelData> _data) {
+	mData = _data;
+}
+
+std::shared_ptr<ModelData> SpiralModel::getModelData() {
+	return mData;
+}
+
 std::vector<StarData>& SpiralModel::getStars() { return vStarsData; }
 
-void SpiralModel::clearModel() {
-	mPointStarArm.clear();
-	vStarsData.clear();
+const sf::VertexArray& SpiralModel::getStarsArray() {
+	return mPointStarArm;
 }
 
 void SpiralModel::regenerateSpiral() {
 	clearModel();
-
 	mPointStarArm = sf::VertexArray(sf::PrimitiveType::Points, mData->spiralArms * mData->spiralStarsOnArm);
-
 	generateArmStars();
 	initShapes();
-
 	cleanupCoreRadius();
 }
 
 
-sf::Color SpiralModel::getStarColor(float randomValue) const {
-	randomValue = randomValue * 6.0f; // Перетворюємо в 0-10
-	int type = static_cast<int>(randomValue);
 
-	switch (type) {
-	case 0:
-		return sf::Color(155, 176, 255);
-	case 1:
-		return sf::Color(170, 191, 255);
-	case 2:
-		return sf::Color(202, 215, 255);
-	case 3:
-		return sf::Color(248, 247, 255);
-	case 4:
-		return sf::Color(255, 244, 234);
-	case 5:
-		return sf::Color(255, 210, 161);
-	case 6:
-		return sf::Color(255, 204, 111);
-	default:
-		return sf::Color::White;
-	}
-}
 sf::Vector2f SpiralModel::calculateSpiralPoint(float angle, float radius) const {
 	// Логарифмічна спіраль: r(θ) = a * e^(b * θ)
 	// b залежить від кривизни рукава
@@ -115,6 +101,8 @@ void SpiralModel::generateArmStars() { // generate arms from start and "plus sta
 	float massstar = 0.f;
 	uint8_t lum = 0;
 
+	sf::IntRect rectOfGeneration{};
+
 	for (uint16_t arm = 0; arm < mData->spiralArms; ++arm) {
 
 		float armOffset = (arm * armAngelOffset) * 3.14159f / 180.f;
@@ -139,6 +127,10 @@ void SpiralModel::generateArmStars() { // generate arms from start and "plus sta
 			starPos.y += offsetDist * std::sin(armOffset + radius);
 
 			buffdata.position = starPos;
+			if (rectOfGeneration.position.x > starPos.x > 0.f)rectOfGeneration.position.x = starPos.x;
+			if (rectOfGeneration.position.y > starPos.y > 0.f)rectOfGeneration.position.y = starPos.y;
+			if (starPos.x < rectOfGeneration.size.x <= 0.f) rectOfGeneration.size.x = starPos.x;
+			if (starPos.y < rectOfGeneration.size.y <= 0.f) rectOfGeneration.size.y = starPos.y;
 
 			float distFromCenter = std::sqrt((starPos.x * starPos.x) + (starPos.y * starPos.y));
 			uint8_t alpha = static_cast<uint8_t>(alphaDist(generator) * (1.f - distFromCenter / mData->galaxyRadius * 0.5f));
@@ -178,7 +170,6 @@ void SpiralModel::initShapes() {
 	sBlackHole.setRadius(mData->CoreRadius);
 	sBlackHole.setPosition({-mData->CoreRadius,-mData->CoreRadius});
 	sBlackHole.setFillColor(sf::Color::White);
-
 }
 
 void SpiralModel::cleanupCoreRadius() {
@@ -187,23 +178,13 @@ void SpiralModel::cleanupCoreRadius() {
 
 		// Calculate distance from center (0, 0)
 		float distFromCenter = std::sqrt(vertex.position.x * vertex.position.x + vertex.position.y * vertex.position.y);
-
 		// If star is inside CoreRadius, move it outside
 		if (distFromCenter < mData->CoreRadius && distFromCenter > 0.0f) {
 			// Normalize the position vector (get direction from center)
 			auto normalizedX = vertex.position / distFromCenter;
 			// Move the star to CoreRadius boundary (or slightly beyond)
 			vertex.position = normalizedX * mData->CoreRadius + vertex.position * 2.5f;
-
 			vStarsData[i].position = vertex.position;
 		}
 	}
-}
-
-void SpiralModel::draw(sf::RenderTarget& target, sf::RenderStates states) const {
-	states.transform *= getTransform();
-	states.texture = NULL;
-
-	target.draw(mPointStarArm);
-	target.draw(sBlackHole, states);
 }

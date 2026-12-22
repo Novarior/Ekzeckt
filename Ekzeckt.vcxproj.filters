@@ -422,6 +422,9 @@
     <ClInclude Include="source\core\math\mathUtils.hpp">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="source\Content\GalaxyModel\StarChunk.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include=".gitignore" />

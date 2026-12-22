@@ -14,8 +14,9 @@ CMakeFiles/
 CMakeCache.txt
 Makefile
 cmake_install.cmake
+
 # self stuff
-CHANGELOG.md
+file.md
 current-progress.md
 example-commit-instruction.md
 

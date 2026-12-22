@@ -48,12 +48,12 @@ void SettingsState::initButtons() { // Navigaton buttons in settings
 
 	sf::Vector2f button_size = {mmath::p2pX(10.f, wsf.x), mmath::p2pX(5.f, wsf.y)};
 	// exit gui button
-	IGUILayout[0]["BACK_BTN"] =new gui::Button(
+	IGUILayout[0]["BACK_BTN"] = new gui::Button(
 		sf::Vector2f{wsf.x - 120.f, 0.f}, sf::Vector2f{120.f, 50.f},
 		helperText::Button::BUTTON_BACK);
 	// apply gui button
 	// set "apply" button position litle bit left from "back" button
-	IGUILayout[0]["APPLY_BTN"] =new gui::Button(
+	IGUILayout[0]["APPLY_BTN"] = new gui::Button(
 		sf::Vector2f(wsf.x - 240, 0.f), sf::Vector2f(120.f, 50.f),
 		helperText::Button::BUTTON_APPLY);
 
@@ -65,19 +65,19 @@ void SettingsState::initButtons() { // Navigaton buttons in settings
 	// five buttons for five pages in one row
 	// have to be in the same order as settingPage enum
 
-	IGUILayout[0]["PGB_AUDIO"] =new gui::Button(
+	IGUILayout[0]["PGB_AUDIO"] = new gui::Button(
 		sf::Vector2f(background_layer_pos.x, background_layer_pos.y - button_size.y),
 		button_size, helperText::SettingsTexts::TEXT_AUDIO);
 
-	IGUILayout[0]["PGB_GRAPHICS"] =new gui::Button(
+	IGUILayout[0]["PGB_GRAPHICS"] = new gui::Button(
 		sf::Vector2f(background_layer_pos.x + button_size.x, background_layer_pos.y - button_size.y),
 		button_size, helperText::SettingsTexts::TEXT_GRAPHICS);
 
-	IGUILayout[0]["PGB_CONTROLS"] =new gui::Button(
+	IGUILayout[0]["PGB_CONTROLS"] = new gui::Button(
 		sf::Vector2f(background_layer_pos.x + button_size.x * 2, background_layer_pos.y - button_size.y),
 		button_size, helperText::SettingsTexts::TEXT_CONTROLS);
 
-	IGUILayout[0]["PGB_GAMEPLAY"] =new gui::Button(
+	IGUILayout[0]["PGB_GAMEPLAY"] = new gui::Button(
 		sf::Vector2f(background_layer_pos.x + button_size.x * 3, background_layer_pos.y - button_size.y),
 		button_size, helperText::SettingsTexts::TEXT_GAMEPLAY);
 }
@@ -202,8 +202,8 @@ void SettingsState::initGraphicsPage() {
 	//==================================================
 	std::vector<std::string> fps_limits;
 	std::transform(_gfxResource["GFX_FPS"].begin(), _gfxResource["GFX_FPS"].end(),
-				 std::back_inserter(fps_limits),
-				 [](const auto& x) { return std::to_string(x); });
+				   std::back_inserter(fps_limits),
+				   [](const auto& x) { return std::to_string(x); });
 
 	std::string currentFPS = std::to_string(IstateData->sd_gfxSettings.lock()->frameRateLimit);
 	auto fpsit = std::find(fps_limits.begin(), fps_limits.end(), currentFPS);
@@ -442,8 +442,8 @@ void SettingsState::updateGui(const float& delta_time) {
 
 	// update page buttons
 	for (auto& lay : IGUILayout)
-		for(auto&it:lay)
-		it.second->update(ImousePosView);
+		for (auto& it : lay)
+			it.second->update(ImousePosView);
 
 	// update current page when page button is pressed
 	if (IGUILayout[0]["PGB_GRAPHICS"]->isPressed() && getKeytime())
@@ -477,23 +477,21 @@ void SettingsState::update(const float& delta_time) {
 	updateInput(delta_time);
 	updateGui(delta_time);
 
-	if (Idebud) {
+	if (Idebud && shouldRefreshDebutInfo(delta_time)) {
 		updateDebugTextBase(delta_time);
 		updateDebugTextState(delta_time);
 		updateDebugText();
 	}
 }
 
-void SettingsState::prepareShader() {
-}
+void SettingsState::prepareShader() {}
 
-void SettingsState::updateShader() {
-}
+void SettingsState::updateShader() {}
 
 void SettingsState::renderGui(sf::RenderTarget& target) {
 	for (auto& lay : IGUILayout)
 		for (auto& it : lay)
-		target.draw(*it.second);
+			target.draw(*it.second);
 
 	switch (page) {
 	case settingPage::GRAPHICS:

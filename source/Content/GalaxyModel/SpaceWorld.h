@@ -2,35 +2,41 @@
 #include <SFML/System.hpp>
 #include <SFML/Graphics.hpp>
 
-#include "StarData.hpp"
-#include "../../GUI/custom_shapes/DashedCircleShape.hpp"
-
-class Planet;
-class Sun;
-class MetheorBelt;
+#include "SpiralModel.hpp"
+#include "StarChunk.h"
 
 class SpaceWorld {
 private:
-	std::vector<sf::CircleShape> sun;
+	struct IntRectAreaWithOffset {
+		int fromX;
+		int fromY;
+		int toX;
+		int toY;
+		int offsetX;
+		int offsetY;
+	} rArea{0,0,0,0,1,1};
 
-	std::vector<sf::CircleShape> planets;
-	std::vector<sf::CircleShape> orbits;
-	DashedCircleShape dashedOrbit;
+	std::shared_ptr<ModelData> mModelData;
+	std::unique_ptr<SpiralModel> spiralModel;
+	std::vector<std::vector<Chunk>> mChunks;
 
-
-	void initSun();
-	void InitPlanets();
-	void initMetheorBelt();
-	void initBackground();
-
+	void initModelData();
+	void initModel();
+	void initChunks();
+	
 	void clear();
 public:
 	SpaceWorld();
 	virtual ~SpaceWorld();
 
-	bool initSolarSystem(StarData* _data);
+	void initModelSystem();
+
+	const StarData* getClosestStarsToPoint(sf::Vector2f _pos);
+	const ModelData& getModelData();
 
 	void update();
+	void updateModel();
+	void updateRenderArea(sf::View _view);
 	void render(sf::RenderTarget& target);
 };
 
