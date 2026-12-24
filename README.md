@@ -45,7 +45,9 @@ Feel free to fork the repository and submit pull requests with new ideas or fixe
 
 ## License
 
-This repository is distributed under the MIT License. See `LICENSE` for details.
+The original Ekzeckt source code is licensed under the [Apache License, Version 2.0](license). See [NOTICE](NOTICE) for attribution and the original project URL.
+
+Third-party libraries, fonts, and other assets retain their respective licenses.
 
 ## Contact
 
