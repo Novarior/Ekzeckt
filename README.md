@@ -66,3 +66,8 @@ under a Creative Commons Attribution Share Alike license
 (http://creativecommons.org/licenses/by-sa/3.0/).
 
 
+The "JetBrains Mono" fonts
+(https://www.1001fonts.com/jetbrains-mono-font.html)
+JetBrains Mono is licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0.html)
+
