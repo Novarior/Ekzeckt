@@ -31,6 +31,12 @@ enum cViewGen {
 // The EditorState class represents the state of the game editor
 class EditorState: public State {
 private:
+	// GUI elements (buttons, selectors, etc)
+	bool showTabmenu;    // Flag to show or hide the tab menu
+	int current_View_Generator; // Current view generator
+	sf::RectangleShape tabShape;   // Shape of the tab
+	// Map of static selectors
+
 	std::array<std::string, 4> strCurrentViewGen;
 	// Variables
 	NoiceViewer* m_NoiceViewer;  // Noise viewer
@@ -45,16 +51,10 @@ private:
 	sf::VertexArray toStar;
 	SolarMapView solarviewer;
 
-	// GUI elements (buttons, selectors, etc)
-	bool showTabmenu;    // Flag to show or hide the tab menu
-	sf::RectangleShape tabShape;   // Shape of the tab
-	// Map of static selectors
-
 	std::vector<std::map<std::string, gui::SliderFloat*>> staticSelector;
 	std::vector<std::map<std::string, gui::SliderUInt*>> staticSelectorUInt;
 	gui::Selector* selector; // Current selector
 
-	int current_View_Generator; // Current view generator
 
 	// Initialization functions
 	void initGUI();			// init all GUI layout

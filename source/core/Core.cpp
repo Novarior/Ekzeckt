@@ -53,7 +53,9 @@ void Core::coreInitVariabless() {
 	// coreInit fonts
 	FontManager::initialise();
 	FontManager::loadFont(FontID::FONT_GAMEF_01, appfn::PathTool::getPathResourcesDir().append(appfn::path::fonts::data_gameproces_font_path));
+	FontManager::loadFont(FontID::FONT_GAMEF_02, appfn::PathTool::getPathResourcesDir().append(appfn::path::fonts::data_gameproces_font_path_4));
 	FontManager::loadFont(FontID::FONT_DEBUG, appfn::PathTool::getPathResourcesDir().append(appfn::path::fonts::data_debugfont_path));
+	FontManager::loadFont(FontID::FONT_DEBUG_2, appfn::PathTool::getPathResourcesDir().append(appfn::path::fonts::data_debugfont_path_02));
 
 #if __MDEBUG__ == ENABLE
 	// print to console/Loggger all data for next debug
@@ -144,7 +146,7 @@ void Core::coreInitStateData() { // send window state stack and fonts to state d
 	// character sizes and grid size
 	cr_Statedata.sd_gridSize = cr_gridSize;
 	auto ws = cr_Window->getSize();
-	cr_Statedata.sd_characterSize_debug = mmath::calcCharSize(ws.x, ws.y, 200U);
+	cr_Statedata.sd_characterSize_debug = 12U;
 	cr_Statedata.sd_characterSize_game_big = mmath::calcCharSize(ws.x, ws.y, 89U);
 	cr_Statedata.sd_characterSize_game_medium = mmath::calcCharSize(ws.x, ws.y, 120U);
 	cr_Statedata.sd_characterSize_game_small = mmath::calcCharSize(ws.x, ws.y, 156U);
@@ -301,6 +303,9 @@ void Core::update() {
 			if (cr_State.top()->getQuit()) {
 				delete cr_State.top();
 				cr_State.pop();
+				if(!cr_State.empty())
+					cr_State.top()->syncRenderDefines();
+
 			}
 		}
 	}
@@ -320,6 +325,8 @@ void Core::updateEventsWindow() {
 			sf::Vector2u newSize = resized->size;
 
 			cr_gfxSettings->updateResolution(newSize);
+			//cr_Window->setView(sf::View(sf::FloatRect({0.f, 0.f}, sf::Vector2f(cr_Window->getSize()))));
+			if (!cr_State.empty()) cr_State.top()->syncRenderDefines();
 			if (!cr_State.empty()) cr_State.top()->resetGUI();
 		}
 	}

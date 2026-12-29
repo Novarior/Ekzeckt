@@ -100,17 +100,6 @@ void MainMenu::resetGUI() {
 
 	backgrond_shapes.clear();
 	sModel.reset();
-	//// reset window
-	//auto& gfx = *IstateData->sd_gfxSettings.lock();
-	//if (gfx.fullscreen)
-	//	Iwindow.lock()->create(gfx.resolution, gfx.title, sf::State::Fullscreen, gfx.contextSettings);
-	//else
-	//	Iwindow.lock()->create(gfx.resolution, gfx.title, sf::State::Windowed, gfx.contextSettings);
-
-	//Iwindow.lock()->setFramerateLimit(gfx.frameRateLimit);
-
-//	initRenderDefines();
-	resetView();
 
 	reCaclulateCharacterSize();
 
@@ -203,9 +192,11 @@ void MainMenu::update(const float& delta_time) {
 	updateButtons();
 	updateSounds(delta_time);
 
-	if (Idebud && shouldRefreshDebutInfo(delta_time)) {
+	if (Idebud && shouldRefreshDebutInfo(delta_time) && IdebugDetaiLevel != debugDetailLogLevel::NONE) {
 		updateDebugTextBase(delta_time);
-		updateDebugTextState(delta_time);
+
+		if (IdebugDetaiLevel >= debugDetailLogLevel::DEFAULT)
+			updateDebugTextState(delta_time);
 		updateDebugText();
 	}
 
@@ -214,6 +205,14 @@ void MainMenu::update(const float& delta_time) {
 }
 
 void MainMenu::updateInput(const float& delta_time) {
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Slash) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift) && getKeytime()) {
+		if (IdebugDetaiLevel < static_cast<int>(debugDetailLogLevel::Count))
+			IdebugDetaiLevel++;
+		else
+			IdebugDetaiLevel = 0;
+		std::cout << "debugDetailLevel: " << IdebugDetaiLevel << std::endl;
+	}
+
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Slash) && getKeytime())
 		Idebud = !Idebud;
 }
@@ -223,7 +222,7 @@ void MainMenu::updateButtons() {
 		sf::Vector2f pos = {float(ImousePosWindow.x), float(ImousePosWindow.y)};
 		auto& it = IGUILayout[0];
 		for (auto& q : it)
-			q.second->update(sf::Vector2f(ImousePosWindow));
+			q.second->update(0.0f, pos);
 	}
 
 	//	if (it.second->isPressed())
@@ -257,7 +256,6 @@ void MainMenu::updateGUI(const float& delta_time) {
 	// backgrond_shapes[0].rotate(sf::degrees(delta_time));
 	// backgrond_shapes[1].rotate(sf::degrees(-delta_time));
 }
-
 
 void MainMenu::prepareShader() {
 	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
@@ -344,7 +342,8 @@ void MainMenu::render(sf::RenderWindow& target) {
 				IRenderTexture.draw(*it.second);
 
 	//renderTexture.setView(target.getDefaultView());
-	if (Idebud) IRenderTexture.draw(Itext);
+	if (Idebud && IdebugDetaiLevel != debugDetailLogLevel::NONE) // debuging text render
+		IRenderTexture.draw(Itext);
 
 	IRenderTexture.display();
 	target.draw(IRenderSprite);

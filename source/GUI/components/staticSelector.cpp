@@ -2,39 +2,64 @@
 #include "../../core/math/mathUtils.hpp"
 
 namespace gui {
-	// private functions
-void StaticSelector::updateKeyTime(const float& delta_time) {
-	if (this->keytime < this->keytimeMax)
-		this->keytime += delta_time;
+// private functions
+
+void StaticSelector::updateTextPosition() {
+
+	auto newPos = mData.position;
+	auto newSize = mData.size;
+	const auto bounds = text.getLocalBounds();
+
+	sf::FloatRect lBtn = {sf::Vector2f(newPos.x, newPos.y), sf::Vector2f(mmath::p2pX(15.f, newSize.x), newSize.y)};
+	sf::FloatRect rBtn = {sf::Vector2f(boxShape.getPosition().x + boxShape.getSize().x, newPos.y), 
+		sf::Vector2f(mmath::p2pX(15.f, newSize.x), newSize.y)};
+
+	boxShape.setPosition({newPos.x + (mmath::p2pX(10.f, newSize.x)), newSize.y});
+	boxShape.setSize(sf::Vector2f(newSize.x - (mmath::p2pX(20.f, newSize.x)), newSize.y));
+
+	text.setOrigin(bounds.position + bounds.size / 2.f);
+	text.setPosition(newPos + newSize / 2.f);
+
+	buttons["left"]->setRectangleBounds(lBtn);
+	buttons["right"]->setRectangleBounds(rBtn);
+
 }
 
-const bool StaticSelector::getKeytime() {
-	if (this->keytime >= this->keytimeMax) {
-		this->keytime = 0.f;
-		return true;
-	}
-	return false;
-}
+void StaticSelector::insideUpdate() {}
 
-StaticSelector::StaticSelector(sf::Vector2f pos, sf::Vector2f size, sf::Font& font, unsigned int character_size, float current_value, float max_value, float change_step, bool addritional_text, std::string add_text)
-	: valueMax(max_value), keytimeMax(0.1f), keytime(0.f), value(current_value), sizeStep(change_step), text(font, "", character_size) {
-	// init box
-	this->box.setPosition({pos.x + (mmath::p2pX(10.f, size.x)), pos.y});
-	this->box.setSize(sf::Vector2f(size.x - (mmath::p2pX(20.f, size.x)), size.y));
-	this->box.setFillColor(sf::Color(50, 50, 50, 100));
-	this->box.setOutlineThickness(-1.f);
-	this->box.setOutlineColor(sf::Color(40, 40, 40, 120));
+StaticSelector::StaticSelector(sf::Vector2f position, sf::Vector2f size, 
+							   unsigned int character_size, float current_value, 
+							   float max_value, float change_step, bool addritional_text, 
+							   std::string add_text)
+	: valueMax(max_value), value(current_value), sizeStep(change_step),
+	text(*FontManager::getFont(FontID::FONT_GAMEF_01), "", character_size) {
+
+	mData.position = position;
+	mData.size = size;
+	mData.font = FontManager::getFont(FontID::FONT_GAMEF_01);
+	mData.characterSize = character_size;
+	mData.isActive = true;
+	mData.isVisable = true;
+
+	// init boxShape
+	this->boxShape.setPosition({position.x + (mmath::p2pX(10.f, size.x)), position.y});
+	this->boxShape.setSize(sf::Vector2f(size.x - (mmath::p2pX(20.f, size.x)), size.y));
+	this->boxShape.setFillColor(sf::Color(50, 50, 50, 100));
+	this->boxShape.setOutlineThickness(-1.f);
+	this->boxShape.setOutlineColor(sf::Color(40, 40, 40, 120));
 	// init text
 	this->text.setFillColor(sf::Color(255, 255, 255, 200));
 	this->text.setPosition(
-		{this->box.getPosition().x + this->box.getSize().x / 2.f - this->text.getGlobalBounds().size.x / 2.f,
-		 this->box.getPosition().y + this->box.getSize().y / 2.f - this->text.getGlobalBounds().size.y / 2.f});
+		{this->boxShape.getPosition().x + this->boxShape.getSize().x / 2.f - this->text.getGlobalBounds().size.x / 2.f,
+		 this->boxShape.getPosition().y + this->boxShape.getSize().y / 2.f - this->text.getGlobalBounds().size.y / 2.f});
 	// init value's
 
 	// init buttons
-	this->buttons["left"] = new gui::Button(sf::Vector2f(pos.x, pos.y), sf::Vector2f(mmath::p2pX(10.f, size.x), size.y), "-");
+	this->buttons["left"] = new gui::Button(sf::Vector2f(position.x, position.y),
+											sf::Vector2f(mmath::p2pX(10.f, size.x), size.y), "-");
 
-	this->buttons["right"] = new gui::Button(sf::Vector2f(this->box.getPosition().x + this->box.getSize().x, pos.y), sf::Vector2f(mmath::p2pX(10.f, size.x), size.y), "+");
+	this->buttons["right"] = new gui::Button(sf::Vector2f(this->boxShape.getPosition().x + this->boxShape.getSize().x, position.y),
+											 sf::Vector2f(mmath::p2pX(10.f, size.x), size.y), "+");
 
 	this->addritionalText_flag = addritional_text;
 	if (this->addritionalText_flag)
@@ -58,7 +83,7 @@ void StaticSelector::closeChangeValue() { this->ValueIsChanged = false; }
 void StaticSelector::update(const float& delta_time, const sf::Vector2f& mousePos) {
 	this->updateKeyTime(delta_time);
 	for (auto& it : this->buttons)
-		it.second->update(mousePos);
+		it.second->update(delta_time, mousePos);
 
 	if (this->buttons["left"]->isPressed() && this->getKeytime()) {
 		if (this->value > -this->valueMax)
@@ -81,15 +106,16 @@ void StaticSelector::update(const float& delta_time, const sf::Vector2f& mousePo
 
 	this->text.setString(ss.str());
 	this->text.setPosition(
-		{this->box.getPosition().x + this->box.getSize().x / 2.f - this->text.getGlobalBounds().size.x / 2.f,
-		 this->box.getPosition().y + this->box.getSize().y / 2.f - this->text.getGlobalBounds().size.y / 2.f});
+		{this->boxShape.getPosition().x + this->boxShape.getSize().x / 2.f - this->text.getGlobalBounds().size.x / 2.f,
+		 this->boxShape.getPosition().y + this->boxShape.getSize().y / 2.f - this->text.getGlobalBounds().size.y / 2.f});
 }
+
 // render
-void StaticSelector::render(sf::RenderTarget& target) {
-	target.draw(this->box);
+void StaticSelector::draw(sf::RenderTarget& target, sf::RenderStates states) const {
+	target.draw(this->boxShape);
 	for (auto& it : this->buttons)
 		target.draw(*it.second);
 
 	target.draw(this->text);
 }
-}
+};

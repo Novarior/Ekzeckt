@@ -49,9 +49,9 @@ void gui::InventoryGUI::initSlots(sf::Vector2<uint16_t> _size) {
 gui::InventoryGUI::InventoryGUI(sf::Vector2f screenSize, sf::Font& font, std::shared_ptr<Inventory> inv, unsigned int characterSize) {
 	isOpen = true;
 	sf::Vector2<uint16_t> size(INV_SIZE_ROW, INV_SIZE_COL);
-	initBackground(screenSize,size);
+	initBackground(screenSize, size);
 	initHeader(size);
-	initSlots(size); 
+	initSlots(size);
 	linkInventory(inv);
 }
 
@@ -82,6 +82,8 @@ void gui::InventoryGUI::linkInventory(std::shared_ptr<Inventory> inv) {
 		auto& it = inv.get()->getSlotByID(i);
 
 		if (!it.isEmpty()) {
+			if (vSlots[i].spriteItem)
+				delete vSlots[i].spriteItem;
 			vSlots[i].spriteItem = new sf::Sprite(it.mItem->getTexture(), irect);
 			vSlots[i].spriteItem->setPosition(vSlots[i].shapeBack.getPosition());
 		}

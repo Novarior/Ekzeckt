@@ -6,9 +6,13 @@
 namespace gui {
 class Button: public GuiComponent {
 private:
-	sf::RectangleShape mShape;
+	sf::RectangleShape boxShape;
 	sf::Text mText;
 	unsigned int mID;
+
+protected:
+	void insideUpdate();
+
 public:
 	//Button() {}
 	Button(sf::Vector2f position, sf::Vector2f size, std::string text, unsigned int id = 0U);
@@ -21,8 +25,7 @@ public:
 	const std::string getText() const;
 
 
-	void setPosition(const sf::Vector2f pos) override;
-	void update(const sf::Vector2f& mousePos) override;
+	void update(const float& delta_time, const sf::Vector2f& mousePosWindow) override;
 	void updateColor() override;
 	void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };

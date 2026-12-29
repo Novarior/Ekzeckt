@@ -14,21 +14,25 @@ private:
 
 	sf::Color backfill = sf::Color(30, 40, 65);
 	sf::Color fill = sf::Color(90, 120, 185);
-
+protected:
+	void insideUpdate();
 public:
-	CheckBox(sf::Vector2f _pos, float _size, sf::Font& _font, std::string _text, bool _init = false, unsigned _charsize = 20U);
+	CheckBox(sf::Vector2f _pos, float _size, std::string _text, bool _init = false, unsigned _charsize = 20U);
 	~CheckBox();
 
 	// Accessors
-	bool isValueChanged();
-	const bool isActived() const override; // get bool state activity
+	
+	// retunr true when element is active "check marker"
+	const bool isCheckBoxActived() const; 
 
-	// Modifiers 
-	void changeActivity(const bool _value) override; // set state to "Enable : true" or "Disable : false"
+	// togle for "check marker" state to inverted Disable <--> Enable
+	void togleCheckBoxActive(); 
+
+	// set "check marker" to "Enable : true" or "Disable : false"
+	void changeCheckBoxActivity(const bool _value);
 
 	// Functions
-	void togleActive() override; // togle current state to inverted Disable <--> Enable
-	void update(const sf::Vector2f& mousePosWindow) override;
+	void update(const float& delta_time, const sf::Vector2f& mousePosWindow) override;
 
 	void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };

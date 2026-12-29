@@ -4,19 +4,22 @@
 #include "button.hpp"
 #include <map>
 namespace gui {
-class Selector {
+class Selector:public GuiComponent {
 private:
 	std::map<std::string, gui::Button*> buttons;
 	std::vector<std::string> list;
 	sf::Text text;
 	unsigned int activeElement;
-	sf::RectangleShape box;
+	sf::RectangleShape boxShape;
 
-	float keytime;
-	float keytimeMax;
+	void updateTextPosition();
+protected:
+	void insideUpdate();
 
 public:
-	Selector(sf::Vector2f pos, sf::Vector2f size, sf::Font& font, unsigned int character_size, std::string list[], unsigned nrOfElements, unsigned default_active_element = 0);
+	Selector(sf::Vector2f pos, sf::Vector2f size, std::shared_ptr<sf::Font>& font,
+			 unsigned int character_size, std::string list[],
+			 unsigned nrOfElements, unsigned default_active_element = 0);
 	virtual ~Selector();
 
 	// accessors
@@ -24,11 +27,10 @@ public:
 	std::string getActiveElement() const;
 	void setActiveElement(unsigned int id);
 
-	void update(const float& delta_time, const sf::Vector2f& mousePos);
-	void updateKeyTime(const float& delta_time);
-	const bool getKeytime();
-	// render
-	void render(sf::RenderTarget& target);
+	void updateColor();
+	void update(const float& delta_time, const sf::Vector2f& mousePosWindow);
+
+	void draw(sf::RenderTarget& target, sf::RenderStates states) const;
 };
 } // namespace gui
 #endif // GUI_SELECTOR_HPP

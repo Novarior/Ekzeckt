@@ -1,35 +1,50 @@
 #include "button.hpp"
 
+void gui::Button::insideUpdate() {
+	auto newPos = mData.position;
+	auto newSize = mData.size;
+	const auto bounds = mText.getLocalBounds();
+
+	boxShape.setPosition(newPos);
+	boxShape.setSize(newSize);
+	mText.setOrigin(bounds.position + bounds.size / 2.f);
+	mText.setPosition(newPos + newSize / 2.f);
+}
+
 gui::Button::Button(sf::Vector2f position, sf::Vector2f size, std::string text, unsigned int id)
-	:mText(*FontManager::getFont(FontID::FONT_GAMEF_01), text, 32U), mID(id) {
+	:mText(*FontManager::getFont(FontID::FONT_GAMEF_02), text, 32U), mID(id) {
 	mState = ComponentState::CS_IDLE;
 
 	mData.position = position;
 	mData.size = size;
-	//mData.font = FontManager::getFont(FontID::FONT_GAMEF_01);
+	mData.font = FontManager::getFont(FontID::FONT_GAMEF_01);
 	mData.characterSize = 32U;
 	mData.isActive = true;
+	mData.isVisable= true;
 
 
-	mShape.setPosition(sf::Vector2f(position.x, position.y));
-	mShape.setSize(sf::Vector2f(size.x, size.y));
-	mShape.setFillColor(mColors.shapeIdleColor);
-	mShape.setOutlineThickness(-1.f);
-	mShape.setOutlineColor(mColors.outlineIdleColor);
-	
+	boxShape.setPosition(sf::Vector2f(position.x, position.y));
+	boxShape.setSize(sf::Vector2f(size.x, size.y));
+	boxShape.setFillColor(mColors.shapeIdleColor);
+	boxShape.setOutlineThickness(-1.f);
+	boxShape.setOutlineColor(mColors.outlineIdleColor);
+
 	mText.setFillColor(mColors.textIdleColor);
-	mText.setPosition({mData.position.x + (mData.size.x / 2.f) - mText.getGlobalBounds().size.x / 2.f,
-					 mData.position.y + mData.size.y / 2 - mText.getGlobalBounds().size.y});
+	
+	const auto bounds = mText.getLocalBounds();
+	// Переносимо origin у центр видимого тексту
+	mText.setOrigin(bounds.position + bounds.size / 2.f);
+	mText.setPosition(position + size / 2.f); 
 }
 
-void gui::Button::update(const sf::Vector2f& mousePosWindow) {
+void gui::Button::update(const float& delta_time, const sf::Vector2f& mousePosWindow) {
 	if (!mData.isActive) {
 		mState = ComponentState::CS_DISABLED;
 		return;
 	}
 
 	mState = ComponentState::CS_IDLE;
-	if (mShape.getGlobalBounds().contains(mousePosWindow)) {
+	if (boxShape.getGlobalBounds().contains(mousePosWindow)) {
 		mState = ComponentState::CS_HOVER;
 
 		if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
@@ -39,41 +54,36 @@ void gui::Button::update(const sf::Vector2f& mousePosWindow) {
 	updateColor();
 }
 
-void gui::Button::setPosition(const sf::Vector2f pos) {
-	mShape.move(pos);
-	mText.move(pos);
-}
-
 void gui::Button::updateColor() {
 	switch (mState) {
 	case ComponentState::CS_IDLE:
-		mShape.setFillColor(mColors.shapeIdleColor);
-		mShape.setOutlineColor(mColors.outlineIdleColor);
+		boxShape.setFillColor(mColors.shapeIdleColor);
+		boxShape.setOutlineColor(mColors.outlineIdleColor);
 		mText.setFillColor(mColors.textIdleColor);
 		break;
 
 	case ComponentState::CS_HOVER:
-		mShape.setFillColor(mColors.shapeHoverColor);
-		mShape.setOutlineColor(mColors.outlineHoverColor);
+		boxShape.setFillColor(mColors.shapeHoverColor);
+		boxShape.setOutlineColor(mColors.outlineHoverColor);
 		mText.setFillColor(mColors.textHoverColor);
 		break;
 
 	case ComponentState::CS_ACTIVE:
-		mShape.setFillColor(mColors.shapeActiveColor);
-		mShape.setOutlineColor(mColors.outlineActiveColor);
+		boxShape.setFillColor(mColors.shapeActiveColor);
+		boxShape.setOutlineColor(mColors.outlineActiveColor);
 		mText.setFillColor(mColors.textActiveColor);
 		break;
 
 	case ComponentState::CS_DISABLED:
-		mShape.setFillColor(mColors.shapeDisableColor);
-		mShape.setOutlineColor(mColors.outlineDisableColor);
+		boxShape.setFillColor(mColors.shapeDisableColor);
+		boxShape.setOutlineColor(mColors.outlineDisableColor);
 		mText.setFillColor(mColors.textDisableColor);
 		break;
 	}
 }
 
 void gui::Button::draw(sf::RenderTarget& target, sf::RenderStates states) const {
-	target.draw(mShape, states);
+	target.draw(boxShape, states);
 	target.draw(mText, states);
 }
 

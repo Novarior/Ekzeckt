@@ -45,7 +45,7 @@ void PauseMenu::addButton(float btnPosY, sf::Vector2f btnSize, unsigned char_siz
 
 void PauseMenu::update(const sf::Vector2f& mousePosWindow) {
 	for (auto& i : buttons)
-		i.second->update(mousePosWindow);
+		i.second->update(0.0f, mousePosWindow);
 }
 
 void PauseMenu::render(sf::RenderTarget& target) {

@@ -21,9 +21,11 @@ const char config_gfxsettings[] = "gfxsettings.json";
 
 namespace fonts { // fonts
 const char data_debugfont_path[] = "fonts/Muli-Regular.ttf";
+const char data_debugfont_path_02[] = "fonts/JetBrainsMono/JetBrainsMono-Regular.ttf";
 const char data_gameproces_font_path[] = "fonts/Blackwood Castle.ttf";
 const char data_gameproces_font_path_2[] = "fonts/Alamak.ttf";
 const char data_gameproces_font_path_3[] = "fonts/712_serif.ttf";
+const char data_gameproces_font_path_4[] = "fonts/Tektur-v1.005/static/Tektur-Regular.ttf";
 };
 
 namespace localisation { // localisation

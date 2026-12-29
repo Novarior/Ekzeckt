@@ -4,7 +4,7 @@
 #include "button.hpp"
 #include <map>
 namespace gui {
-class StaticSelector {
+class StaticSelector:public GuiComponent {
 private:
 	std::map<std::string, gui::Button*> buttons;
 	float valueMax;
@@ -14,20 +14,17 @@ private:
 	std::string additionaText;
 	bool addritionalText_flag;
 	unsigned int activeElement;
-	sf::RectangleShape box;
-
-	float keytime;
-	float keytimeMax;
+	sf::RectangleShape boxShape;
 
 	bool ValueIsChanged;
 
-	void updateKeyTime(const float& delta_time);
-	const bool getKeytime();
-
+	void updateTextPosition();
+protected:
+	void insideUpdate();
 public:
-	StaticSelector(sf::Vector2f pos, sf::Vector2f size, sf::Font& font,
-				 unsigned int character_size, float current_value = 0.f, float max_value = 10.f,
-				 float change_step = 1.f, bool addritional_text = false, std::string add_text = "");
+	StaticSelector(sf::Vector2f position, sf::Vector2f size,
+				   unsigned int character_size, float current_value = 0.f, float max_value = 10.f,
+				   float change_step = 1.f, bool addritional_text = false, std::string add_text = "");
 	virtual ~StaticSelector();
 
 	const bool isValueChanged() const;
@@ -40,7 +37,7 @@ public:
 	void update(const float& delta_time, const sf::Vector2f& mousePos);
 
 	// render
-	void render(sf::RenderTarget& target);
+	void draw(sf::RenderTarget& target, sf::RenderStates states) const;
 };
 }; // namespace gui
 #endif // GUI_STATIC_SELECTOR_HPP

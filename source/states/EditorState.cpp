@@ -1,9 +1,7 @@
 #include "EditorState.hpp"
 
 #include "../core/math/mathUtils.hpp"
-
 #include "../localisation/helperText.hpp"
-
 
 void EditorState::initGUI() {
 	IGUILayout.resize(vCount);
@@ -87,7 +85,7 @@ void EditorState::initButtons() { // init buttons
 }
 
 void EditorState::initSelectors() { // init static selector in tab menu
-	auto& font = *FontManager::getFont(FontID::FONT_DEBUG);
+	auto font = FontManager::getFont(FontID::FONT_DEBUG);
 	//gui::SliderFloat sl(pos, size, font, charsize,baseVal, min, max, name);
 	sf::Vector2f tbPos = tabShape.getPosition();
 	sf::Vector2f tbSize = tabShape.getSize();
@@ -179,8 +177,6 @@ void EditorState::initSpiralMathModel() {
 
 void EditorState::initSolarViewer() {
 	solarviewer.initView(IstateData->sd_Window.lock()->getSize());
-
-
 }
 
 void EditorState::initLSystemMathModel() {	// init LSystem
@@ -208,7 +204,6 @@ EditorState::EditorState(StateData* statedata): State(statedata) {
 	strCurrentViewGen = {"vNoice", "vLSystem","vSpaceWorld","vAll"};
 	current_View_Generator = cViewGen::vSpaceWorld; // Current view generator
 	IView.move(-IView.getCenter());
-
 
 	initNoice();
 	initMathMoodels();
@@ -282,7 +277,12 @@ void EditorState::updateDebugTextState(const float& delta_time) {
 }
 
 void EditorState::resetGUI() {
+
+	for (auto& lay : IGUILayout)
+		for (auto& it : lay)
+			delete it.second;
 	IGUILayout.clear();
+
 	for (auto& lay : staticSelector)
 		for (auto& it : lay)
 			delete it.second;
@@ -294,18 +294,9 @@ void EditorState::resetGUI() {
 	delete m_NoiceViewer;
 	delete selector;
 
-	auto& gfx = *IstateData->sd_gfxSettings.lock();
-	if (gfx.fullscreen)
-		Iwindow.lock()->create(gfx.resolution, gfx.title, sf::State::Fullscreen, gfx.contextSettings);
-	else
-		Iwindow.lock()->create(gfx.resolution, gfx.title, sf::State::Windowed, gfx.contextSettings);
-
-	Iwindow.lock()->setFramerateLimit(0);
 
 	initNoice();
 	initGUI();
-	//	initRenderDefines();
-	//	resetView();
 
 	m_noiceData->gridSize = IstateData->sd_gridSize;
 	m_noiceData->RenderWindowX = IstateData->sd_gfxSettings.lock()->resolution.size.x;
@@ -378,6 +369,13 @@ void EditorState::updateInput(const float& delta_time) {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape) && getKeytime())
 		endState();
 
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Slash) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift) && getKeytime()) {
+		if (IdebugDetaiLevel < static_cast<int>(debugDetailLogLevel::Count))
+			IdebugDetaiLevel++;
+		else
+			IdebugDetaiLevel = 0;
+	}
+
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Slash) && getKeytime())
 		Idebud = !Idebud;
 
@@ -432,22 +430,20 @@ void EditorState::updateInput(const float& delta_time) {
 	}
 }
 
-
-
 void EditorState::updateButtons(const float& delta_time) {
 	sf::Vector2f mouseF(ImousePosWindow);
 
 	for (auto& it : IGUILayout[cViewGen::vAll])
-		it.second->update(mouseF);
+		it.second->update(delta_time, mouseF);
 
 	for (auto& it : IGUILayout[current_View_Generator])
-		it.second->update(mouseF);
+		it.second->update(delta_time, mouseF);
 
 	for (auto& it : staticSelectorUInt[current_View_Generator])
-		it.second->update(mouseF);
+		it.second->update(delta_time, mouseF);
 
 	for (auto& it : staticSelector[current_View_Generator])
-		it.second->update(mouseF);
+		it.second->update(delta_time, mouseF);
 
 	selector->update(delta_time, mouseF);
 
@@ -618,7 +614,7 @@ void EditorState::renderTabMenu(sf::RenderTarget& target) {
 		target.draw(*it.second);
 
 	if (current_View_Generator == cViewGen::vNoice)
-		selector->render(target);
+		target.draw(*selector);
 }
 
 void EditorState::render(sf::RenderWindow& target) {
@@ -656,9 +652,8 @@ void EditorState::render(sf::RenderWindow& target) {
 		renderTabMenu(IRenderTexture);
 	// layer 2 - debug text render
 	// render debug text
-	if (Idebud)
+	if (Idebud && IdebugDetaiLevel != debugDetailLogLevel::NONE) // debuging text render
 		IRenderTexture.draw(Itext);
-
 	IRenderTexture.display();
 	target.draw(IRenderSprite);
 }

@@ -7,9 +7,10 @@
  */
 State::State(StateData* state_data)
 	: IstateData(state_data),
-	Itext(*FontManager::getFont(FontID::FONT_DEBUG), "",
+	Itext(*FontManager::getFont(FontID::FONT_DEBUG_2), "",
 		  IstateData->sd_characterSize_debug),
-	IRenderSprite(TextureManager::getTexture(TextureID::TEXTURE_NULL)), IStateName("Base") {
+	IRenderSprite(TextureManager::getTexture(TextureID::TEXTURE_NULL)), IStateName("Base"),
+	IdebugDetaiLevel(debugDetailLogLevel::DEFAULT) {
 	// write log message what im here doing something
 	appfn::Logger::logStatic("Start initilization state", "State::State()");
 
@@ -29,11 +30,9 @@ State::State(StateData* state_data)
 
 	IstringStream.str("");
 	Idebud = __MDEBUG__;
-	auto& font = *FontManager::getFont(FontID::FONT_DEBUG);
+	auto& font = *FontManager::getFont(FontID::FONT_DEBUG_2);
 
 	Itext.setFont(font);
-	Itext.setOutlineThickness(1);
-	Itext.setOutlineColor(sf::Color::Black);
 
 	appfn::Logger::logStatic("End initilization state", "State::State()");
 	initBuffer();
@@ -53,6 +52,10 @@ const bool State::getKeytime() {
 	return false;
 }
 
+void State::updateKeytime(const float& delta_time) {
+	if (Ikeytime < IkeytimeMax) Ikeytime += delta_time;
+}
+
 bool State::shouldRefreshDebutInfo(const float delta_time) {
 	IdebudTimer += delta_time;
 	if (IdebudTimer >= 0.25f) {
@@ -64,15 +67,20 @@ bool State::shouldRefreshDebutInfo(const float delta_time) {
 void State::updateDebugTextBase(const float& delta_time) {
 	float deltaF = 1 / delta_time;
 	IstringStream
-		<< "\nver:\t" << CMAKE_PROJECT_VERSION << "\nCurrent memory usage:\t"
-		<< appfn::MemoryUsageMonitor::formatMemoryUsage(appfn::MemoryUsageMonitor::getCurrentMemoryUsage())
+		<< "\nver:\t" << CMAKE_PROJECT_VERSION
+		<< "\nCurrent memory usage:\t" << appfn::MemoryUsageMonitor::formatMemoryUsage(appfn::MemoryUsageMonitor::getCurrentMemoryUsage())
 		<< "\nCurrent State:\t" << IStateName
+		<< "\nFPS Clock:\t" << appfn::FPS::getFPS();
+	if (IdebugDetaiLevel == debugDetailLogLevel::MINIMAL ||
+		IdebugDetaiLevel == debugDetailLogLevel::DEFAULT)
+		return;
+	IstringStream
 		<< "\nDelta Time:\t" << delta_time
 		<< "\nTime total:\t" << *IstateData->sd_elaspedTime
 		<< "\nFPS delta:\t" << deltaF
-		<< "\nFPS Clock:\t" << appfn::FPS::getFPS()
 		<< "\nFPS limit:\t" << IstateData->sd_gfxSettings.lock()->frameRateLimit
 		<< "\nSD_WIN_Size:\t" << IstateData->sd_Window.lock()->getSize().x << " x " << IstateData->sd_Window.lock()->getSize().y
+#if defined __MDEBUG__ >= 1
 		<< "\nSD_WIN_View_Size:\t" << IstateData->sd_Window.lock()->getView().getSize().x << " x " << IstateData->sd_Window.lock()->getView().getSize().y
 		<< "\nSD_WIN_Center:\t" << IstateData->sd_Window.lock()->getView().getCenter().x << " x " << IstateData->sd_Window.lock()->getView().getCenter().y
 		<< "\nWIN_Size:\t" << Iwindow.lock()->getSize().x << " x " << Iwindow.lock()->getSize().y
@@ -81,6 +89,7 @@ void State::updateDebugTextBase(const float& delta_time) {
 		<< "\nrViev_Size:\t" << IView.getSize().x << " x " << IView.getSize().y
 		<< "\nrSprite_Size:\t" << IRenderSprite.getTextureRect().size.x << " x " << IRenderSprite.getTextureRect().size.y
 		<< "\nrSprite_Texture_Size:\t" << IRenderSprite.getTexture().getSize().x << " x " << IRenderSprite.getTexture().getSize().y
+#endif // __MDEBUG__
 		<< "\n"
 		<< "\nAntialiasing:\t" << IstateData->sd_Window.lock()->getSettings().antiAliasingLevel
 		<< "\nvSync:\t" << IstateData->sd_gfxSettings.lock()->verticalSync
@@ -103,17 +112,21 @@ void State::initRenderDefines() {
 	IRenderTexture.setSmooth(true);
 	IRenderSprite.setTextureRect(sf::IntRect({0, 0}, {static_cast<int>(IRenderTexture.getSize().x), static_cast<int>(IRenderTexture.getSize().y)}));
 	IRenderSprite.setTexture(IRenderTexture.getTexture());
+
+	IView.setSize(sf::Vector2f(static_cast<float>(ws.x), static_cast<float>(ws.y)));
+	IView.setCenter(sf::Vector2f(static_cast<float>(ws.x) / 2, static_cast<float>(ws.y) / 2));
+
+	Iwindow.lock()->setView(IView);
+}
+
+void State::syncRenderDefines() {
+	initRenderDefines();
 }
 
 void State::resetView() {
-	IView.setSize(sf::Vector2f(
-		static_cast<float>(IstateData->sd_Window.lock()->getSize().x),
-		static_cast<float>(IstateData->sd_Window.lock()->getSize().y)));
-
-	IView.setCenter(sf::Vector2f(
-		static_cast<float>(IstateData->sd_Window.lock()->getSize().x) / 2,
-		static_cast<float>(IstateData->sd_Window.lock()->getSize().y) / 2));
-
+	auto ws = Iwindow.lock()->getSize();
+	IView.setSize(sf::Vector2f(static_cast<float>(ws.x), static_cast<float>(ws.y)));
+	IView.setCenter(sf::Vector2f(static_cast<float>(ws.x) / 2, static_cast<float>(ws.y) / 2));
 	Iwindow.lock()->setView(IView);
 }
 
@@ -188,10 +201,6 @@ bool State::loadSoundtoBuffer(gfx::SoundCategory _soundcategory, std::filesystem
 	return true;
 }
 
-void State::updateKeytime(const float& delta_time) {
-	if (Ikeytime < IkeytimeMax) Ikeytime += delta_time;
-}
-
 void State::reCaclulateCharacterSize() {
 	auto ws = Iwindow.lock()->getSize();
 	IstateData->sd_characterSize_debug = mmath::calcCharSize(ws.x, ws.y, 200U);
@@ -208,12 +217,13 @@ void State::updateMousePositions(sf::View* view) {
 	ImousePosWindow = sf::Mouse::getPosition(*Iwindow.lock());
 
 	if (view)
-		Iwindow.lock()->setView(*view);
+		ImousePosView = Iwindow.lock()->mapPixelToCoords(ImousePosWindow, *view);
+	else
+		ImousePosView = Iwindow.lock()->mapPixelToCoords(ImousePosWindow);
 
-	ImousePosView = Iwindow.lock()->mapPixelToCoords(sf::Mouse::getPosition(*Iwindow.lock()));
 	ImousePosGrid = sf::Vector2i(static_cast<int>(ImousePosView.x / IgridSize), static_cast<int>(ImousePosView.y / IgridSize));
 
-	Iwindow.lock()->setView(Iwindow.lock()->getDefaultView());
+	//Iwindow.lock()->setView(Iwindow.lock()->getDefaultView());
 }
 
 void State::setVolume(gfx::SoundCategory _category, const float _newVal) // Set volume for all categories

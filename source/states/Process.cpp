@@ -43,7 +43,7 @@ const bool Process::saveGameData() {
 
 
 void Process::initTileMapData() { // Defauld Init Data
-	noicedata =new NoiceData();
+	noicedata = new NoiceData();
 
 	noicedata->mapSizeX = 620;
 	noicedata->mapSizeY = 430;
@@ -62,8 +62,8 @@ void Process::initTileMapData() { // Defauld Init Data
 
 
 void Process::initTileMap() {
-	myGN =new ProcessGenerationNoice(noicedata);
-	mapTiles =new TileMap(noicedata, myGN);
+	myGN = new ProcessGenerationNoice(noicedata);
+	mapTiles = new TileMap(noicedata, myGN);
 }
 
 void Process::intGUI() { // init GUI
@@ -92,7 +92,7 @@ void Process::initPauseMenu(sf::Vector2f res) {
 void Process::initGUIInventory(sf::Vector2f res) {	// create GUI for inventory
 	auto& font = *FontManager::getFont(FontID::FONT_GAMEF_01);
 
-	inventoryGUI =new gui::InventoryGUI(res, font, player->e_getInventory());
+	inventoryGUI = new gui::InventoryGUI(res, font, player->e_getInventory());
 	//player->e_getInventory(), // get player inventory for watch for him
 	//sf::Vector2f(res),
 	//IstateData->sd_GameFont_basic, 64.0f,
@@ -144,7 +144,7 @@ void Process::initPlayer() {
 	// get array with posible spawn positions
 	std::vector<sf::Vector2f> spawnPosArray = mapTiles->getSpawnPosArray();
 	// set player position to random position getting from spawnPosArray
-	player =new Player(spawnPosArray[rand() % spawnPosArray.size()]);
+	player = new Player(spawnPosArray[rand() % spawnPosArray.size()]);
 
 	Item stoneItem = Items::Stone(); // 64 — це gridSizeI
 
@@ -253,6 +253,12 @@ void Process::updateInput(const float& delta_time) {
 		inventoryGUI->toggleVisible();
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape) && getKeytime())
 		Ipaused = !Ipaused;
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Slash) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift) && getKeytime()) {
+		if (IdebugDetaiLevel < static_cast<int>(debugDetailLogLevel::Count))
+			IdebugDetaiLevel++;
+		else
+			IdebugDetaiLevel = 0;
+	}
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Slash) && getKeytime())
 		Idebud = !Idebud;
 }
@@ -364,7 +370,7 @@ void Process::updateDebugTextState(const float& delta_time) {
 		<< "\n\t\tmovVel: " << entitys[0]->getMovement()->getVelocity().x << ' ' << entitys[0]->getMovement()->getVelocity().y
 		<< "\n\tTileMap: " << sizeof(*mapTiles) << " bytes"
 		<< "\n\tPauseMenu: " << sizeof(*pausemenu) << " bytes"
-		<< "\n\tTotal usage: "		<< sizeof(*player) + (entitys.size() * sizeof(Entity)) +	sizeof(mapTiles) + sizeof(*pausemenu)
+		<< "\n\tTotal usage: " << sizeof(*player) + (entitys.size() * sizeof(Entity)) + sizeof(mapTiles) + sizeof(*pausemenu)
 		<< " bytes\nGenerator data:\n\tSeed:\t"
 		<< noicedata->seed << "\n\tOctaves:\t"
 		<< noicedata->octaves << "\n\tFrequency:\t"
@@ -388,9 +394,6 @@ void Process::updateShader() {}
 ////////////////////////////////////////////////////////////////////////////////////
 // sub render functions
 void Process::renderGUI(sf::RenderTarget& target) {
-	if (Idebud) // debuging text render
-		target.draw(Itext);
-
 	for (auto& it : playerBar) // render player bars
 		target.draw(*it.second);
 
@@ -402,6 +405,9 @@ void Process::renderGUI(sf::RenderTarget& target) {
 
 	if (Ipaused && pausemenu != nullptr) // Pause menu render
 		pausemenu->render(target);
+
+	if (Idebud && IdebugDetaiLevel != debugDetailLogLevel::NONE) // debuging text render
+		target.draw(Itext);
 }
 
 void Process::renderTileMap(sf::RenderTarget& target) {

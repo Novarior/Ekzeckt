@@ -2,19 +2,56 @@
 #define GUI_SIMPLE_SLIDER_HPP
 
 #include "../GUI_Component.hpp"
-
-
+#include <memory>
 
 namespace gui {
 template <typename T>
 class Slider:public GuiComponent {
+protected:
+	void insideUpdate() {
+		auto newPos = mData.position;
+		auto newSize = mData.size;
+		float size2X = float(newSize.x) / 2.f;
+		float size3Y = float(newSize.y) / 3.f;
+		float size10Y = float(newSize.y) / 10.f;
+
+		// init background shapes
+		_leftCircleShape.setPosition(newPos);
+		_leftCircleShape.setRadius(size3Y);
+
+		_rightCircleShape.setPosition({newPos.x + newSize.x - size3Y * 2.f , newPos.y});
+		_rightCircleShape.setRadius(size3Y);
+
+		_sliderBox.setPosition({newPos.x + size3Y,newPos.y});
+		_sliderBox.setSize({newSize.x - size3Y * 2,size3Y * 2.f});
+
+		//int fill shapes
+		float ratio = static_cast<float>(_value - _min) / _max;
+		_sliderFillBox.setSize({newSize.x * ratio, (size3Y - size10Y) * 2.f});
+		_sliderFillBox.setPosition({newPos.x + size3Y,newPos.y + size10Y});
+
+		_sliderFillCircle.setRadius(size3Y - size10Y);
+		_sliderFillCircle.setPosition({newPos.x + size10Y + newSize.x * ratio,newPos.y + size10Y});
+
+		// text fields
+		//const auto boundsName = _textValue.getLocalBounds();
+		//_textValue.setOrigin(boundsName.position + boundsName.size / 2.f);
+		//const auto boundsSlider = _nameSlider.getLocalBounds();
+		//_nameSlider.setOrigin(boundsSlider.position + boundsSlider.size / 2.f);
+
+		_textValue.setPosition({newPos.x + newSize.x - size3Y / 2.f, newPos.y + newSize.y - size3Y});
+		_nameSlider.setPosition({newPos.x + size3Y / 2.f, newPos.y + newSize.y - size3Y});
+
+		_textValue.setPosition({newPos.x + newSize.x - size3Y / 2.f, newPos.y + newSize.y - size3Y - mData.characterSize / 4.f});
+		_nameSlider.setPosition({newPos.x + size3Y / 2.f, newPos.y + newSize.y - size3Y - mData.characterSize / 4.f});
+	}
+
 private:
 	sf::RectangleShape _sliderBox, _sliderFillBox;
 	sf::CircleShape _leftCircleShape, _rightCircleShape, _sliderFillCircle;
 
 	sf::Text _nameSlider;
 	sf::Text _textValue;
-	sf::Font& _font;
 	T _value;
 	T _newValue;
 	T _min;
@@ -37,10 +74,18 @@ private:
 	}
 public:
 	Slider(sf::Vector2f position, sf::Vector2f size,
-		 sf::Font& font, const unsigned character_size = 20U,
-		 T base_value = 0, T min_val = 0, T max_val = 0, const std::string& name = "FIX ME")
-		: _font(font), _value(base_value), _newValue(base_value), _min(min_val), _max(max_val),
-		_nameSlider(font, name, character_size), _textValue(font, std::to_string(base_value), character_size) {
+		   const std::shared_ptr<sf::Font>& font, const unsigned character_size = 20U,
+		   T base_value = 0, T min_val = 0, T max_val = 0, const std::string& name = "FIX ME")
+		: _value(base_value), _newValue(base_value), _min(min_val), _max(max_val),
+		_nameSlider(*font, name, character_size), _textValue(*font, std::to_string(base_value), character_size) {
+	
+		mData.position = position;
+		mData.size = size;
+		mData.characterSize = character_size;
+		mData.font = font;
+		mData.isActive = true;
+		mData.isVisable = true;
+
 
 		float size2X = float(size.x) / 2.f;
 		float size3Y = float(size.y) / 3.f;
@@ -75,10 +120,10 @@ public:
 
 		// text fields
 		_textValue.setString(std::to_string((T)(base_value)));
-		_textValue.setPosition({position.x + size.x - size3Y / 2.f, position.y + size.y - size3Y - character_size / 4.f});
 		_textValue.setFillColor(sf::Color::White);
 		_textValue.setLineAlignment(sf::Text::LineAlignment::Right);
 
+		_textValue.setPosition({position.x + size.x - size3Y / 2.f, position.y + size.y - size3Y - character_size / 4.f});
 		_nameSlider.setPosition({position.x + size3Y / 2.f, position.y + size.y - size3Y - character_size / 4.f});
 	}
 
@@ -99,8 +144,8 @@ public:
 
 	// update slider (cricles) position and value using mouse position
 	// if mouse is on slider, slider is litle bit bigger and litle bit red
-	void update(const sf::Vector2f& mousePosView) {
 
+	void update(const float& dt, const sf::Vector2f& mousePosView) {
 		mState = ComponentState::CS_IDLE;
 		if (_sliderBox.getGlobalBounds().contains(mousePosView) && sf::Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
 			mState = ComponentState::CS_HOVER;

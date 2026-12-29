@@ -83,16 +83,22 @@ void SettingsState::initButtons() { // Navigaton buttons in settings
 }
 
 void SettingsState::initGraphicsPage() {
+	//======================================================================================
+	//==============================	GRAPHICS SETTINGS	================================
+	//======================================================================================
 
-	//======================================= GRAPHICS
-	//===============================================
-	auto& font = *FontManager::getFont(FontID::FONT_GAMEF_01);
-
+	// "Global variaables" 
+	auto font = FontManager::getFont(FontID::FONT_GAMEF_02);
 	sf::Vector2u window_size = Iwindow.lock()->getSize();
 	sf::Vector2f wsf = {(float)(window_size.x), (float)(window_size.y)};
-	sf::Vector2f background_layer_pos = {mmath::p2pX(50.f, wsf.x) - _pageBackground.getSize().x / 2.f,	mmath::p2pX(50.f, wsf.y) - _pageBackground.getSize().y / 2.f};
+
+	sf::Vector2f background_layer_pos = {
+		mmath::p2pX(50.f, wsf.x) - _pageBackground.getSize().x / 2.f,
+		mmath::p2pX(50.f, wsf.y) - _pageBackground.getSize().y / 2.f
+	};
 	sf::Vector2f background_layer_size = {mmath::p2pX(70.f, wsf.x), mmath::p2pX(66.f, wsf.y)};
 	sf::Vector2f button_size = sf::Vector2f(mmath::p2pX(20.f, background_layer_size.x), mmath::p2pX(5.f, background_layer_size.y));
+	auto sizeY_10 = background_layer_size.y / 10.f;
 
 	// init shapes for textbox
 	std::vector<std::string> settingsNames = {
@@ -103,24 +109,19 @@ void SettingsState::initGraphicsPage() {
 		helperText::SettingsTexts::TEXT_FRAMERATE_LIMIT};
 
 	for (int i = 0; i < 5; i++) {
-		sf::RectangleShape shape;
-		shape.setFillColor(sf::Color::Transparent);
-		shape.setOutlineColor(sf::Color::Transparent);
-		shape.setOutlineThickness(-1);
-		shape.setPosition(sf::Vector2f(
+		auto txtpos = sf::Vector2f(
 			background_layer_pos.x + mmath::p2pX(5.f, background_layer_size.x),
-			background_layer_pos.y + mmath::p2pX(5.f, background_layer_size.y) +
-			i * mmath::p2pX(10.f, background_layer_size.y)));
-		shape.setSize(sf::Vector2f(mmath::p2pX(20.f, background_layer_size.x), mmath::p2pX(5.f, background_layer_size.y)));
-		sf::Text text(font, settingsNames[i], IstateData->sd_characterSize_game_medium);
+			background_layer_pos.y + sizeY_10 + sizeY_10 * i);
 
-		text.setPosition(sf::Vector2f(shape.getPosition().x, shape.getPosition().y + (shape.getGlobalBounds().position.y / 2) - (text.getGlobalBounds().position.y / 2)));
+		sf::Text text(*font, settingsNames[i], IstateData->sd_characterSize_game_medium);
+		text.setPosition(txtpos);
 
-		_graphic_list.push_back(std::make_pair(text, shape));
+		_graphic_list.push_back(text);
 	}
 
-	//===================================== RESOLUTION
-	//===============================================
+	// ========================
+	// ====== RESOLUTION ======
+	// ========================
 	// init dropdown list with video modes
 	std::vector<std::string> modes_str;
 	int index = 0;
@@ -134,12 +135,13 @@ void SettingsState::initGraphicsPage() {
 	_selectors["SELEC_VMODE"] = std::make_unique<gui::Selector>(
 		sf::Vector2f(
 		background_layer_pos.x + mmath::p2pX(55.f, background_layer_size.x),
-		background_layer_pos.y + mmath::p2pX(5.f, background_layer_size.y)),
+		background_layer_pos.y + sizeY_10),
 		button_size, font, IstateData->sd_characterSize_game_medium,
 		modes_str.data(), modes_str.size(), index);
 
-	////=================================== FULLSCREEN
-	////=================================================
+	// ========================
+	// ====== FULLSCREEN ======
+	// ========================
 	// init fullscreen list
 	std::vector<std::string> fullscreen_list;
 	fullscreen_list.push_back("Windowed");
@@ -155,12 +157,13 @@ void SettingsState::initGraphicsPage() {
 	_selectors["SELEC_FULLSCREEN"] = std::make_unique<gui::Selector>(
 		sf::Vector2f(
 		background_layer_pos.x + mmath::p2pX(55.f, background_layer_size.x),
-		background_layer_pos.y + mmath::p2pX(15.f, background_layer_size.y)),
+		background_layer_pos.y + sizeY_10 * 2.f),
 		button_size, font, IstateData->sd_characterSize_game_medium,
 		fullscreen_list.data(), fullscreen_list.size(), fs);
 
-	////======================================= VSYNC
-	////==================================================
+	// =======================
+	// ======== VSYNC ========
+	// =======================
 	// init vsync list
 	std::vector<std::string> vsync_list;
 	vsync_list.push_back(helperText::SettingsTexts::TEXT_OFF);
@@ -176,12 +179,13 @@ void SettingsState::initGraphicsPage() {
 	_selectors["SELEC_VSYNC"] = std::make_unique<gui::Selector>(
 		sf::Vector2f(
 		background_layer_pos.x + mmath::p2pX(55.f, background_layer_size.x),
-		background_layer_pos.y + mmath::p2pX(25.f, background_layer_size.y)),
+		background_layer_pos.y + sizeY_10 * 3.f),
 		button_size, font, IstateData->sd_characterSize_game_medium,
 		vsync_list.data(), vsync_list.size(), vs);
 
-	////=================================== ANTIALIASING
-	////==============================================
+	// ======================
+	// ==== ANTIALIASING ====
+	// ======================
 	// init antialiasing list
 	std::vector<std::string> antialiasing_list = {helperText::SettingsTexts::TEXT_OFF, "x2", "x4", "x8", "x16"};
 
@@ -194,12 +198,13 @@ void SettingsState::initGraphicsPage() {
 	_selectors["SELEC_AAL"] = std::make_unique<gui::Selector>(
 		sf::Vector2f(
 		background_layer_pos.x + mmath::p2pX(55.f, background_layer_size.x),
-		background_layer_pos.y + mmath::p2pX(35.f, background_layer_size.y)),
+		background_layer_pos.y + sizeY_10 * 4.f),
 		button_size, font, IstateData->sd_characterSize_game_medium,
 		antialiasing_list.data(), antialiasing_list.size(), AAS);
 
-	//========================================= FPS
-	//==================================================
+	// =====================
+	// ======== FPS ========
+	// =====================
 	std::vector<std::string> fps_limits;
 	std::transform(_gfxResource["GFX_FPS"].begin(), _gfxResource["GFX_FPS"].end(),
 				   std::back_inserter(fps_limits),
@@ -212,7 +217,7 @@ void SettingsState::initGraphicsPage() {
 	_selectors["SELEC_FPS"] = std::make_unique<gui::Selector>(
 		sf::Vector2f(
 		background_layer_pos.x + mmath::p2pX(55.f, background_layer_size.x),
-		background_layer_pos.y + mmath::p2pX(45.f, background_layer_size.y)),
+		background_layer_pos.y + sizeY_10 * 5.f),
 		button_size, font, IstateData->sd_characterSize_game_medium,
 		fps_limits.data(), fps_limits.size(), fpls);
 }
@@ -221,7 +226,7 @@ void SettingsState::initSounsPage() { // init sound page
 	//============================================================================================
 	//================================		AUDIO SETTINGS		================================
 	//============================================================================================
-	auto& font = *FontManager::getFont(FontID::FONT_GAMEF_01);
+	auto font = FontManager::getFont(FontID::FONT_GAMEF_01);
 
 	// init sound sliders basic _pageBackground position and size
 	sf::Vector2f slider_size = {mmath::p2pX(60.f, _pageBackground.getSize().x), 30.f};
@@ -256,7 +261,7 @@ void SettingsState::initSounsPage() { // init sound page
 void SettingsState::initKeyboardPage() { // init keyboard page
 	sf::Vector2u window_size = Iwindow.lock()->getSize();
 	sf::Vector2f wsf = {(float)(window_size.x), (float)(window_size.y)};
-	auto& font = *FontManager::getFont(FontID::FONT_GAMEF_01);
+	auto& font = *FontManager::getFont(FontID::FONT_GAMEF_02);
 
 	sf::Vector2f button_size = sf::Vector2f(mmath::p2pX(16.f, wsf.x), mmath::p2pX(5.f, wsf.y));
 	sf::Text text(font, "", 24);
@@ -381,6 +386,12 @@ void SettingsState::updateInput(const float& delta_time) {
 	// if escape is pressed, end state
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape) && getKeytime())
 		endState();
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Slash) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift) && getKeytime()) {
+		if (IdebugDetaiLevel < static_cast<int>(debugDetailLogLevel::Count))
+			IdebugDetaiLevel++;
+		else
+			IdebugDetaiLevel = 0;
+	}
 	// if slash is pressed, swith debug mode
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Slash) && getKeytime())
 		Idebud = !Idebud;
@@ -397,7 +408,7 @@ void SettingsState::updateInput(const float& delta_time) {
 // Update audio page
 void SettingsState::updateAudioPage(const float& delta_time) {
 	for (auto& it : _sound_SliderMap) {
-		it.second->update(ImousePosView);
+		it.second->update(delta_time, ImousePosView);
 
 		if (it.second->isChangedValue()) {
 			IstateData->sd_VolumeCollector.lock()->setCategoryVolume(it.first, it.second->getValue());
@@ -443,7 +454,7 @@ void SettingsState::updateGui(const float& delta_time) {
 	// update page buttons
 	for (auto& lay : IGUILayout)
 		for (auto& it : lay)
-			it.second->update(ImousePosView);
+			it.second->update(delta_time, ImousePosView);
 
 	// update current page when page button is pressed
 	if (IGUILayout[0]["PGB_GRAPHICS"]->isPressed() && getKeytime())
@@ -497,10 +508,10 @@ void SettingsState::renderGui(sf::RenderTarget& target) {
 	case settingPage::GRAPHICS:
 		// draw text
 		for (auto& it : _graphic_list)
-			target.draw(it.first);
+			target.draw(it);
 		// draw selector
 		for (auto& it : _selectors)
-			it.second->render(target);
+			target.draw(*it.second);
 		break;
 	case settingPage::CONTROLS:
 		// draw _text_shapes
@@ -539,6 +550,6 @@ void SettingsState::render(sf::RenderWindow& target) {
 	renderPageLayout(target);
 	renderGui(target);
 
-	if (Idebud)
+	if (Idebud && IdebugDetaiLevel != debugDetailLogLevel::NONE)
 		target.draw(Itext);
 }

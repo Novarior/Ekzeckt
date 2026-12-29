@@ -43,7 +43,7 @@ private:
 	std::vector<sf::VideoMode> _video_modes;    // List of video modes
 	std::map<std::string, std::vector<int>> _gfxResource;  // Map case for Resolutions, FPS, Antialiasing, VSync,
 																		// Fullscreen
-	std::vector<std::pair<sf::Text, sf::RectangleShape>> _graphic_list; // List of graphics texts
+	std::vector<sf::Text> _graphic_list; // List of graphics texts
 
 	// Resources for Keybinds
 	std::vector<sf::Text> _keybindText;   // List of keybind texts

@@ -66,15 +66,6 @@ protected:
 	std::weak_ptr<std::map<std::string, uint16_t>> IKeySupports;			// Map of Binds keys
 	std::vector<std::map<std::string, gui::GuiComponent*>> IGUILayout;	// map of GUI
 
-	// Resources
-	bool Iquit;			// Flag to quit the state
-	bool Ipaused;		// Flag to pause the state
-	bool Idebud;		// Flag for debug mode into game
-	float IdebudTimer;	// clock for less updating debug text
-	float Ikeytime;		// Time since last key press
-	float IkeytimeMax;	// Maximum time between key presses
-	float IgridSize;	// Size of the grid
-
 	sf::Vector2i ImousePosScreen;
 	sf::Vector2i ImousePosWindow;
 	sf::Vector2f ImousePosView;
@@ -89,6 +80,19 @@ protected:
 	// Sounds and him elements for game (volume, sound, buffer, ect )
 	std::map<std::string, sf::Sound> IsoundsMap; // shared map with sounds and name itself
 	std::unordered_map<gfx::SoundCategory, std::map<std::string, sf::SoundBuffer>> IsoundBufferMap;// Map of sound buffers, one key one sound
+	
+	// Resources
+	float IdebudTimer;	// clock for less updating debug text
+	float Ikeytime;		// Time since last key press
+	float IkeytimeMax;	// Maximum time between key presses
+	float IgridSize;	// Size of the grid
+	bool Iquit;			// Flag to quit the state
+	bool Ipaused;		// Flag to pause the state
+
+	// DEBUG
+	enum debugDetailLogLevel { NONE = 0, MINIMAL, DEFAULT, FULL, Count };
+	unsigned short IdebugDetaiLevel;
+	bool Idebud;		// Flag for debug mode into game
 
 	void initBuffer();					// Initialize buffer
 	void reCaclulateCharacterSize();	// Recalculate character size
@@ -127,6 +131,7 @@ public:
 	void pauseState() { Ipaused = true; } // Pause the state
 	void unpauseState() { Ipaused = false; } // Unpause the state
 	void wasUpdateWindow() { IstateData->sd_reserGUI = true; }
+	void syncRenderDefines();
 
 	virtual void updateSounds(const float& delta_time) = 0;						// update sounds (virtual function)
 	virtual void updateMousePositions(sf::View* view = NULL);					// Update mouse positions (virtual function)

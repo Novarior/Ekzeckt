@@ -6,7 +6,9 @@
 
 enum class FontID {
 	FONT_GAMEF_01,
-	FONT_DEBUG
+	FONT_GAMEF_02,
+	FONT_DEBUG,
+	FONT_DEBUG_2
 };
 
 class FontManager {
