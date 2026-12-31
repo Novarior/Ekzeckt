@@ -328,7 +328,7 @@
       <PrecompiledHeaderFile>header.h</PrecompiledHeaderFile>
       <EnableParallelCodeGeneration>false</EnableParallelCodeGeneration>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
-      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <UseDynamicDebugging>false</UseDynamicDebugging>
     </ClCompile>
     <Link>

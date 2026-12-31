@@ -127,6 +127,7 @@ void State::resetView() {
 	auto ws = Iwindow.lock()->getSize();
 	IView.setSize(sf::Vector2f(static_cast<float>(ws.x), static_cast<float>(ws.y)));
 	IView.setCenter(sf::Vector2f(static_cast<float>(ws.x) / 2, static_cast<float>(ws.y) / 2));
+	IView.setRotation(sf::degrees(0.0f));
 	Iwindow.lock()->setView(IView);
 }
 

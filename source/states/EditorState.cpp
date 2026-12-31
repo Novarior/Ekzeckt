@@ -172,7 +172,7 @@ void EditorState::initMathMoodels() {
 
 void EditorState::initSpiralMathModel() {
 	spaseWorld_uptr = std::make_unique<SpaceWorld>();
-	spaseWorld_uptr->updateModel();
+	spaseWorld_uptr->initModelSystem();
 }
 
 void EditorState::initSolarViewer() {
@@ -499,7 +499,7 @@ void EditorState::updateButtons(const float& delta_time) {
 			starDataBuffer.reset();
 			solarviewer.setupSolarData({});
 			solarviewer.initView(IstateData->sd_Window.lock()->getSize());
-			spaseWorld_uptr->updateModel();
+			//spaseWorld_uptr->updateModel();
 		}
 		break;
 	default: // default case

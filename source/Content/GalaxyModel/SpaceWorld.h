@@ -18,10 +18,12 @@ private:
 
 	std::shared_ptr<ModelData> mModelData;
 	std::unique_ptr<SpiralModel> spiralModel;
-	std::vector<std::vector<Chunk>> mChunks;
 
-	void initModelData();
-	void initModel();
+	std::vector<std::vector<Chunk>> mChunks;
+	std::vector<StarData> mStarsData;
+
+
+	void copyStarData();
 	void initChunks();
 	
 	void clear();
@@ -32,11 +34,11 @@ public:
 	void initModelSystem();
 
 	const StarData* getClosestStarsToPoint(sf::Vector2f _pos);
-	const ModelData& getModelData();
+	const ModelData& getModelData(){ return *mModelData; }
 
 	void update();
-	void updateModel();
 	void updateRenderArea(sf::View _view);
+	void updateRenderArea(sf::FloatRect _rect);
 	void render(sf::RenderTarget& target);
 };
 

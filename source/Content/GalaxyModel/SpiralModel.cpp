@@ -23,6 +23,7 @@ float SpiralModel::SalpeterIMF(std::mt19937& gen, float minMass, float maxMass) 
 	float minPow = std::pow(minMass, power);
 	float maxPow = std::pow(maxMass, power);
 
+	
 	float mass = std::pow(minPow + u * (maxPow - minPow), 1.0f / power);
 	return mass;
 }
@@ -59,7 +60,7 @@ void SpiralModel::regenerateSpiral() {
 	mPointStarArm = sf::VertexArray(sf::PrimitiveType::Points, mData->spiralArms * mData->spiralStarsOnArm);
 	generateArmStars();
 	initShapes();
-	cleanupCoreRadius();
+//	cleanupCoreRadius();
 }
 
 

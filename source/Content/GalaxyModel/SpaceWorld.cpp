@@ -9,24 +9,40 @@ void SpaceWorld::clear() {
 	for (auto& itX : mChunks)
 		itX.clear();
 	mChunks.clear();
-
+	mStarsData.clear();
+	spiralModel.reset();
 }
 
-SpaceWorld::SpaceWorld() {}
+void SpaceWorld::initChunks() {
+	mChunks.resize(worldSizeOnChunks);
+
+	for (int x = 0; x < worldSizeOnChunks; x++)
+		mChunks[x].reserve(worldSizeOnChunks);
+
+	for (int x = 0; x < worldSizeOnChunks; x++)
+		for (int y = 0; y < worldSizeOnChunks; y++)
+			mChunks[x].push_back(Chunk(sf::Vector2i(x, y)));
+}
+
+void SpaceWorld::copyStarData() {
+	auto& cp = spiralModel->getStars();
+	mStarsData.assign(cp.begin(), cp.end());
+}
+
+SpaceWorld::SpaceWorld() {
+	mModelData = std::make_shared<ModelData>();
+	spiralModel = std::make_unique<SpiralModel>(mModelData);
+
+	copyStarData();
+	initChunks();
+}
 
 SpaceWorld::~SpaceWorld() {
 	clear();
 }
 
-void SpaceWorld::initModelData() {
-	mModelData = std::make_shared<ModelData>();
-}
-
-void SpaceWorld::initModel() {
-	spiralModel = std::make_unique<SpiralModel>(mModelData);
-}
-
 void SpaceWorld::initModelSystem() {
+	// copy data drom model to world
 	auto& starsArray = spiralModel->getStarsArray();
 	auto size = starsArray.getVertexCount();
 	auto sizelim = worldSizeOnChunks - 1;
@@ -43,10 +59,13 @@ void SpaceWorld::initModelSystem() {
 
 		mChunks[chunkID.x][chunkID.y].addPoint(starPos, color);
 	}
+	
+	// free mem
+	spiralModel.reset();
 }
 
 const StarData* SpaceWorld::getClosestStarsToPoint(sf::Vector2f _pos) {
-	auto& stars = spiralModel->getStars();
+	auto& stars = mStarsData;
 	float distance = 0.f;
 
 	auto closest = std::ranges::min_element(stars, {}, [&](const StarData& el1) {
@@ -64,30 +83,7 @@ const StarData* SpaceWorld::getClosestStarsToPoint(sf::Vector2f _pos) {
 	return nullptr;
 }
 
-const ModelData& SpaceWorld::getModelData() {
-	return *mModelData;
-}
-
-void SpaceWorld::initChunks() {
-	mChunks.resize(worldSizeOnChunks);
-
-	for (int x = 0; x < worldSizeOnChunks; x++)
-		mChunks[x].reserve(worldSizeOnChunks);
-
-	for (int x = 0; x < worldSizeOnChunks; x++)
-		for (int y = 0; y < worldSizeOnChunks; y++)
-			mChunks[x].push_back(Chunk(sf::Vector2i(x, y)));
-}
-
 void SpaceWorld::update() {}
-
-void SpaceWorld::updateModel() {
-	clear();
-	initChunks();
-	initModelData();
-	initModel();
-	initModelSystem();
-}
 
 void SpaceWorld::updateRenderArea(sf::View _view) {
 	auto size = _view.getSize() / static_cast<float>(chunkSize_int_t);
@@ -96,6 +92,22 @@ void SpaceWorld::updateRenderArea(sf::View _view) {
 
 	// View bounds in chunk coordinates.
 	auto pos = center - size / 2.f + sf::Vector2f(half, half);
+	auto end = pos + size;
+
+	rArea.fromX = std::clamp(static_cast<int>(std::floor(pos.x)) - rArea.offsetX, 0, worldSizeOnChunks);
+	rArea.fromY = std::clamp(static_cast<int>(std::floor(pos.y)) - rArea.offsetY, 0, worldSizeOnChunks);
+	rArea.toX = std::clamp(static_cast<int>(std::ceil(end.x)) + rArea.offsetX, 0, worldSizeOnChunks);
+	rArea.toY = std::clamp(static_cast<int>(std::ceil(end.y)) + rArea.offsetY, 0, worldSizeOnChunks);
+}
+
+void SpaceWorld::updateRenderArea(sf::FloatRect _rect) {
+	auto position = _rect.position / static_cast<float>(chunkSize_int_t);
+	auto size = _rect.size / static_cast<float>(chunkSize_int_t);
+
+	const float half = worldSizeOnChunks / 2.f;
+
+	// View bounds in chunk coordinates.
+	auto pos = position / 2.f + sf::Vector2f(half, half);
 	auto end = pos + size;
 
 	rArea.fromX = std::clamp(static_cast<int>(std::floor(pos.x)) - rArea.offsetX, 0, worldSizeOnChunks);

@@ -5,34 +5,9 @@
 #include "settings.hpp"
 
 void MainMenu::initBackground() {
-	auto ws = Iwindow.lock()->getSize();
-	sf::Texture tx;
-	for (int i = 0; i < 3; i++)
-		background_textures.push_back(sf::Texture());
+	sBackgroundModel = std::make_unique<SpaceWorld>();
+	sBackgroundModel->initModelSystem();
 
-	tx = TextureManager::getTexture("texture_background_lay_3");
-	background_textures[0] = tx;
-	tx = TextureManager::getTexture("texture_background_lay_2");
-	background_textures[1] = tx;
-	tx = TextureManager::getTexture("texture_background_lay_1");
-	background_textures[2] = tx;
-
-	// init background shapes
-	for (size_t i = 0; i < 3; i++) {
-		background_textures[i].setSmooth(true);
-		backgrond_shapes.push_back(sf::RectangleShape());
-
-		backgrond_shapes[i].setSize(sf::Vector2f(background_textures[i].getSize()));
-		backgrond_shapes[i].setTexture(&background_textures[i], true);
-
-		backgrond_shapes[i].setOrigin(
-			sf::Vector2f(backgrond_shapes[i].getSize().x / 2, backgrond_shapes[i].getSize().y / 2));
-
-		backgrond_shapes[i].setPosition(sf::Vector2f(
-			static_cast<float>(ws.x) / 2 - (backgrond_shapes[i].getSize().x / 2) + backgrond_shapes[i].getOrigin().x,
-			static_cast<float>(ws.y) / 2 - (backgrond_shapes[i].getSize().y / 2) + backgrond_shapes[i].getOrigin().y));
-	}
-	backgrond_shapes[0].scale(sf::Vector2f(2.f, 2.f));
 }
 
 void MainMenu::initButtons() {
@@ -83,10 +58,10 @@ void MainMenu::initButtons() {
 
 void MainMenu::initGUI() {
 	Itext.setCharacterSize(IstateData->sd_characterSize_debug);
-	IView.move(-IView.getCenter());
+	//IView.move(-IView.getCenter());
+
 	initBackground();
 	initButtons();
-	initBackgroundSpiral();
 
 }
 
@@ -98,17 +73,13 @@ void MainMenu::resetGUI() {
 				delete it.second;
 	IGUILayout.clear();
 
-	backgrond_shapes.clear();
-	sModel.reset();
+
+	sBackgroundModel.reset();
 
 	reCaclulateCharacterSize();
 
 	initGUI();
 	IstateData->sd_reserGUI = false;
-}
-
-void MainMenu::initBackgroundSpiral() {
-	sModel = std::make_unique<SpiralModel>(sData);
 }
 
 void MainMenu::initSounds() {
@@ -161,8 +132,7 @@ MainMenu::~MainMenu() {
 		for (auto& it : lay)
 			delete it.second;
 	IGUILayout.clear();
-
-	backgrond_shapes.clear();
+	sBackgroundModel.reset();
 	IsoundsMap.clear();
 	IsoundBufferMap.clear();
 }
@@ -205,6 +175,12 @@ void MainMenu::update(const float& delta_time) {
 }
 
 void MainMenu::updateInput(const float& delta_time) {
+	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Middle) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift))
+		zoomView();
+	else if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Middle) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl))
+		resetView();
+
+
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Slash) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift) && getKeytime()) {
 		if (IdebugDetaiLevel < static_cast<int>(debugDetailLogLevel::Count))
 			IdebugDetaiLevel++;
@@ -250,8 +226,15 @@ void MainMenu::updateButtons() {
 
 void MainMenu::updateGUI(const float& delta_time) {
 	// update debug text
-
-
+	resetView();
+	sBGRotationAngle += sf::degrees(delta_time/36.0f);
+	//IView.setCenter({0.0f, 0.0f});
+	IView.rotate(sBGRotationAngle);
+	sf::Vector2f pr = IView.getSize();
+	pr *= 5.f;
+	IView.setSize(pr);
+	sf::FloatRect rect = {{-pr}, {pr}};
+	sBackgroundModel->updateRenderArea(rect);
 	// update GUI
 	// backgrond_shapes[0].rotate(sf::degrees(delta_time));
 	// backgrond_shapes[1].rotate(sf::degrees(-delta_time));
@@ -259,7 +242,7 @@ void MainMenu::updateGUI(const float& delta_time) {
 
 void MainMenu::prepareShader() {
 	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
-	float cr_rad = sData->CoreRadius;
+	float cr_rad = sBackgroundModel->getModelData().CoreRadius;
 	sf::Glsl::Vec2 resolution = sf::Vector2f(IRenderTexture.getSize());
 	sf::Glsl::Vec2 shapeSize = sf::Vector2f(cr_rad * 2.f, cr_rad * 2.f);
 	sf::Glsl::Vec2 shapePos(-cr_rad, -cr_rad);
@@ -285,7 +268,7 @@ void MainMenu::updateShader() {
 	//sh_blhole.setUniform("iShaderColor", shapeColor);
 
 	auto& sh_blhole = ShaderManager::getshader(ShaderID::SHADER_SUN_SURFACE_2);
-	float cr_rad = sData->CoreRadius;
+	float cr_rad = sBackgroundModel->getModelData().CoreRadius;
 	sf::Glsl::Vec2 resolution = sf::Vector2f(IRenderTexture.getSize());
 	sf::Glsl::Vec2 shapeSize = sf::Vector2f(cr_rad * 2.f, cr_rad * 2.f);
 	sf::Glsl::Vec2 shapePos(-cr_rad, -cr_rad);
@@ -332,9 +315,9 @@ void MainMenu::render(sf::RenderWindow& target) {
 	//for (auto& it : backgrond_shapes)
 	//	IRenderTexture.draw(it);
 	IRenderTexture.setView(IView);
-	//IRenderTexture.draw(*sModel, &sh_blhole);
+	sBackgroundModel->render(IRenderTexture);
+	IView.setRotation(sf::degrees(0.f));
 	IRenderTexture.setView(IRenderTexture.getDefaultView());
-
 
 	if (!IGUILayout.empty())
 		for (auto& lay : IGUILayout)

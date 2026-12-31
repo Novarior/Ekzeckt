@@ -6,7 +6,7 @@
 
 #include "../core/cmakever.h"
 
-#include "../Content/GalaxyModel/SpiralModel.hpp"
+#include "../Content/GalaxyModel/SpaceWorld.h"
 
 #include "../localisation/helperText.hpp"
 
@@ -17,18 +17,13 @@
 // The MainMenu class represents the game's main menu
 class MainMenu: public State {
 private:
-	// Background textures and shapes
-	std::vector<sf::Texture> background_textures;
-	std::vector<sf::RectangleShape> backgrond_shapes;
-	std::unique_ptr<SpiralModel> sModel;
-	std::shared_ptr<ModelData> sData = std::make_shared<ModelData>();
+	std::unique_ptr<SpaceWorld> sBackgroundModel;
+	sf::Angle sBGRotationAngle;
 
 	// Initialization methods
 	void initButtons(); // Initialize buttons
 	void initBackground(); // Initialize background
 	void initGUI(); // Initialize GUI
-
-	void initBackgroundSpiral();
 	void initSounds(); // Initialize sounds
 
 	// Elements for start
