@@ -18,6 +18,7 @@ void Selector::insideUpdate() {
 
 	boxShape.setPosition({newPos.x + (mmath::p2pX(10.f, newSize.x)), newPos.y});
 	boxShape.setSize(sf::Vector2f(newSize.x - (mmath::p2pX(20.f, newSize.x)), newSize.y));
+	text.setFont(*mData.font);
 	text.setOrigin(bounds.position + bounds.size / 2.f);
 	text.setPosition(newPos + newSize / 2.f);
 

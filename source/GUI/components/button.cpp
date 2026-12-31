@@ -7,6 +7,7 @@ void gui::Button::insideUpdate() {
 
 	boxShape.setPosition(newPos);
 	boxShape.setSize(newSize);
+	mText.setFont(*mData.font);
 	mText.setOrigin(bounds.position + bounds.size / 2.f);
 	mText.setPosition(newPos + newSize / 2.f);
 }

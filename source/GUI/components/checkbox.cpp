@@ -8,6 +8,7 @@ void gui::CheckBox::insideUpdate() {
 	boxShape.setPosition(newPos);
 	boxShape.setSize({newSize.x,newSize.x});
 
+	text.setFont(*mData.font);
 	text.setOrigin(bounds.position + bounds.size / 2.f);
 	text.setPosition({newPos.x + newSize.x + offset, newPos.y + text.getGlobalBounds().size.y / 4.f});
 

@@ -326,9 +326,13 @@ void Core::updateEventsWindow() {
 
 			cr_gfxSettings->updateResolution(newSize);
 			//cr_Window->setView(sf::View(sf::FloatRect({0.f, 0.f}, sf::Vector2f(cr_Window->getSize()))));
-			if (!cr_State.empty()) cr_State.top()->syncRenderDefines();
-			if (!cr_State.empty()) cr_State.top()->resetGUI();
+			if (!cr_State.empty()) {
+				cr_State.top()->syncRenderDefines();
+				cr_State.top()->resetGUI();
+			}
 		}
+		if (!cr_State.empty())
+			cr_State.top()->handleEvent(*event);
 	}
 }
 

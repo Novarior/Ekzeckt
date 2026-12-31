@@ -520,6 +520,8 @@ void EditorState::updateDebugVertex() {
 	}
 }
 
+void EditorState::handleEvent(const sf::Event& event) {}
+
 std::shared_ptr<StarData> EditorState::getModelInfo() {
 	const auto* star = spaseWorld_uptr->getClosestStarsToPoint(ImousePosView);
 	return star ? std::make_shared<StarData>(*star) : nullptr;

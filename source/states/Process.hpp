@@ -68,9 +68,9 @@ public:
 	void updateEntitys(const float& delta_time);						// Update entities
 	void updateTileMap(const float& delta_time);						// Update tile map
 	void updateSounds(const float& delta_time);							// Update sounds
-
 	void updateGUI(const float& delta_time);	// Update GUI
 	void updateDebugTextState(const float& delta_time) override;	// Update debug
+	void handleEvent(const sf::Event& event);
 
 	void prepareShader() override;
 	void updateShader() override;

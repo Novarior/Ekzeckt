@@ -433,6 +433,8 @@ void SettingsState::updateControlsPage(const float& delta_time) {}
 // Update ect page
 void SettingsState::updateEctPage(const float& delta_time) {}
 
+void SettingsState::handleEvent(const sf::Event& event) {}
+
 void SettingsState::updateGui(const float& delta_time) {
 	switch (page) {
 	case settingPage::AUDIO:

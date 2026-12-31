@@ -383,6 +383,8 @@ void Process::updateDebugTextState(const float& delta_time) {
 		<< noicedata->mapSizeY;
 }
 
+void Process::handleEvent(const sf::Event& event) {}
+
 void Process::updateSounds(const float& delta_time) {}
 
 void Process::prepareShader() {}

@@ -92,9 +92,11 @@ public:
 	void updateGraphicsPage(const float& delta_time); // Update graphics page
 	void updateControlsPage(const float& delta_time); // Update controls page
 	void updateEctPage(const float& delta_time); // Update ect page
+	void handleEvent(const sf::Event& event);
 
 	void prepareShader() override;
 	void updateShader() override;
+
 
 	void renderPageLayout(sf::RenderTarget& target); // Render page layout
 	void renderGui(sf::RenderTarget& target); // Render the GUI

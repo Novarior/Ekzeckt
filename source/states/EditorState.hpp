@@ -92,8 +92,8 @@ public:
 	void updateInput(const float& delta_time);		// Update input
 	void updateButtons(const float& delta_time);	// Update buttons
 	void updateSounds(const float& delta_time);		// Update sounds
-
 	void updateDebugVertex();
+	void handleEvent(const sf::Event& event);
 
 	void prepareShader() override;
 	void updateShader() override;

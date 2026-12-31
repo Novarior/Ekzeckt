@@ -138,7 +138,7 @@ public:
 	virtual void updateKeytime(const float& delta_time);						// Update key time (virtual function)
 	virtual void updateInput(const float& delta_time) = 0;	// Update input (pure virtual function)
 
-
+	virtual void handleEvent(const sf::Event& event) = 0;
 	virtual void prepareShader() = 0;					// prearing shader for a draw my shit (set uniforms and etc)
 	virtual void updateShader() = 0;					// prearing shader for a draw my shit (set uniforms and etc)
 	virtual void update(const float& delta_time) = 0;	// Update the state (pure virtual function)

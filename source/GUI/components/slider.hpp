@@ -39,9 +39,11 @@ protected:
 		//const auto boundsSlider = _nameSlider.getLocalBounds();
 		//_nameSlider.setOrigin(boundsSlider.position + boundsSlider.size / 2.f);
 
+		_textValue.setFont(*mData.font);
 		_textValue.setPosition({newPos.x + newSize.x - size3Y / 2.f, newPos.y + newSize.y - size3Y});
 		_nameSlider.setPosition({newPos.x + size3Y / 2.f, newPos.y + newSize.y - size3Y});
 
+		_nameSlider.setFont(*mData.font);
 		_textValue.setPosition({newPos.x + newSize.x - size3Y / 2.f, newPos.y + newSize.y - size3Y - mData.characterSize / 4.f});
 		_nameSlider.setPosition({newPos.x + size3Y / 2.f, newPos.y + newSize.y - size3Y - mData.characterSize / 4.f});
 	}

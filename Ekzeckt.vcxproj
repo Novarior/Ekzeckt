@@ -56,6 +56,7 @@
     <ClCompile Include="source\GUI\components\staticSelector.cpp" />
     <ClCompile Include="source\GUI\custom_shapes\DashedCircleShape.cpp" />
     <ClCompile Include="source\GUI\GUI_Component.cpp" />
+    <ClCompile Include="source\GUI\tools\textbox.cpp" />
     <ClCompile Include="source\GUI\UI\inventoryGUI.cpp" />
     <ClCompile Include="source\GUI\UI\minimap.cpp" />
     <ClCompile Include="source\localisation\helperText.cpp" />
@@ -144,6 +145,7 @@
     <ClInclude Include="source\GUI\GUI_Component.hpp" />
     <ClInclude Include="source\GUI\ComponentData.hpp" />
     <ClInclude Include="source\GUI\ComponentColors.hpp" />
+    <ClInclude Include="source\GUI\tools\textbox.hpp" />
     <ClInclude Include="source\GUI\UI\inventoryGUI.hpp" />
     <ClInclude Include="source\GUI\UI\minimap.hpp" />
     <ClInclude Include="source\localisation\helperText.hpp" />

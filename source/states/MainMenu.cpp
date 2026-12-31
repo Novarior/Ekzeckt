@@ -62,6 +62,7 @@ void MainMenu::initGUI() {
 
 	initBackground();
 	initButtons();
+	initDebugElements();
 
 }
 
@@ -109,6 +110,12 @@ void MainMenu::initSounds() {
 
 	// set volume in sound map
 	updateSounds(0.f);
+}
+
+void MainMenu::initDebugElements() {
+	// create text box elemets
+
+	IGUILayout[0].emplace("TESTBOX", new gui::TextBox({400,300}, {200,50}, FontManager::getFont(FontID::FONT_GAMEF_02), "type", 12, 255, true));
 }
 
 MainMenu::MainMenu(StateData* statedata)
@@ -175,6 +182,8 @@ void MainMenu::update(const float& delta_time) {
 }
 
 void MainMenu::updateInput(const float& delta_time) {
+
+
 	if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Middle) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift))
 		zoomView();
 	else if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Middle) && sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl))
@@ -227,17 +236,25 @@ void MainMenu::updateButtons() {
 void MainMenu::updateGUI(const float& delta_time) {
 	// update debug text
 	resetView();
-	sBGRotationAngle += sf::degrees(delta_time/36.0f);
+	sBGRotationAngle += sf::degrees(delta_time / 36.0f);
 	//IView.setCenter({0.0f, 0.0f});
 	IView.rotate(sBGRotationAngle);
 	sf::Vector2f pr = IView.getSize();
 	pr *= 5.f;
 	IView.setSize(pr);
-	sf::FloatRect rect = {{-pr}, {pr}};
+	sf::FloatRect rect = {{-pr},{pr}};
 	sBackgroundModel->updateRenderArea(rect);
 	// update GUI
 	// backgrond_shapes[0].rotate(sf::degrees(delta_time));
 	// backgrond_shapes[1].rotate(sf::degrees(-delta_time));
+}
+
+void MainMenu::handleEvent(const sf::Event& event) {
+	if (auto* textbox = dynamic_cast<gui::TextBox*>(
+		IGUILayout.at(0).at("TESTBOX"))) {
+		// Тут працюємо саме з TextBox
+		textbox->handleInput(event);
+	}
 }
 
 void MainMenu::prepareShader() {
