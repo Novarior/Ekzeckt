@@ -3,6 +3,7 @@
 
 #include "../GUI_Component.hpp"
 
+namespace gui {
 constexpr char32_t BACKSPACE = U'\b'; // 8
 constexpr char32_t TAB = U'\t'; // 9
 constexpr char32_t LINE_FEED = U'\n'; // 10
@@ -10,14 +11,22 @@ constexpr char32_t CARRIAGE_RETURN = U'\r'; // 13
 constexpr char32_t ESCAPE = 27;
 constexpr char32_t DELETE_CHAR = 127;
 
-namespace gui {
+enum  TextAlignementInBox {
+	TOP_LEFT = 0, TOP_MIDLE, TOP_RIGHT,
+	MIDLE_LEFT, MIDLE, MIDLE_RIGHT,
+	BOTTOM_LEFT, BOTTOM_MIDLE, BOTTOM_RIGHT
+};
+
 class TextBox: public GuiComponent {
+private:
+	TextAlignementInBox textAligned;
+
 private:
 	bool selected;
 
 	sf::RectangleShape boxShape;
 	sf::Text mText;
-	sf::Text placeholderText;
+	sf::Text placeHolderText;
 	sf::RectangleShape cursor;
 
 	sf::Clock cursorBlinkTimer;
@@ -27,6 +36,8 @@ private:
 
 	unsigned characterslimit;
 	bool bMultiline;
+
+	void applyTextAlignement();
 
 protected:
 	void insideUpdate();
@@ -41,10 +52,11 @@ public:
 	 * @param placeholder - placeholder text when empty
 	 * @param character_size - text size
 	 * @param character_limit - max character limit (0 for unlimited)
-	 * @param multiline - allows multiline input
+	 * @param text_alignement - alignement text into box
 	 */
-	TextBox(sf::Vector2f position, sf::Vector2f size, std::shared_ptr <sf::Font >font, std::string placeholder = "",
-			unsigned character_size = 24, unsigned character_limit = 0, bool multiline = false);
+	TextBox(sf::Vector2f position, sf::Vector2f size, std::shared_ptr <sf::Font >font,
+			std::string placeholder = "", unsigned character_size = 20, unsigned character_limit = 30,
+			TextAlignementInBox text_alignement = TextAlignementInBox::TOP_MIDLE);
 
 	~TextBox();
 
@@ -65,7 +77,7 @@ public:
 
 	// Functions
 	void update(const float& delta_time, const sf::Vector2f& mousePosWindow);
-	void handleInput(const sf::Event& event);
+	bool handleInput(const sf::Event& event);
 	virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };
 

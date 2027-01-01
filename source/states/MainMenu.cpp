@@ -115,7 +115,7 @@ void MainMenu::initSounds() {
 void MainMenu::initDebugElements() {
 	// create text box elemets
 
-	IGUILayout[0].emplace("TESTBOX", new gui::TextBox({400,300}, {200,50}, FontManager::getFont(FontID::FONT_GAMEF_02), "type", 12, 255, true));
+	IGUILayout[0].emplace("TESTBOX", new gui::TextBox({400,300}, {200,50}, FontManager::getFont(FontID::FONT_GAMEF_02), "type", 12, 30, gui::TextAlignementInBox::BOTTOM_LEFT));
 }
 
 MainMenu::MainMenu(StateData* statedata)

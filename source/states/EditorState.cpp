@@ -12,6 +12,8 @@ void EditorState::initGUI() {
 	initSelectors();
 	initDebugText();
 	initTabMenuCheckbox();
+	initSolarViewerButtons();
+
 }
 
 void EditorState::initTabMenu() { // tab menu
@@ -179,6 +181,30 @@ void EditorState::initSolarViewer() {
 	solarviewer.initView(IstateData->sd_Window.lock()->getSize());
 }
 
+void EditorState::initSolarViewerButtons() {
+	sf::Vector2f tabSize = tabShape.getSize();
+	sf::Vector2f tabPos = tabShape.getPosition();
+
+	float btnOffsetX = mmath::p2pX(5.F, tabSize.x / 2.f);
+	float btnOffsetY = mmath::p2pX(5.F, tabSize.y / 2.f);
+
+	sf::Vector2f btnSize3 = sf::Vector2f(tabSize.x / 3.f, mmath::p2pX(6.F, tabSize.y));
+	sf::Vector2f btnSize2 = sf::Vector2f(tabSize.x / 2.f, mmath::p2pX(5.F, tabSize.y));
+	btnSize2 = {mmath::p2pX(90.f, btnSize2.x), btnSize2.y};
+
+
+	auto font = FontManager::getFont(FontID::FONT_DEBUG_2);
+
+	auto tmp = gui::TextBox(tabPos, btnSize2, font, "test", 14);
+
+
+	IGUILayout[cViewGen::vSpaceWorld]["TBOX_STRPOSX"] = new gui::TextBox(
+		{tabPos.x + btnOffsetX, tabPos.y + btnOffsetY}, btnSize2, font, "pos: X", 14, 8, gui::TextAlignementInBox::MIDLE);
+
+	IGUILayout[cViewGen::vSpaceWorld]["TBOX_STRPOSY"] = new gui::TextBox(
+		{tabPos.x + btnOffsetX + (tabSize.x / 2), tabPos.y + btnOffsetY}, btnSize2, font, "pos: Y", 14, 8, gui::TextAlignementInBox::MIDLE);
+}
+
 void EditorState::initLSystemMathModel() {	// init LSystem
 	myLS = new LSystem();
 	myLS->setRule('d', "qd");
@@ -220,6 +246,7 @@ EditorState::~EditorState() {
 	// FIXME: add save noice data to file
 	// ParserJson::saveNoiceData( m_NoiceViewer->getNoiceData());
 
+	IFocusedGUIElement = nullptr;
 
 	for (auto& lay : IGUILayout)
 		for (auto& it : lay)
@@ -277,6 +304,8 @@ void EditorState::updateDebugTextState(const float& delta_time) {
 }
 
 void EditorState::resetGUI() {
+	// just a ptr entity for EditorState::updateInput()
+	IFocusedGUIElement = nullptr;
 
 	for (auto& lay : IGUILayout)
 		for (auto& it : lay)
@@ -365,6 +394,8 @@ void EditorState::saveTreeAsImage(sf::RenderWindow& window) {
 }
 
 void EditorState::updateInput(const float& delta_time) {
+	if (IFocusedGUIElement != nullptr)
+		return;
 	// if pressed key ESC then end state
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Escape) && getKeytime())
 		endState();
@@ -384,7 +415,9 @@ void EditorState::updateInput(const float& delta_time) {
 		showTabmenu = !showTabmenu;
 
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) && getKeytime()) {
-		if (current_View_Generator < static_cast<int>(cViewGen::vCount))
+		resetView();
+		// we use cViewGen::vAll as max posible layout
+		if (current_View_Generator < static_cast<int>(cViewGen::vAll))
 			current_View_Generator++;
 		else
 			current_View_Generator = cViewGen::vNoice;
@@ -447,7 +480,6 @@ void EditorState::updateButtons(const float& delta_time) {
 
 	selector->update(delta_time, mouseF);
 
-	// global btns
 	// update buttons using switch case for each button
 	if (IGUILayout[cViewGen::vAll]["SAVE_GENDATA"]->isPressed()) {
 		// fixme: add save noice data to file
@@ -461,7 +493,7 @@ void EditorState::updateButtons(const float& delta_time) {
 		selector->setActiveElement(m_noiceData->smoothMode);
 	}
 	if (IGUILayout[cViewGen::vAll]["G_SEED"]->isPressed() && getKeytime()) {
-		uint64_t ns = mmath::splitmix64(std::rand());;
+		uint64_t ns = mmath::splitmix64(std::rand());
 		m_noiceData->seed = ns;
 	}
 	//scope butons
@@ -520,7 +552,27 @@ void EditorState::updateDebugVertex() {
 	}
 }
 
-void EditorState::handleEvent(const sf::Event& event) {}
+void EditorState::handleEvent(const sf::Event& event) {
+	IFocusedGUIElement = nullptr;
+	if (!showTabmenu)
+		return;
+	switch (current_View_Generator) {
+
+	case cViewGen::vSpaceWorld:
+		for (auto& [name, component] : IGUILayout.at(cViewGen::vSpaceWorld)) {
+			if (auto* ptr = dynamic_cast<gui::TextBox*>(component)) {
+				if (showTabmenu && ptr->handleInput(event)) {
+					IFocusedGUIElement = ptr;
+				} else {
+					ptr->setSelected(false);
+				}
+			}
+		}
+		break;
+	default:
+		break;
+	}
+}
 
 std::shared_ptr<StarData> EditorState::getModelInfo() {
 	const auto* star = spaseWorld_uptr->getClosestStarsToPoint(ImousePosView);
@@ -639,16 +691,15 @@ void EditorState::render(sf::RenderWindow& target) {
 	case cViewGen::vSpaceWorld:
 
 		if (solarviewer.isVisable()) {
-			IRenderTexture.setView(IRenderTexture.getDefaultView());
 			IRenderTexture.draw(solarviewer);
 		} else {
 			IRenderTexture.draw(toStar);
 			spaseWorld_uptr->updateRenderArea(IView);
 			spaseWorld_uptr->render(IRenderTexture);
-			IRenderTexture.setView(IRenderTexture.getDefaultView());
 		}
 		break;
 	}
+	IRenderTexture.setView(IRenderTexture.getDefaultView());
 	// layer 1 - tab menu render
 	if (showTabmenu)
 		renderTabMenu(IRenderTexture);

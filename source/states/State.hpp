@@ -63,8 +63,9 @@ protected:
 	sf::View IView;
 	sf::RenderTexture IRenderTexture;
 	sf::Sprite IRenderSprite;
-	std::weak_ptr<std::map<std::string, uint16_t>> IKeySupports;			// Map of Binds keys
+	std::weak_ptr<std::map<std::string, uint16_t>> IKeySupports;		// Map of Binds keys
 	std::vector<std::map<std::string, gui::GuiComponent*>> IGUILayout;	// map of GUI
+	gui::GuiComponent* IFocusedGUIElement = nullptr;					// just a ptr entity for EditorState::updateInput()
 
 	sf::Vector2i ImousePosScreen;
 	sf::Vector2i ImousePosWindow;
@@ -80,7 +81,7 @@ protected:
 	// Sounds and him elements for game (volume, sound, buffer, ect )
 	std::map<std::string, sf::Sound> IsoundsMap; // shared map with sounds and name itself
 	std::unordered_map<gfx::SoundCategory, std::map<std::string, sf::SoundBuffer>> IsoundBufferMap;// Map of sound buffers, one key one sound
-	
+
 	// Resources
 	float IdebudTimer;	// clock for less updating debug text
 	float Ikeytime;		// Time since last key press

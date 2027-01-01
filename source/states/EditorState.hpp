@@ -19,6 +19,7 @@
 #include "../GUI/components/staticSelector.hpp"
 #include "../GUI/components/slider.hpp"
 #include "../GUI/components/checkbox.hpp"
+#include "../GUI/tools/textbox.hpp"
 
 
 enum cViewGen {
@@ -68,6 +69,7 @@ private:
 	void initMathMoodels();
 	void initSpiralMathModel();
 	void initSolarViewer();
+	void initSolarViewerButtons();
 	void initLSystemMathModel();
 
 	void initDebugText();	// Initialize debug text
